@@ -389,9 +389,8 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 #cnt:active{transform:scale(.94)}#cnt small{display:block;font-size:13px;font-weight:400;margin-top:6px}
 #cnt .ck{width:38px;height:38px;margin:auto;stroke-width:2.6;display:block}#cnt>svg:first-child{position:absolute;inset:-7px;width:118px;height:118px;transform:rotate(-90deg) scaleY(-1);fill:none;stroke-width:5;stroke-linecap:round}
 #qr{display:flex;gap:8px;align-items:center;padding:0 16px 10px;font-size:14px;color:var(--soft)}#qr span{margin-inline-end:auto}#qr button{background:var(--tint);color:var(--main);border-radius:14px;padding:0 13px;font-weight:700}
-.mem{align-self:center;margin-top:12px;color:var(--main);font-weight:700;font-size:14px;padding:0 18px}.stg{align-self:center;margin-top:12px;background:var(--bg)}.stg button{font-size:14px}.mh{margin:6px 0 0;text-align:center;font-size:13px;color:var(--soft)}
-.hid{opacity:0;transition:opacity .15s}.g1 .hid{opacity:1;color:transparent;border-bottom:2px dotted var(--soft)}.peek .hid{opacity:1;color:inherit;border-color:transparent}.peek .dots{display:none}.card{-webkit-touch-callout:none}
 .end{margin:auto;text-align:center;padding:24px;display:grid;gap:8px;justify-items:center}.end h3{font-size:30px;margin:0}.end p{color:var(--soft);margin:0 0 14px}
+#body .took{margin:4px 0 18px;background:var(--card);border-radius:22px;padding:16px 26px;color:var(--ink);font-size:15px}.took b{display:block;font-size:28px;line-height:1.5;color:var(--hot)}
 .end button{background:var(--main);color:var(--on);border-radius:16px;padding:12px 30px;font-weight:800}.end .alt{background:none;color:var(--main)}
 </style>
 <header class="top"><button class="ic" id="back" aria-label="رجوع"><svg class="s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="ttl"></h2>
@@ -451,8 +450,8 @@ const PN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',magh:'المغر
 const hm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',hour12:false});
 
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,lv:2,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},mm:{},tq:'',tp:0,sb:{i:0,c:0,a:33,n:0}};
-try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v)}catch{}
+const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,lv:2,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},tq:'',tp:0,sb:{i:0,c:0,a:33,n:0}};
+try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v);delete S.mm}catch{}
 const save=()=>{try{localStorage.setItem('adhkari',JSON.stringify(S))}catch{}};
 const place=()=>{[LAT,LON]=S.g||[36.75,10.28];lp.t=0};
 let F='',lp={t:0},VW='home',SKY='#12506e';place();
@@ -521,34 +520,34 @@ $('tiles').innerHTML=o.map((k,i)=>{const c=doneN(k),a=L(k).length;return`<button
 $('rows').innerHTML=SPOTS.map(k=>`<button class="row" data-k="${k}">${ico(BABS[k].i)}<b>${BABS[k].t}</b><span>${ar(L(k).length)}</span></button>`).join('');
 const tn=/Tunis/.test(Intl.DateTimeFormat().resolvedOptions().timeZone),ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone,tip=!window.WEB?'':!S.g&&!tn?'المواقيت الآن لتونس. اضبطها على موقعك':!ap?'ثبّته على شاشة هاتفك':'';$('tip').hidden=!tip;$('tip').textContent=tip}
 
-function open(k,id,q){F=id||'';Q=q||null;NQ=0;fresh();K=k;const at=id?L(k).findIndex(x=>x.id===id):null;S.o[k]=(S.o[k]||0)+1;const li=BABS[k].list;if(li||at==null&&all(k))S.p[k]={};save();
+// مدة القراءة: تُجمع بين ضغطة وضغطة والتطبيق ظاهر، والتوقف الطويل لا يُحسب كاملًا. المجهول أوله لا يُعرض
+let tick=0;const pace=()=>{const n=Date.now(),x=L(K)[I];if(tick&&S.tm[K]>=0)S.tm[K]+=Math.min(n-tick,Math.max(2*MIN,x?SEC(x)*2e3:0));tick=n};
+const took=()=>{if(BABS[K].list||L(K).length<5&&!Q||!(S.tm[K]>=0))return'';const m=Math.round(S.tm[K]/MIN),t=S.tm[K]<45e3?'أقل من دقيقة':m<2?'دقيقة واحدة':m===2?'دقيقتين':ar(m)+(m>10?' دقيقة':' دقائق');
+return`<p class="took">${S.tm[K]<45e3?'أخذت منك هذه الأذكار':m>15?'استغرقت منك هذه الأذكار':'لم تستغرق منك هذه الأذكار إلا'}<b>${t}</b></p>`};
+function open(k,id,q){F=id||'';Q=q||null;NQ=0;fresh();K=k;const at=id?L(k).findIndex(x=>x.id===id):null;S.o[k]=(S.o[k]||0)+1;const li=BABS[k].list;if(li||at==null&&all(k))S.p[k]={};if(!Object.values(S.p[k]||{}).some(Boolean))S.tm[k]=0;else S.tm[k]??=-1;tick=Date.now();save();
 I=at??Math.max(0,L(k).findIndex(x=>!full(k,x)));show('read');draw(1);
 if(at!=null&&!one()){const c=$('body').children[at];c.scrollIntoView({block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1400)}}
 
 // بطاقة بطاقة أو قائمة. أبواب المواضع قائمة في الأصل إلا الأدعية الجامعة، ولكل باب اختياره
 const one=()=>(BABS[K].list?S.mk[K]||(K==='du'?'one':'many'):S.m)==='one';
-// الحفظ: ١ تُخفى كلمة من كل ثلاث، ٢ يبقى أول كلمتين. لا يُخفى شيء من القرآن
-const memo=x=>one()&&!x.q&&x.id!=='n12'&&x.t.split(' ').length>5;
-const veil=(t,g)=>{const w=t.split(' ');return g===1?w.map((a,i)=>i%3===2?`<span class="hid">${a}</span>`:a).join(' '):w.slice(0,2).join(' ')+'<span class="dots"> …</span> <span class="hid">'+w.slice(2).join(' ')+'</span>'};
-const mbar=x=>{if(!memo(x))return'';const g=S.mm[x.id]||0;return g?`<div class="aim stg">${['كامل','ناقص','أوله'].map((n,i)=>`<button data-m="${i}" class="${i===g?'on':''}">${n}</button>`).join('')}</div><p class="mh">${g===1?'اضغط مطولًا على الذكر ليظهر المخفي':'اقرأه من حفظك، واضغط مطولًا إن نسيت'}</p>`:'<button class="mem" data-m="1">احفظه</button>'};
-const card=(x,i)=>`<article class="card${!one()&&!BABS[K].list&&full(K,x)?' done':''}" data-i="${i}">${one()?'':`<span class="no">${ar(i+1)} من ${ar(L(K).length)}</span>`}${x.h?`<p class="how">${x.h}</p>`:''}<div class="txt${x.q?' q':x.t.length<34?' s':''}${memo(x)&&S.mm[x.id]?' g'+S.mm[x.id]:''}">${memo(x)&&S.mm[x.id]?veil(x.t,S.mm[x.id]):x.t}</div>${mbar(x)}${one()||BABS[K].list?'':`<button class="mini">${full(K,x)?'تم':ar(got(K,x))+' / '+ar(x.n)}</button>`}<p class="ref">${x.x&&!x.u?`<b>${x.x===1?'أثر موقوف':'محتمل، قيد البحث'}.</b> `:''}${x.r}</p></article>`;
+const card=(x,i)=>`<article class="card${!one()&&!BABS[K].list&&full(K,x)?' done':''}" data-i="${i}">${one()?'':`<span class="no">${ar(i+1)} من ${ar(L(K).length)}</span>`}${x.h?`<p class="how">${x.h}</p>`:''}<div class="txt${x.q?' q':x.t.length<34?' s':''}">${x.t}</div>${one()||BABS[K].list?'':`<button class="mini">${full(K,x)?'تم':ar(got(K,x))+' / '+ar(x.n)}</button>`}<p class="ref">${x.x&&!x.u?`<b>${x.x===1?'أثر موقوف':'محتمل، قيد البحث'}.</b> `:''}${x.r}</p></article>`;
 function draw(top){const l=L(K),b=$('body'),o1=one(),li=BABS[K].list&&!o1,end=!li&&I>=l.length;b.className=li?'list':o1?'one':'many';b.style.setProperty('--z',S.z);
 $('mode').innerHTML=`<svg class="s" viewBox="0 0 24 24">${o1?'<path d="M4 6h16M4 12h16M4 18h16"/>':'<rect x="5" y="4" width="14" height="16" rx="3"/>'}</svg>`;
 $('seg').hidden=!!li;if(!li)$('seg').innerHTML=l.map((x,i)=>`<i class="${o1&&i===I?'now':full(K,x)?'on':''}"></i>`).join('');$('foot').hidden=!o1||end;
 $('ttl').innerHTML=BABS[K].t+(end?'':`<small>${o1?`${ar(I+1)} من ${ar(l.length)}${Q?'، في '+MI[Q.m]:''}`:li?ar(l.length)+(l.length>10?' ذكرًا':' أذكار'):`تم ${ar(doneN(K))} من ${ar(l.length)}`}</small>`);$('hint').hidden=!o1||end||S.tp>4;
 const qh=!Q&&!NQ&&!F&&!end&&!doneN(K)&&!(o1&&I)?qrow(K):'';$('qr').innerHTML=qh;$('qr').hidden=!qh;
-if(end&&Q&&all(K)){const q=Q;Q=null;const n=L(K).length-doneN(K);Q=q;if(n){b.innerHTML=`<div class="end"><h3>تم ما يسعه الوقت</h3><p>بقي في باب «${BABS[K].t}» ${n===1?'ذكر واحد لم تقرأه':n===2?'ذكران لم تقرأهما':ar(n)+(n>10?' ذكرًا':' أذكار')+' لم تقرأها'}.</p><button id="hm">الرئيسة</button><button id="ag" class="alt">أكمل الباقي</button></div>`;
+if(end&&Q&&all(K)){const q=Q;Q=null;const n=L(K).length-doneN(K);Q=q;if(n){b.innerHTML=`<div class="end"><h3>تم ما يسعه الوقت</h3><p>بقي في باب «${BABS[K].t}» ${n===1?'ذكر واحد لم تقرأه':n===2?'ذكران لم تقرأهما':ar(n)+(n>10?' ذكرًا':' أذكار')+' لم تقرأها'}.</p>${took()}<button id="hm">الرئيسة</button><button id="ag" class="alt">أكمل الباقي</button></div>`;
 $('hm').onclick=home;$('ag').onclick=()=>open(K);return}Q=null}
 if(end){const s=suggest(),nx=!s.auto&&s.k!==K&&!BABS[s.k].list&&!all(s.k)?s.k:'';
-b.innerHTML=`<div class="end"><h3>${all(K)?'تمت':'انتهى الباب'}</h3><p>${all(K)?BABS[K].t+'، تقبل الله.':'بقي '+ar(l.length-doneN(K))+' لم يتم.'}</p>${nx?`<button id="nx">${BABS[nx].t}</button>`:''}<button id="hm" class="${nx?'alt':''}">الرئيسة</button><button id="ag" class="alt">${all(K)?'إعادة':'أكمل ما بقي'}</button></div>`;
-$('hm').onclick=home;if(nx)$('nx').onclick=()=>open(nx);$('ag').onclick=()=>{if(all(K))S.p[K]={};I=Math.max(0,l.findIndex(x=>!full(K,x)));save();draw(1)};return}
+b.innerHTML=`<div class="end"><h3>${all(K)?'تمت':'انتهى الباب'}</h3><p>${all(K)?'تقبل الله منك.':'بقي '+ar(l.length-doneN(K))+' لم يتم.'}</p>${all(K)?took():''}${nx?`<button id="nx">${BABS[nx].t}</button>`:''}<button id="hm" class="${nx?'alt':''}">الرئيسة</button><button id="ag" class="alt">${all(K)?'إعادة':'أكمل ما بقي'}</button></div>`;
+$('hm').onclick=home;if(nx)$('nx').onclick=()=>open(nx);$('ag').onclick=()=>{if(all(K)){S.p[K]={};S.tm[K]=0}tick=Date.now();I=Math.max(0,l.findIndex(x=>!full(K,x)));save();draw(1)};return}
 if(top||!o1){const y=b.scrollTop;b.innerHTML=o1?card(l[I],I):l.map(card).join('');b.scrollTop=top?0:y}
 if(o1){const x=l[I],c=got(K,x),r=x.n-c;$('hint').textContent=x.n===1?'اضغط على الذكر بعد قراءته لينتقل إلى التالي':`اضغط على الذكر مع كل مرة، ثم ينتقل بعد ${ar(x.n)}`;$('cnt').setAttribute('aria-label','عدّ، الباقي '+ar(r));
 $('cnt').innerHTML=`<svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="56" stroke="var(--line)"/><circle cx="59" cy="59" r="56" stroke="var(--hot)" pathLength="100" stroke-dasharray="${c/x.n*100} 100" ${c?'':'opacity="0"'}/></svg>${x.n===1?`<svg class="s ck" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><small>${c?'تم':'مرة واحدة'}</small>`:c?`${ar(c)}<small>من ${ar(x.n)}</small>`:`${ar(x.n)}<small>${x.n>10?'مرة':'مرات'}</small>`}`;$('prev').style.visibility=I?'':'hidden'}}
 const buzz=n=>{try{navigator.vibrate?.(n)}catch{}};
 const toCard=i=>{const c=$('body').children[i];c?.scrollIntoView({block:'center',behavior:'smooth'})};
 function hit(i){if(lock)return;const l=L(K),x=l[i];if(!x)return;if(BABS[K].list&&!one()){if(getSelection().isCollapsed)toCard(i+1);return}if(full(K,x)){if(one()){I++;draw(1)}return}
-(S.p[K]??={})[x.id]=got(K,x)+1;S.tp=Math.min(9,S.tp+1);save();const f=full(K,x);buzz(f?60:12);draw();
+pace();(S.p[K]??={})[x.id]=got(K,x)+1;S.tp=Math.min(9,S.tp+1);save();const f=full(K,x);buzz(f?60:12);draw();
 if(f&&one()){lock=1;setTimeout(()=>{lock=0;if(I===i&&!$('read').hidden){I++;draw(1)}},380)}else if(f&&all(K)){I=l.length;draw(1)}else if(f){const j=l.findIndex((y,m)=>m>i&&!full(K,y));if(j>=0)toCard(j)}}
 
 // السبحة
@@ -578,7 +577,7 @@ mq.addEventListener('change',theme);
 for(const b of document.querySelectorAll('.thm'))b.onclick=()=>{const t=now()==='dark'?'light':'dark';S.th=t===sys()?'auto':t;save();theme()};
 const OPT=[['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['hj','التاريخ الهجري','تقويم أم القرى، ويُعدَّل بحسب الرؤية',[[-1,'−١'],[0,'٠'],[1,'+١']]],['lv','المادة المعروضة','',[[0,'الثابت'],[1,'والآثار'],[2,'والمحتمل']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
 // يُرفع رقم الإصدار وتاريخه مع كل نشر
-const VER=['1.3','2026-12-23'];
+const VER=['1.4','2026-12-23'];
 function opts(){$('ver').textContent='الإصدار '+VER[0].replace(/\d/g,d=>ar(+d))+'، '+new Date(VER[1]+'T12:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
 const t=times(new Date());$('pt').innerHTML=PK.map(k=>`<span>${PN[k]}<b>${hm(t[k])}</b></span>`).join('');
 $('g0').className=S.g?'':'on';$('g1').className=S.g?'on':'';$('gt').textContent='مواقيت محسوبة لاقتراح الذكر '+(S.g?'في موقعك':'في تونس وضواحيها')+'، وقد تختلف عن الرسمية بدقائق.';$('gs').textContent='يبقى في هاتفك ولا يُرسل';
@@ -592,17 +591,14 @@ $('set').onclick=()=>{opts();$('dlg').showModal()};$('close').onclick=()=>$('dlg
 
 for(const i of['tiles','rows'])$(i).onclick=e=>{const b=e.target.closest('[data-k]');if(b)open(b.dataset.k)};$('tip').onclick=()=>{if(ask&&/ثب/.test($('tip').textContent))return void $('insb').click();$('set').click();$('dlg').scrollTop=9999};
 $('nh').onclick=()=>{$('q').value='';find();scrollTo({top:0,behavior:'smooth'})};$('nd').onclick=()=>open('du');
-let pk=0,pt=0;const drop=()=>{clearTimeout(pt);const c=$('body').querySelector('.peek');if(c){c.classList.remove('peek');pk=Date.now()}};
-$('body').onpointerdown=e=>{const c=e.target.closest('.card');if(c?.querySelector('.hid')&&!e.target.closest('button'))pt=setTimeout(()=>{c.classList.add('peek');buzz(20)},350)};
-for(const n of['pointerup','pointercancel','pointerleave'])$('body').addEventListener(n,drop);$('body').oncontextmenu=e=>{if(e.target.closest('.card')?.querySelector('.hid'))e.preventDefault()};
 $('qr').onclick=e=>{const b=e.target.closest('button');if(b&&!lock)quick(K,+b.dataset.q)};
-$('body').onclick=e=>{const m=e.target.closest('[data-m]'),c=e.target.closest('.card');if(m){if(!lock){const x=L(K)[I],g=+m.dataset.m;if(g)S.mm[x.id]=g;else delete S.mm[x.id];save();draw(1)}return}if(Date.now()-pk<500)return;if(c)hit(+c.dataset.i)};$('cnt').onclick=()=>hit(I);$('back').onclick=home;
+$('body').onclick=e=>{const c=e.target.closest('.card');if(c)hit(+c.dataset.i)};$('cnt').onclick=()=>hit(I);$('back').onclick=home;
 $('prev').onclick=()=>{if(I&&!lock){I--;draw(1)}};$('fwd').onclick=()=>{if(!lock){I++;draw(1)}};
 $('undo').onclick=()=>{const x=L(K)[I];if(!lock&&x&&got(K,x)){S.p[K][x.id]--;save();draw()}};
 $('size').onclick=()=>{const z=[.85,1,1.2,1.4];S.z=z[(z.indexOf(S.z)+1)%4];save();draw()};
 $('mode').onclick=()=>{if(lock)return;const m=one()?'many':'one';if(BABS[K].list)S.mk[K]=m;else S.m=m;I=Math.max(0,L(K).findIndex(x=>!full(K,x)));save();draw(1)};
 // عند الفتح أو العودة: بعد الصلاة تُفتح المعقبات مباشرة، مرة لكل صلاة
 function arrive(){const s=(fresh(),suggest());if(s.auto&&S.ao!==s.auto){S.ao=s.auto;save();home();open('sl')}else home()}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){left=Date.now();return}if(window.WEB&&navigator.onLine&&left&&Date.now()-left>60*MIN&&VW==='home'&&!$('dlg').open){location.reload();return}if(Date.now()-left>3*MIN||!$('home').hidden)if($('sb').hidden&&!$('dlg').open&&!$('q').value)arrive()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!$('read').hidden&&tick)pace();tick=0;save();left=Date.now();return}tick=Date.now();if(window.WEB&&navigator.onLine&&left&&Date.now()-left>60*MIN&&VW==='home'&&!$('dlg').open){location.reload();return}if(Date.now()-left>3*MIN||!$('home').hidden)if($('sb').hidden&&!$('dlg').open&&!$('q').value)arrive()});
 if(![.85,1,1.2,1.4].includes(S.z))S.z=1;theme();arrive();
 }</script><script>navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'});navigator.storage?.persist?.()</script></body></html>
