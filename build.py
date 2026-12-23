@@ -13,7 +13,7 @@ head = f'''<meta id="tc" name="theme-color" content="#12506e">
 <meta name="description" content="تطبيق أذكار للهاتف يفتح على ذكر الوقت، ومصدر كل ذكر تحته. يعمل دون إنترنت، بلا إعلانات ولا حساب.">
 <meta property="og:title" content="أذكاري"><meta property="og:description" content="ذكر الوقت أمامك، ومصدر كل ذكر تحته.">
 <meta property="og:image" content="{URL}og.png"><meta property="og:url" content="{URL}"><meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon2-192.png"><link rel="apple-touch-icon" href="icon2-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أذكاري">
 <style>{css}</style><script>window.WEB=1</script>'''
 html = once(html, re.search(r'<link rel="stylesheet"[^>]*>', html)[0], head)
@@ -27,9 +27,9 @@ shutil.copytree(S/'fonts', D/'fonts'); shutil.copytree(S/'icons', D, dirs_exist_
 (D/'manifest.webmanifest').write_text(json.dumps({
     'id': './', 'name': 'أذكاري', 'short_name': 'أذكاري', 'description': 'ذكر الوقت أمامك، ومصدر كل ذكر تحته', 'lang': 'ar', 'dir': 'rtl',
     'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'portrait', 'background_color': '#0c4a5c', 'theme_color': '#12506e',
-    'icons': [{'src': f'icon-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png'} for n in (192, 512)] + [{'src': 'icon-mask-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]
+    'icons': [{'src': f'icon2-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png'} for n in (192, 512)] + [{'src': 'icon2-mask-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]
 }, ensure_ascii=False, indent=1))
-files = ['./', 'manifest.webmanifest', 'icon-192.png'] + sorted(f'fonts/{p.name}' for p in (D/'fonts').glob('*.woff2'))
+files = ['./', 'manifest.webmanifest', 'icon2-192.png'] + sorted(f'fonts/{p.name}' for p in (D/'fonts').glob('*.woff2'))
 v = hashlib.sha256(b''.join((D/(f if f != './' else 'index.html')).read_bytes() for f in files)).hexdigest()[:10]
 (D/'sw.js').write_text((S/'sw.js').read_text().replace('__V__', v).replace('__FILES__', json.dumps(files)))
 print('النسخة', v, len(html)//1024, 'KB')

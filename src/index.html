@@ -74,7 +74,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 <style>
 #read,#sb{height:100dvh;display:flex;flex-direction:column}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 12px 4px}
-.top h2{margin:0;font-size:18px;line-height:1.35;text-align:center}.top h2 small{display:block;font-size:14px;font-weight:700;color:var(--hot)}.tools{display:flex}
+.top h2{margin:0;font-size:18px;line-height:1.35;text-align:center}.top h2 small{display:block;font-size:14px;font-weight:700;color:var(--hot)}.tools{display:flex}.tools .ic{width:40px}
 .seg{display:flex;gap:4px;padding:4px 16px 10px}.seg i{flex:1;height:5px;border-radius:5px;background:var(--line)}.seg i.on{background:var(--main)}.seg i.now{background:var(--hot)}
 #body{flex:1;overflow-y:auto;padding:0 14px 16px;display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border-radius:24px;padding:22px 20px 16px;display:flex;flex-direction:column;cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -96,7 +96,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 .end button{background:var(--main);color:var(--on);border-radius:16px;padding:12px 30px;font-weight:800}.end .alt{background:none;color:var(--main)}
 </style>
 <header class="top"><button class="ic" id="back" aria-label="رجوع"><svg class="s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="ttl"></h2>
-<div class="tools"><button class="ic" id="size" aria-label="حجم الخط"><b>أ+</b></button><button class="ic" id="mode" aria-label="بطاقات أو قائمة"></button></div></header>
+<div class="tools"><button class="ic thm"></button><button class="ic" id="size" aria-label="حجم الخط"><b>أ+</b></button><button class="ic" id="mode" aria-label="بطاقات أو قائمة"></button></div></header>
 <div class="seg" id="seg" aria-hidden="true"></div><div id="body"></div>
 <p class="hint" id="hint" hidden></p><footer class="foot" id="foot"><div><button class="ic" id="prev" aria-label="السابق"><svg class="s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="ic" id="undo" aria-label="إنقاص واحد"><svg class="s" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button></div>
 <button id="cnt"></button><div><button class="ic" id="fwd" aria-label="التالي"><svg class="s" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></footer>
@@ -114,7 +114,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 .bot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px}
 .aim{display:flex;background:var(--card);border-radius:16px;padding:4px}.aim button{padding:0 18px;border-radius:12px;font-weight:700}.aim .on{background:var(--tint);color:var(--main)}
 </style>
-<header class="top"><button class="ic" id="sback" aria-label="رجوع"><svg class="s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2>السبحة</h2><span class="ic"></span></header>
+<header class="top"><button class="ic" id="sback" aria-label="رجوع"><svg class="s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2>السبحة</h2><button class="ic thm"></button></header>
 <div class="pick" id="pick"></div>
 <button id="tap" aria-label="عدّ"></button>
 <div class="bot"><button class="ic" id="sundo" aria-label="إنقاص واحد"><svg class="s" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><div class="aim" id="aim"></div><button class="ic" id="szero" aria-label="تصفير"><svg class="s" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.5-5.8"/><path d="M20 3v5h-5"/></svg></button></div>
@@ -159,7 +159,7 @@ let F='',lp={t:0},VW='home',SKY='#12506e';place();
 // لون شريط الهاتف من لون الشاشة
 const cx=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),hex=(e,p)=>{cx.fillStyle=getComputedStyle(e)[p];cx.fillRect(0,0,1,1);return'#'+[...cx.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')};
 function bars(){const m=$('tc');if(!m&&!window.Phone)return;const b=hex(document.body,'backgroundColor'),top=VW==='home'?SKY:b;if(m)m.content=top;if(window.Phone)Phone.bars(top,VW==='home'?hex($('nav'),'backgroundColor'):b)}
-window.appTheme=n=>{document.documentElement.dataset.theme=n?'dark':'light';bars()};
+window.appTheme=n=>{document.documentElement.dataset.theme=n?'dark':'light';theme()};
 window.appBack=()=>{if($('dlg').open){$('dlg').close();return 1}if(VW!=='home'){home();return 1}if($('q').value){$('q').value='';find();return 1}return 0};
 // ما يظهر من الباب بحسب الإعدادات ووقت الصلاة
 const L=k=>{const n=Date.now();if(n-lp.t>2e4||n<lp.t)lp={t:n,k:lastPrayer().k};return BABS[k].l.filter(x=>x.id===F||(x.x||0)<=S.lv&&(!x.w||x.w.includes(lp.k))&&(!x.f||x.f===S.tf)&&(!x.v||x.v===S.tl)&&(!x.c||S.hm))};
@@ -247,7 +247,11 @@ out.sort((a,b)=>b.s-a.s);$('res').innerHTML=out.length?out.slice(0,30).map(o=>`<
 $('q').oninput=find;$('res').onclick=e=>{const b=e.target.closest('.hit');if(b){$('q').value='';find();open(b.dataset.k,b.dataset.i)}};
 
 // الإعدادات
-const theme=()=>{if(S.th==='auto')delete document.documentElement.dataset.m;else document.documentElement.dataset.m=S.th;bars()};
+const mq=matchMedia('(prefers-color-scheme: dark)'),sys=()=>document.documentElement.dataset.theme||(mq.matches?'dark':'light'),now=()=>S.th==='auto'?sys():S.th;
+const theme=()=>{if(S.th==='auto')delete document.documentElement.dataset.m;else document.documentElement.dataset.m=S.th;bars();const d=now()==='dark';
+for(const b of document.querySelectorAll('.thm')){b.setAttribute('aria-label',d?'الوضع النهاري':'الوضع الليلي');b.innerHTML=`<svg class="s" viewBox="0 0 24 24">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>':'<path d="M20 14.500A8.500 8.500 0 119.500 4a6.800 6.800 0 0010.500 10.500z"/>'}</svg>`}};
+mq.addEventListener('change',theme);
+for(const b of document.querySelectorAll('.thm'))b.onclick=()=>{const t=now()==='dark'?'light':'dark';S.th=t===sys()?'auto':t;save();theme()};
 const OPT=[['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['hj','التاريخ الهجري','تقويم أم القرى، ويُعدَّل بحسب الرؤية',[[-1,'−١'],[0,'٠'],[1,'+١']]],['lv','المادة المعروضة','',[[0,'الثابت'],[1,'والآثار'],[2,'والمحتمل']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]],['src','مصدر الجمع تحت الذكر','',[[0,'لا'],[1,'نعم']]]];
 function opts(){$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
 const t=times(new Date());$('pt').innerHTML=PK.map(k=>`<span>${PN[k]}<b>${hm(t[k])}</b></span>`).join('');
