@@ -116,6 +116,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 #tap div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}
 #tap b{font-size:76px;line-height:1.1;font-weight:800}#tap em{font:normal 24px/1.6 Amiri,serif;max-width:min(52vw,230px)}#tap small{color:var(--soft);font-size:14px}
 .bot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px}
+.hv{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hv small{font-size:13px;font-weight:400;color:var(--soft)}
 .aim{display:flex;background:var(--card);border-radius:16px;padding:4px}.aim button{padding:0 18px;border-radius:12px;font-weight:700}.aim .on{background:var(--tint);color:var(--main)}
 </style>
 <header class="top"><button class="ic" id="sback" aria-label="رجوع"><svg class="s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2>السبحة</h2><button class="ic thm"></button></header>
@@ -133,9 +134,9 @@ dialog h2{margin:0 0 6px;font-size:20px}.opt{display:flex;justify-content:space-
 #dlg .nt{margin:0;font-size:13px;color:var(--soft)}.do{background:var(--main);color:var(--on);border-radius:14px;padding:0 18px;font-weight:700}
 #close{width:100%;background:var(--main);color:var(--on);border-radius:16px;font-weight:800;margin-top:14px;min-height:50px}
 </style>
-<h2>الإعدادات</h2><div id="opts"></div><div id="pt"></div><p class="nt" id="gt"></p><div class="opt"><span>موقعك<small id="gs"></small></span><div class="aim"><button id="g0">تونس</button><button id="g1">موقعي</button></div></div>
+<h2 class="hv">الإعدادات<small id="ver"></small></h2><div id="opts"></div><div id="pt"></div><p class="nt" id="gt"></p><div class="opt"><span>موقعك<small id="gs"></small></span><div class="aim"><button id="g0">تونس</button><button id="g1">موقعي</button></div></div>
 <div class="opt" id="ins" hidden><span>على الشاشة الرئيسية<small id="insn"></small></span><button class="do" id="insb">ثبّته</button></div>
-<h2 style="margin-top:18px">عن التطبيق</h2><p class="nt">المادة من جمع عبد القادر الجنيد وموقع الدرر السنية، مع زيادات من الأصول ومن مقالات الشيخ أبي جعفر الخليفي ودروسه، بلا تشديد في أسانيد الأذكار على طريقة الأئمة. نسخة أولى، ومراجعتها مستمرة. وهو عمل شخصي، وليس من إصدار الشيخ الخليفي وإن نُقل عنه.</p><button id="close">تم</button>
+<h2 style="margin-top:18px">مصادر المادة</h2><p class="nt">أصل المادة من جمع عبد القادر الجنيد وموقع الدرر السنية، مع زيادات من الأصول ومن مقالات الشيخ أبي جعفر الخليفي ودروسه، بلا تشديد في أسانيد الأذكار على طريقة الأئمة. والمراجعة مستمرة. وهو عمل شخصي، وليس من إصدار الشيخ الخليفي وإن نُقل عنه.</p><button id="close">تم</button>
 </dialog>
 
 <script>{
@@ -155,7 +156,7 @@ const PN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',magh:'المغر
 const hm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',hour12:false});
 
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,lv:2,tf:'33',tl:10,hm:0,src:1,sk:'',ao:'',g:0,mk:{},mm:{},tq:'',tp:0,sb:{i:0,c:0,a:33,n:0}};
+const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,lv:2,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},mm:{},tq:'',tp:0,sb:{i:0,c:0,a:33,n:0}};
 try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v)}catch{}
 const save=()=>{try{localStorage.setItem('adhkari',JSON.stringify(S))}catch{}};
 const place=()=>{[LAT,LON]=S.g||[36.75,10.28];lp.t=0};
@@ -235,11 +236,11 @@ const one=()=>(BABS[K].list?S.mk[K]||(K==='du'?'one':'many'):S.m)==='one';
 const memo=x=>one()&&!x.q&&x.id!=='n12'&&x.t.split(' ').length>5;
 const veil=(t,g)=>{const w=t.split(' ');return g===1?w.map((a,i)=>i%3===2?`<span class="hid">${a}</span>`:a).join(' '):w.slice(0,2).join(' ')+'<span class="dots"> …</span> <span class="hid">'+w.slice(2).join(' ')+'</span>'};
 const mbar=x=>{if(!memo(x))return'';const g=S.mm[x.id]||0;return g?`<div class="aim stg">${['كامل','ناقص','أوله'].map((n,i)=>`<button data-m="${i}" class="${i===g?'on':''}">${n}</button>`).join('')}</div><p class="mh">${g===1?'اضغط مطولًا على الذكر ليظهر المخفي':'اقرأه من حفظك، واضغط مطولًا إن نسيت'}</p>`:'<button class="mem" data-m="1">احفظه</button>'};
-const card=(x,i)=>`<article class="card${!one()&&!BABS[K].list&&full(K,x)?' done':''}" data-i="${i}">${one()?'':`<span class="no">${ar(i+1)} من ${ar(L(K).length)}</span>`}${x.h?`<p class="how">${x.h}</p>`:''}<div class="txt${x.q?' q':x.t.length<34?' s':''}${memo(x)&&S.mm[x.id]?' g'+S.mm[x.id]:''}">${memo(x)&&S.mm[x.id]?veil(x.t,S.mm[x.id]):x.t}</div>${mbar(x)}${one()||BABS[K].list?'':`<button class="mini">${full(K,x)?'تم':ar(got(K,x))+' / '+ar(x.n)}</button>`}<p class="ref">${x.x&&!x.u?`<b>${x.x===1?'أثر موقوف':'محتمل، قيد البحث'}.</b> `:''}${x.r}${S.src&&x.s?`<span>الجمع: ${x.s==='جد'?'الجنيد والدرر':x.s==='ج'?'الجنيد':'الدرر'}</span>`:''}</p></article>`;
+const card=(x,i)=>`<article class="card${!one()&&!BABS[K].list&&full(K,x)?' done':''}" data-i="${i}">${one()?'':`<span class="no">${ar(i+1)} من ${ar(L(K).length)}</span>`}${x.h?`<p class="how">${x.h}</p>`:''}<div class="txt${x.q?' q':x.t.length<34?' s':''}${memo(x)&&S.mm[x.id]?' g'+S.mm[x.id]:''}">${memo(x)&&S.mm[x.id]?veil(x.t,S.mm[x.id]):x.t}</div>${mbar(x)}${one()||BABS[K].list?'':`<button class="mini">${full(K,x)?'تم':ar(got(K,x))+' / '+ar(x.n)}</button>`}<p class="ref">${x.x&&!x.u?`<b>${x.x===1?'أثر موقوف':'محتمل، قيد البحث'}.</b> `:''}${x.r}</p></article>`;
 function draw(top){const l=L(K),b=$('body'),o1=one(),li=BABS[K].list&&!o1,end=!li&&I>=l.length;b.className=li?'list':o1?'one':'many';b.style.setProperty('--z',S.z);
 $('mode').innerHTML=`<svg class="s" viewBox="0 0 24 24">${o1?'<path d="M4 6h16M4 12h16M4 18h16"/>':'<rect x="5" y="4" width="14" height="16" rx="3"/>'}</svg>`;
 $('seg').hidden=!!li;if(!li)$('seg').innerHTML=l.map((x,i)=>`<i class="${o1&&i===I?'now':full(K,x)?'on':''}"></i>`).join('');$('foot').hidden=!o1||end;
-$('ttl').innerHTML=BABS[K].t+(end?'':`<small>${o1?`${ar(I+1)} من ${ar(l.length)}${Q?' · في '+MI[Q.m]:''}`:li?ar(l.length)+(l.length>10?' ذكرًا':' أذكار'):`تم ${ar(doneN(K))} من ${ar(l.length)}`}</small>`);$('hint').hidden=!o1||end||S.tp>4;
+$('ttl').innerHTML=BABS[K].t+(end?'':`<small>${o1?`${ar(I+1)} من ${ar(l.length)}${Q?'، في '+MI[Q.m]:''}`:li?ar(l.length)+(l.length>10?' ذكرًا':' أذكار'):`تم ${ar(doneN(K))} من ${ar(l.length)}`}</small>`);$('hint').hidden=!o1||end||S.tp>4;
 const qh=!Q&&!NQ&&!F&&!end&&!doneN(K)&&!(o1&&I)?qrow(K):'';$('qr').innerHTML=qh;$('qr').hidden=!qh;
 if(end&&Q&&all(K)){const q=Q;Q=null;const n=L(K).length-doneN(K);Q=q;if(n){b.innerHTML=`<div class="end"><h3>تم ما يسعه الوقت</h3><p>بقي في باب «${BABS[K].t}» ${n===1?'ذكر واحد لم تقرأه':n===2?'ذكران لم تقرأهما':ar(n)+(n>10?' ذكرًا':' أذكار')+' لم تقرأها'}.</p><button id="hm">الرئيسة</button><button id="ag" class="alt">أكمل الباقي</button></div>`;
 $('hm').onclick=home;$('ag').onclick=()=>open(K);return}Q=null}
@@ -258,7 +259,7 @@ if(f&&one()){lock=1;setTimeout(()=>{lock=0;if(I===i&&!$('read').hidden){I++;draw
 // السبحة
 function beads(){const b=S.sb,a=b.a||33,N=33,c=b.c,cyc=b.a?Math.min(c,a):c%33||(c?33:0),on=b.a?Math.floor(cyc/a*N):cyc;let s='';
 for(let i=0;i<N;i++){const g=(-90+(i+1)*360/(N+1))*R,x=200-160*Math.cos(g+Math.PI)*-1,y=200+160*Math.sin(g);s+=`<circle cx="${400-x}" cy="${y}" r="${i===on-1?14:11.500}" fill="${i<on?'var(--main)':'var(--line)'}"/>`}
-$('tap').innerHTML=`<svg viewBox="0 -16 400 400" aria-hidden="true"><circle cx="200" cy="200" r="160" fill="none" stroke="var(--line)" stroke-width="2"/>${s}<path d="M200 54V8" stroke="var(--hot)" stroke-width="3"/><rect x="191" y="22" width="18" height="36" rx="9" fill="var(--hot)"/><path d="M193 8h14l3-8h-20z" fill="var(--hot)"/></svg><div><em>${SEBHA[b.i]}</em><b>${ar(c)}</b><small>${b.a?'من '+ar(b.a):'عد حر'} · اليوم ${ar(b.n)}</small></div>`}
+$('tap').innerHTML=`<svg viewBox="0 -16 400 400" aria-hidden="true"><circle cx="200" cy="200" r="160" fill="none" stroke="var(--line)" stroke-width="2"/>${s}<path d="M200 54V8" stroke="var(--hot)" stroke-width="3"/><rect x="191" y="22" width="18" height="36" rx="9" fill="var(--hot)"/><path d="M193 8h14l3-8h-20z" fill="var(--hot)"/></svg><div><em>${SEBHA[b.i]}</em><b>${ar(c)}</b><small>${b.a?'من '+ar(b.a):'عد حر'}، اليوم ${ar(b.n)}</small></div>`}
 function sebha(){fresh();show('sb');$('pick').innerHTML=SEBHA.map((t,i)=>`<button class="${i===S.sb.i?'on':''}" data-i="${i}">${t}</button>`).join('');
 $('aim').innerHTML=[33,100,0].map(a=>`<button class="${a===S.sb.a?'on':''}" data-a="${a}">${a?ar(a):'حر'}</button>`).join('');beads()}
 $('tap').onclick=()=>{const b=S.sb;if(b.a&&b.c>=b.a)b.c=0;b.c++;b.n++;save();buzz(b.a&&b.c===b.a?[60,60,60]:!b.a&&b.c%33===0?60:12);beads()};
@@ -280,8 +281,10 @@ const theme=()=>{if(S.th==='auto')delete document.documentElement.dataset.m;else
 for(const b of document.querySelectorAll('.thm')){b.setAttribute('aria-label',d?'الوضع النهاري':'الوضع الليلي');b.innerHTML=`<svg class="s" viewBox="0 0 24 24">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>':'<path d="M20 14.500A8.500 8.500 0 119.500 4a6.800 6.800 0 0010.500 10.500z"/>'}</svg>`}};
 mq.addEventListener('change',theme);
 for(const b of document.querySelectorAll('.thm'))b.onclick=()=>{const t=now()==='dark'?'light':'dark';S.th=t===sys()?'auto':t;save();theme()};
-const OPT=[['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['hj','التاريخ الهجري','تقويم أم القرى، ويُعدَّل بحسب الرؤية',[[-1,'−١'],[0,'٠'],[1,'+١']]],['lv','المادة المعروضة','',[[0,'الثابت'],[1,'والآثار'],[2,'والمحتمل']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]],['src','مصدر الجمع تحت الذكر','',[[0,'لا'],[1,'نعم']]]];
-function opts(){$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
+const OPT=[['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['hj','التاريخ الهجري','تقويم أم القرى، ويُعدَّل بحسب الرؤية',[[-1,'−١'],[0,'٠'],[1,'+١']]],['lv','المادة المعروضة','',[[0,'الثابت'],[1,'والآثار'],[2,'والمحتمل']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
+// يُرفع رقم الإصدار وتاريخه مع كل نشر
+const VER=['1.3','2026-12-23'];
+function opts(){$('ver').textContent='الإصدار '+VER[0].replace(/\d/g,d=>ar(+d))+'، '+new Date(VER[1]+'T12:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
 const t=times(new Date());$('pt').innerHTML=PK.map(k=>`<span>${PN[k]}<b>${hm(t[k])}</b></span>`).join('');
 $('g0').className=S.g?'':'on';$('g1').className=S.g?'on':'';$('gt').textContent='مواقيت محسوبة لاقتراح الذكر '+(S.g?'في موقعك':'في تونس وضواحيها')+'، وقد تختلف عن الرسمية بدقائق.';$('gs').textContent='يبقى في هاتفك ولا يُرسل';
 const ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('ins').hidden=!window.WEB||ap;$('insb').hidden=!ask;$('insn').textContent=ask?'يعمل بعدها دون إنترنت':/iPhone|iPad/.test(navigator.userAgent)?'من زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»':'من قائمة المتصفح، ثم «إضافة إلى الشاشة الرئيسية»'}
