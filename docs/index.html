@@ -315,7 +315,7 @@ const SEBHA=['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّ�
 <main id="home">
 <style>
 #home{padding-bottom:120px}
-.sky{position:relative;height:400px;overflow:hidden;color:#fff;border-radius:0 0 32px 32px}
+.sky{position:relative;height:440px;overflow:hidden;color:#fff;border-radius:0 0 32px 32px}
 .sky>svg{position:absolute;inset:0;width:100%;height:100%}
 .sky>div{position:relative;height:100%;padding:14px 16px 20px;display:flex;flex-direction:column}
 .find{display:flex;gap:8px;align-items:center}
@@ -324,9 +324,10 @@ const SEBHA=['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّ�
 .find label:focus-within{outline:2px solid #fff}
 .find .ic{background:rgb(255 255 255/.2);width:48px;height:48px;border-radius:16px}
 .date{margin:16px 4px 0;display:flex;justify-content:space-between;gap:12px;font-size:14px}
-.why{margin:auto 4px 0;font-size:15px}.sky h1{margin:0 4px 12px;font-size:34px;line-height:1.25;font-weight:800}
+.why{margin:auto 4px 0;font-size:15px;text-shadow:0 0 6px rgb(4 40 55/.85),0 0 2px rgb(4 40 55/.6)}.sky h1{margin:0 4px 12px;font-size:34px;line-height:1.25;font-weight:800}
 #go{width:100%;background:#fff;color:#0b3d4e;border-radius:18px;height:58px;padding:0 20px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
 #go small{font-weight:400;font-size:14px}
+#qk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}#qk span{margin-inline-end:auto;padding-inline-start:4px}#qk button{background:rgb(0 0 0/.26);border-radius:14px;padding:0 13px;font-weight:700}
 h2.g{font-size:17px;margin:24px 20px 10px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px}
 .tile{background:var(--card);border-radius:22px;padding:16px;text-align:start;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
@@ -347,7 +348,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 <div><div class="find"><label for="q"><svg class="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ابحث في الأذكار" autocomplete="off" enterkeyhint="search"></label>
 <button class="ic" id="set" aria-label="الإعدادات"><svg class="s" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
 <div class="date"><span id="day"></span><span id="nxt"></span></div>
-<p class="why" id="why"></p><h1 id="ttl1"></h1><button id="go"></button></div></section>
+<p class="why" id="why"></p><h1 id="ttl1"></h1><button id="go"></button><div id="qk"></div></div></section>
 <section id="res" hidden></section>
 <div id="lists"><h2 class="g">أذكار اليوم</h2><div class="tiles" id="tiles"></div><h2 class="g">في مواضعها</h2><div class="rows" id="rows"></div><button id="tip" hidden></button></div>
 </main>
@@ -387,12 +388,15 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 #cnt{position:relative;width:104px;height:104px;border-radius:50%;background:var(--main);color:var(--on);font-weight:800;font-size:36px;line-height:1;transition:transform .12s}
 #cnt:active{transform:scale(.94)}#cnt small{display:block;font-size:13px;font-weight:400;margin-top:6px}
 #cnt .ck{width:38px;height:38px;margin:auto;stroke-width:2.6;display:block}#cnt>svg:first-child{position:absolute;inset:-7px;width:118px;height:118px;transform:rotate(-90deg) scaleY(-1);fill:none;stroke-width:5;stroke-linecap:round}
+#qr{display:flex;gap:8px;align-items:center;padding:0 16px 10px;font-size:14px;color:var(--soft)}#qr span{margin-inline-end:auto}#qr button{background:var(--tint);color:var(--main);border-radius:14px;padding:0 13px;font-weight:700}
+.mem{align-self:center;margin-top:12px;color:var(--main);font-weight:700;font-size:14px;padding:0 18px}.stg{align-self:center;margin-top:12px;background:var(--bg)}.stg button{font-size:14px}.mh{margin:6px 0 0;text-align:center;font-size:13px;color:var(--soft)}
+.hid{opacity:0;transition:opacity .15s}.g1 .hid{opacity:1;color:transparent;border-bottom:2px dotted var(--soft)}.peek .hid{opacity:1;color:inherit;border-color:transparent}.peek .dots{display:none}.card{-webkit-touch-callout:none}
 .end{margin:auto;text-align:center;padding:24px;display:grid;gap:8px;justify-items:center}.end h3{font-size:30px;margin:0}.end p{color:var(--soft);margin:0 0 14px}
 .end button{background:var(--main);color:var(--on);border-radius:16px;padding:12px 30px;font-weight:800}.end .alt{background:none;color:var(--main)}
 </style>
 <header class="top"><button class="ic" id="back" aria-label="رجوع"><svg class="s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="ttl"></h2>
 <div class="tools"><button class="ic thm"></button><button class="ic" id="size" aria-label="حجم الخط"><b>أ+</b></button><button class="ic" id="mode" aria-label="بطاقات أو قائمة"></button></div></header>
-<div class="seg" id="seg" aria-hidden="true"></div><div id="body"></div>
+<div class="seg" id="seg" aria-hidden="true"></div><div id="qr" hidden></div><div id="body"></div>
 <p class="hint" id="hint" hidden></p><footer class="foot" id="foot"><div><button class="ic" id="prev" aria-label="السابق"><svg class="s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="ic" id="undo" aria-label="إنقاص واحد"><svg class="s" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button></div>
 <button id="cnt"></button><div><button class="ic" id="fwd" aria-label="التالي"><svg class="s" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></footer>
 </main>
@@ -446,7 +450,7 @@ const PN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',magh:'المغر
 const hm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',hour12:false});
 
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,lv:2,tf:'33',tl:10,hm:0,src:1,sk:'',ao:'',g:0,mk:{},tp:0,sb:{i:0,c:0,a:33,n:0}};
+const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,lv:2,tf:'33',tl:10,hm:0,src:1,sk:'',ao:'',g:0,mk:{},mm:{},tq:'',tp:0,sb:{i:0,c:0,a:33,n:0}};
 try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v)}catch{}
 const save=()=>{try{localStorage.setItem('adhkari',JSON.stringify(S))}catch{}};
 const place=()=>{[LAT,LON]=S.g||[36.75,10.28];lp.t=0};
@@ -456,10 +460,27 @@ const cx=document.createElement('canvas').getContext('2d',{willReadFrequently:tr
 function bars(){const m=$('tc');if(!m&&!window.Phone)return;const b=hex(document.body,'backgroundColor'),top=VW==='home'?SKY:b;if(m)m.content=top;if(window.Phone)Phone.bars(top,VW==='home'?hex($('nav'),'backgroundColor'):b)}
 window.appTheme=n=>{document.documentElement.dataset.theme=n?'dark':'light';theme()};
 window.appBack=()=>{if($('dlg').open){$('dlg').close();return 1}if(VW!=='home'){home();return 1}if($('q').value){$('q').value='';find();return 1}return 0};
+// عند ضيق الوقت: Q ما اختير من الباب، وS.tq صلاةٌ سُبّح بعدها عشرًا لضيق الوقت
+let Q=null,NQ=0;const TF=()=>S.tq&&S.tq===S.sk?'10':S.tf;
 // ما يظهر من الباب بحسب الإعدادات ووقت الصلاة
-const L=k=>{const n=Date.now();if(n-lp.t>2e4||n<lp.t)lp={t:n,k:lastPrayer().k};return BABS[k].l.filter(x=>x.id===F||(x.x||0)<=S.lv&&(!x.w||x.w.includes(lp.k))&&(!x.f||x.f===S.tf)&&(!x.v||x.v===S.tl)&&(!x.c||S.hm))};
+const L=k=>{const n=Date.now();if(n-lp.t>2e4||n<lp.t)lp={t:n,k:lastPrayer().k};return BABS[k].l.filter(x=>x.id===F||(x.x||0)<=S.lv&&(!x.w||x.w.includes(lp.k))&&(!x.f||x.f===TF())&&(!x.v||x.v===S.tl)&&(!x.c||S.hm)&&(!Q||Q.s.has(x.id)))};
 const got=(k,x)=>(S.p[k]||{})[x.id]||0,full=(k,x)=>got(k,x)>=x.n,doneN=k=>L(k).filter(x=>full(k,x)).length,all=k=>doneN(k)===L(k).length;
 let K='sl',I=0,lock=0,left=0;
+
+// الثواني تقدير بقراءة متأنية: ١٢ حرفًا في الثانية، و٩ في القرآن
+const SEC=x=>x.id==='n12'?600:1.5+(x.n-got(x.b||K,x))*nz(x.t).length/(x.q?9:12);
+const secs=(k,l)=>l.reduce((a,x)=>a+SEC({...x,b:k}),0),ML={2:'دقيقتان',5:'٥ دقائق',10:'١٠ دقائق'},MI={2:'دقيقتين',5:'٥ دقائق',10:'١٠ دقائق'};
+// ما في الصحيحين أولًا، ثم بقية الثابت، ثم الآثار، ثم المحتمل، وما كان عددًا واحدًا لا يُجزّأ
+const rank=x=>/آخر ما يقول/.test(x.h)?0:x.x?x.x+2:/صحيح (البخاري|مسلم)/.test(x.r)?1:2,unit=x=>x.f?'f':x.c?'c':/^n[789]$/.test(x.id)?'n':/^(s2[23]|n1[67])$/.test(x.id)?'e':x.id;
+function quick(k,m){fresh();const u={};for(const x of L(k))if(!full(k,x))(u[unit(x)]??=[]).push(x);let t=m*60;const s=new Set;
+// ما يأخذ أكثر من نصف الوقت يؤخر، حتى لا يستغرقه ذكر واحد
+const g= Object.values(u).map((g,i)=>({g,i,r:Math.min(...g.map(rank))})).sort((a,b)=>a.r-b.r||a.i-b.i);
+for(const h of[m*30,m*60])for(const y of g){let l=y.g;if(y.d)continue;
+if(l[0].f&&secs(k,l)>Math.min(t,h)&&l[0].f!=='10'&&!l.some(x=>got(k,x))){const a=BABS[k].l.filter(x=>x.f==='10');if(secs(k,a)<=t){l=a;S.tq=S.sk}}
+const c=secs(k,l);if(c<=Math.min(t,h)){t-=c;y.d=1;l.forEach(x=>s.add(x.id))}}
+open(k,'',{s,m})}
+const quit=()=>{Q=null;if(S.tq&&!BABS.sl.l.some(x=>x.f==='10'&&got('sl',x)))S.tq=''};
+const qrow=k=>{if(BABS[k].list)return'';const a=secs(k,L(k).filter(x=>!full(k,x))),o=[2,5,10].filter(m=>m*60<a);return o.length?'<span>وقتي ضيق</span>'+o.map(m=>`<button data-q="${m}">${ML[m]}</button>`).join(''):''};
 
 function lastPrayer(){const n=Date.now(),t=times(new Date());let p=null;for(const k of PK)if(n>=t[k])p={k,at:t[k],id:key(new Date())+k};
 if(!p){const y=new Date(n-864e5);p={k:'isha',at:times(y).isha,id:key(y)+'isha'}}return p}
@@ -488,28 +509,35 @@ function show(v){for(const i of['home','read','sb'])$(i).hidden=i!==v;$('nav').h
 if(window.WEB){const a=history.state?.a;if(v!=='home'&&!a)history.pushState({a:1},'');else if(v==='home'&&a&&!popped)history.back()}}
 if(window.WEB)addEventListener('popstate',()=>{if(VW!=='home'){popped=1;home();popped=0}});
 const ring=f=>`<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" stroke="var(--line)"/>${f?`<circle cx="23" cy="23" r="21" stroke="var(--hot)" pathLength="100" stroke-dasharray="${f*100} 100"/>`:''}</svg>`;
-function home(){F='';fresh();show('home');sky();const n=Date.now(),s=suggest(),t=times(new Date());
+function home(){F='';quit();fresh();show('home');sky();const n=Date.now(),s=suggest(),t=times(new Date());
 let h='';try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(new Date(n+S.hj*864e5))}catch{}
 $('day').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long'})+(h?'، '+h:'');
 let nk=PK.find(k=>t[k]>n),nt=nk?t[nk]:times(new Date(n+864e5)).fajr;nk=nk||'fajr';$('nxt').textContent=PN[nk]+' '+hm(nt);
 $('why').textContent=s.w;$('ttl1').textContent=BABS[s.k].t;const li=BABS[s.k].list,c=li?0:doneN(s.k),a=L(s.k).length;
-$('go').innerHTML=`<span>${li?'افتح':c&&c<a?'أكمل':c===a?'إعادة':'ابدأ'}</span><small>${li?ar(a)+' دعاءً':ar(c)+' من '+ar(a)}</small>`;$('go').onclick=()=>open(s.k);
+$('go').innerHTML=`<span>${li?'افتح':c&&c<a?'أكمل':c===a?'إعادة':'ابدأ'}</span><small>${li?ar(a)+' دعاءً':ar(c)+' من '+ar(a)}</small>`;$('go').onclick=()=>{open(s.k);NQ=1;draw(1)};$('qk').innerHTML=qrow(s.k);$('qk').hidden=!$('qk').innerHTML;$('qk').onclick=e=>{const b=e.target.closest('button');if(b)quick(s.k,+b.dataset.q)};
 const o=DAILY.filter(k=>k!==s.k).sort((a,b)=>(S.o[b]||0)-(S.o[a]||0));
 $('tiles').innerHTML=o.map((k,i)=>{const c=doneN(k),a=L(k).length;return`<button class="tile${i===0&&o.length%2?' w':''}" data-k="${k}"><span class="r">${ring(c/a)}${ico(BABS[k].i)}</span><span><b style="color:var(--ink)">${BABS[k].t}</b>${c===a?'تمت':ar(c)+' من '+ar(a)}</span></button>`}).join('');
 $('rows').innerHTML=SPOTS.map(k=>`<button class="row" data-k="${k}">${ico(BABS[k].i)}<b>${BABS[k].t}</b><span>${ar(L(k).length)}</span></button>`).join('');
 const tn=/Tunis/.test(Intl.DateTimeFormat().resolvedOptions().timeZone),ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone,tip=!window.WEB?'':!S.g&&!tn?'المواقيت الآن لتونس. اضبطها على موقعك':!ap?'ثبّته على شاشة هاتفك':'';$('tip').hidden=!tip;$('tip').textContent=tip}
 
-function open(k,id){F=id||'';fresh();K=k;const at=id?L(k).findIndex(x=>x.id===id):null;S.o[k]=(S.o[k]||0)+1;const li=BABS[k].list;if(li||at==null&&all(k))S.p[k]={};save();
+function open(k,id,q){F=id||'';Q=q||null;NQ=0;fresh();K=k;const at=id?L(k).findIndex(x=>x.id===id):null;S.o[k]=(S.o[k]||0)+1;const li=BABS[k].list;if(li||at==null&&all(k))S.p[k]={};save();
 I=at??Math.max(0,L(k).findIndex(x=>!full(k,x)));show('read');draw(1);
 if(at!=null&&!one()){const c=$('body').children[at];c.scrollIntoView({block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1400)}}
 
 // بطاقة بطاقة أو قائمة. أبواب المواضع قائمة في الأصل إلا الأدعية الجامعة، ولكل باب اختياره
 const one=()=>(BABS[K].list?S.mk[K]||(K==='du'?'one':'many'):S.m)==='one';
-const card=(x,i)=>`<article class="card${!one()&&!BABS[K].list&&full(K,x)?' done':''}" data-i="${i}">${one()?'':`<span class="no">${ar(i+1)} من ${ar(L(K).length)}</span>`}${x.h?`<p class="how">${x.h}</p>`:''}<div class="txt${x.q?' q':x.t.length<34?' s':''}">${x.t}</div>${one()||BABS[K].list?'':`<button class="mini">${full(K,x)?'تم':ar(got(K,x))+' / '+ar(x.n)}</button>`}<p class="ref">${x.x&&!x.u?`<b>${x.x===1?'أثر موقوف':'محتمل، قيد البحث'}.</b> `:''}${x.r}${S.src&&x.s?`<span>الجمع: ${x.s==='جد'?'الجنيد والدرر':x.s==='ج'?'الجنيد':'الدرر'}</span>`:''}</p></article>`;
+// الحفظ: ١ تُخفى كلمة من كل ثلاث، ٢ يبقى أول كلمتين. لا يُخفى شيء من القرآن
+const memo=x=>one()&&!x.q&&x.id!=='n12'&&x.t.split(' ').length>5;
+const veil=(t,g)=>{const w=t.split(' ');return g===1?w.map((a,i)=>i%3===2?`<span class="hid">${a}</span>`:a).join(' '):w.slice(0,2).join(' ')+'<span class="dots"> …</span> <span class="hid">'+w.slice(2).join(' ')+'</span>'};
+const mbar=x=>{if(!memo(x))return'';const g=S.mm[x.id]||0;return g?`<div class="aim stg">${['كامل','ناقص','أوله'].map((n,i)=>`<button data-m="${i}" class="${i===g?'on':''}">${n}</button>`).join('')}</div><p class="mh">${g===1?'اضغط مطولًا على الذكر ليظهر المخفي':'اقرأه من حفظك، واضغط مطولًا إن نسيت'}</p>`:'<button class="mem" data-m="1">احفظه</button>'};
+const card=(x,i)=>`<article class="card${!one()&&!BABS[K].list&&full(K,x)?' done':''}" data-i="${i}">${one()?'':`<span class="no">${ar(i+1)} من ${ar(L(K).length)}</span>`}${x.h?`<p class="how">${x.h}</p>`:''}<div class="txt${x.q?' q':x.t.length<34?' s':''}${memo(x)&&S.mm[x.id]?' g'+S.mm[x.id]:''}">${memo(x)&&S.mm[x.id]?veil(x.t,S.mm[x.id]):x.t}</div>${mbar(x)}${one()||BABS[K].list?'':`<button class="mini">${full(K,x)?'تم':ar(got(K,x))+' / '+ar(x.n)}</button>`}<p class="ref">${x.x&&!x.u?`<b>${x.x===1?'أثر موقوف':'محتمل، قيد البحث'}.</b> `:''}${x.r}${S.src&&x.s?`<span>الجمع: ${x.s==='جد'?'الجنيد والدرر':x.s==='ج'?'الجنيد':'الدرر'}</span>`:''}</p></article>`;
 function draw(top){const l=L(K),b=$('body'),o1=one(),li=BABS[K].list&&!o1,end=!li&&I>=l.length;b.className=li?'list':o1?'one':'many';b.style.setProperty('--z',S.z);
 $('mode').innerHTML=`<svg class="s" viewBox="0 0 24 24">${o1?'<path d="M4 6h16M4 12h16M4 18h16"/>':'<rect x="5" y="4" width="14" height="16" rx="3"/>'}</svg>`;
 $('seg').hidden=!!li;if(!li)$('seg').innerHTML=l.map((x,i)=>`<i class="${o1&&i===I?'now':full(K,x)?'on':''}"></i>`).join('');$('foot').hidden=!o1||end;
-$('ttl').innerHTML=BABS[K].t+(end?'':`<small>${o1?`${ar(I+1)} من ${ar(l.length)}`:li?ar(l.length)+(l.length>10?' ذكرًا':' أذكار'):`تم ${ar(doneN(K))} من ${ar(l.length)}`}</small>`);$('hint').hidden=!o1||end||S.tp>4;
+$('ttl').innerHTML=BABS[K].t+(end?'':`<small>${o1?`${ar(I+1)} من ${ar(l.length)}${Q?' · في '+MI[Q.m]:''}`:li?ar(l.length)+(l.length>10?' ذكرًا':' أذكار'):`تم ${ar(doneN(K))} من ${ar(l.length)}`}</small>`);$('hint').hidden=!o1||end||S.tp>4;
+const qh=!Q&&!NQ&&!F&&!end&&!doneN(K)&&!(o1&&I)?qrow(K):'';$('qr').innerHTML=qh;$('qr').hidden=!qh;
+if(end&&Q&&all(K)){const q=Q;Q=null;const n=L(K).length-doneN(K);Q=q;if(n){b.innerHTML=`<div class="end"><h3>تم ما يسعه الوقت</h3><p>بقي في باب «${BABS[K].t}» ${n===1?'ذكر واحد لم تقرأه':n===2?'ذكران لم تقرأهما':ar(n)+(n>10?' ذكرًا':' أذكار')+' لم تقرأها'}.</p><button id="hm">الرئيسة</button><button id="ag" class="alt">أكمل الباقي</button></div>`;
+$('hm').onclick=home;$('ag').onclick=()=>open(K);return}Q=null}
 if(end){const s=suggest(),nx=!s.auto&&s.k!==K&&!BABS[s.k].list&&!all(s.k)?s.k:'';
 b.innerHTML=`<div class="end"><h3>${all(K)?'تمت':'انتهى الباب'}</h3><p>${all(K)?BABS[K].t+'، تقبل الله.':'بقي '+ar(l.length-doneN(K))+' لم يتم.'}</p>${nx?`<button id="nx">${BABS[nx].t}</button>`:''}<button id="hm" class="${nx?'alt':''}">الرئيسة</button><button id="ag" class="alt">${all(K)?'إعادة':'أكمل ما بقي'}</button></div>`;
 $('hm').onclick=home;if(nx)$('nx').onclick=()=>open(nx);$('ag').onclick=()=>{if(all(K))S.p[K]={};I=Math.max(0,l.findIndex(x=>!full(K,x)));save();draw(1)};return}
@@ -556,12 +584,16 @@ let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e
 $('insb').onclick=async()=>{const e=ask;ask=null;await e?.prompt();opts()};
 $('g0').onclick=()=>{S.g=0;save();place();opts()};
 $('g1').onclick=()=>{$('gs').textContent='يُحدَّد…';if(!navigator.geolocation)return void($('gs').textContent='المتصفح لا يتيح الموقع');navigator.geolocation.getCurrentPosition(p=>{S.g=[+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)];save();place();opts()},()=>{$('gs').textContent='لم يُسمح بالموقع أو تعذر تحديده'},{timeout:15e3,maximumAge:864e5})};
-$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=OPT.find(o=>o[0]===b.dataset.k)[3][b.dataset.i][0];save();theme();opts()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=OPT.find(o=>o[0]===b.dataset.k)[3][b.dataset.i][0];if(b.dataset.k==='tf')S.tq='';save();theme();opts()};
 $('set').onclick=()=>{opts();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('dlg').onclose=home;$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 
 for(const i of['tiles','rows'])$(i).onclick=e=>{const b=e.target.closest('[data-k]');if(b)open(b.dataset.k)};$('tip').onclick=()=>{if(ask&&/ثب/.test($('tip').textContent))return void $('insb').click();$('set').click();$('dlg').scrollTop=9999};
 $('nh').onclick=()=>{$('q').value='';find();scrollTo({top:0,behavior:'smooth'})};$('nd').onclick=()=>open('du');
-$('body').onclick=e=>{const c=e.target.closest('.card');if(c)hit(+c.dataset.i)};$('cnt').onclick=()=>hit(I);$('back').onclick=home;
+let pk=0,pt=0;const drop=()=>{clearTimeout(pt);const c=$('body').querySelector('.peek');if(c){c.classList.remove('peek');pk=Date.now()}};
+$('body').onpointerdown=e=>{const c=e.target.closest('.card');if(c?.querySelector('.hid')&&!e.target.closest('button'))pt=setTimeout(()=>{c.classList.add('peek');buzz(20)},350)};
+for(const n of['pointerup','pointercancel','pointerleave'])$('body').addEventListener(n,drop);$('body').oncontextmenu=e=>{if(e.target.closest('.card')?.querySelector('.hid'))e.preventDefault()};
+$('qr').onclick=e=>{const b=e.target.closest('button');if(b&&!lock)quick(K,+b.dataset.q)};
+$('body').onclick=e=>{const m=e.target.closest('[data-m]'),c=e.target.closest('.card');if(m){if(!lock){const x=L(K)[I],g=+m.dataset.m;if(g)S.mm[x.id]=g;else delete S.mm[x.id];save();draw(1)}return}if(Date.now()-pk<500)return;if(c)hit(+c.dataset.i)};$('cnt').onclick=()=>hit(I);$('back').onclick=home;
 $('prev').onclick=()=>{if(I&&!lock){I--;draw(1)}};$('fwd').onclick=()=>{if(!lock){I++;draw(1)}};
 $('undo').onclick=()=>{const x=L(K)[I];if(!lock&&x&&got(K,x)){S.p[K][x.id]--;save();draw()}};
 $('size').onclick=()=>{const z=[.85,1,1.2,1.4];S.z=z[(z.indexOf(S.z)+1)%4];save();draw()};
