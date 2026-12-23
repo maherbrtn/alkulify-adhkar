@@ -282,7 +282,7 @@ mq.addEventListener('change',theme);
 for(const b of document.querySelectorAll('.thm'))b.onclick=()=>{const t=now()==='dark'?'light':'dark';S.th=t===sys()?'auto':t;save();theme()};
 const OPT=[['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['hj','التاريخ الهجري','تقويم أم القرى، ويُعدَّل بحسب الرؤية',[[-1,'−١'],[0,'٠'],[1,'+١']]],['lv','المادة المعروضة','',[[0,'الثابت'],[1,'والآثار'],[2,'والمحتمل']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
 // يُرفع رقم الإصدار وتاريخه مع كل نشر
-const VER=['1.4','2026-12-23'];
+const VER=['1.5','2026-12-23'];
 function opts(){$('ver').textContent='الإصدار '+VER[0].replace(/\d/g,d=>ar(+d))+'، '+new Date(VER[1]+'T12:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
 const t=times(new Date());$('pt').innerHTML=PK.map(k=>`<span>${PN[k]}<b>${hm(t[k])}</b></span>`).join('');
 $('g0').className=S.g?'':'on';$('g1').className=S.g?'on':'';$('gt').textContent='مواقيت محسوبة لاقتراح الذكر '+(S.g?'في موقعك':'في تونس وضواحيها')+'، وقد تختلف عن الرسمية بدقائق.';$('gs').textContent='يبقى في هاتفك ولا يُرسل';
