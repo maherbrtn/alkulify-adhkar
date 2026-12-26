@@ -493,7 +493,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 <svg id="hz" viewBox="0 0 340 112" aria-hidden="true"></svg><div class="rg"><input id="ai" type="range" min="12" max="18" step=".5" aria-label="زاوية الإمساك"><input id="ap" type="range" min="12" max="18" step=".5" aria-label="زاوية الصلاة"></div><div class="tk" id="tk"></div>
 <div class="tri3" id="f3"></div><p id="fn" style="margin:10px 0 0;font-size:14px;color:var(--hot)" hidden></p>
 <details><summary>كل الزوايا</summary><div id="angs"></div></details>
-<details><summary>لماذا وقتان؟</summary><p><b>الزاوية</b> مقدار نزول الشمس تحت الأفق. وأرصاد منشورة بالعين في صحارٍ من مصر وليبيا والسعودية جعلت تبيّن الفجر عند نحو ١٤ إلى ١٥ درجة، ورآه راصدون في الأردن قبل ذلك، عند ١٦٫٧٥. فهو تقدير لا يقين، ويختلف بصفاء الجو والمكان.</p><p><b>لذلك وقتان:</b> إمساك مبكر وصلاة متأخرة، وما بينهما احتياط.</p><p><b>والأحوط في الصوم</b> أن تمسك على أذان بلدك. وهو معنى كلام الشيخ الخليفي في شرح زاد المسافر: يحتاط على أذانهم فيمسك، ويتأخر في صلاة الفجر قليلًا.</p></details></section>
+<details><summary>لماذا وقتان؟</summary><p><b>الزاوية</b> مقدار نزول الشمس تحت الأفق. وأرصاد منشورة بالعين في صحارٍ من مصر وليبيا والسعودية جعلت تبيّن الفجر عند نحو ١٤ إلى ١٥ درجة، ورآه راصدون في الأردن قبل ذلك، عند ١٦٫٧٥، فجُعل الإمساك هنا قبله على ١٧. فهو تقدير لا يقين، ويختلف بصفاء الجو والمكان.</p><p><b>لذلك وقتان:</b> إمساك مبكر وصلاة متأخرة، وما بينهما احتياط.</p><p><b>والأحوط في الصوم</b> أن تمسك على أذان بلدك. وهو معنى كلام الشيخ الخليفي في شرح زاد المسافر: يحتاط على أذانهم فيمسك، ويتأخر في صلاة الفجر قليلًا.</p></details></section>
 <section class="bx"><h3>الليل</h3><p id="nsub"></p><div class="two" id="n2"></div><div class="nb" id="nb"></div>
 <details><summary>كيف حُسب؟</summary><p>من غروب الشمس إلى وقت الإمساك. قال الإمام أحمد: «قيام الليل من المغرب إلى طلوع الفجر» (رواية المروذي، بدائع الفوائد ٣/ ١٠٣٢).</p><p>وقال ابن تيمية: «ينبغي أن يكون الليل الذي يعتبر نصفه: أوله غروب الشمس، وآخره طلوعها» (شرح العمدة ٢/ ١١٨). <span id="alt"></span></p><p id="dwd"></p></details></section>
 <section class="bx"><h3>الضحى</h3><div class="two" id="d2"></div><p>وأفضله إذا اشتد الحر.</p><span class="fx">ثابت، لا يتغير بزاوية الفجر</span>
@@ -555,8 +555,8 @@ const DAILY=['sl','am','pm','nw','wk'],SPOTS=['du','wd','mz','wt','by','kr','mr'
 let LAT=36.82,LON=10.17,TZ,LAND=LANDS[0],TOWN='تونس',AUTO=0;const R=Math.PI/180;
 const sunAt=ms=>{const D=ms/864e5+2440587.5-2451545,g=(357.529+.98560028*D)*R,q=280.459+.98564736*D,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*D)*R;
 let eq=q/15-Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15;eq-=24*Math.round(eq/24);return[eq,Math.asin(Math.sin(e)*Math.sin(L))]};
-// دقائق يزيدها تقويم البلد على الحساب: الفجر، الظهر، العصر، المغرب، العشاء. تونس من أوقات المعهد الوطني للرصد الجوي، ديسمبر ٢٠٢٦
-const ADD={TN:[-.5,7,-.3,2.7,.5]};let tc={};
+// دقائق يزيدها تقويم البلد على الحساب: الفجر، الظهر، العصر، المغرب، العشاء. تونس من أوقات المعهد الوطني للرصد الجوي، ديسمبر ٢٠٢٦. وتركيا والإمارات من مكتبة adhan-js (رخصة MIT)
+const ADD={TN:[-.5,7,-.3,2.7,.5],TR:[0,5,4,7,0],AE:[0,3,3,3,0]};let tc={};
 function times(d){const id=[d.getFullYear(),d.getMonth(),d.getDate()]+'';if(tc[id])return tc[id];const u=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12),f=LAT*R;
 const at=(a,s)=>{let x=u-LON*24e4;for(let i=0;i<5;i++){const[eq,dc]=sunAt(x),g=typeof a==='function'?a(dc):a;x=u-(LON/15+eq)*36e5+(s?s*Math.acos((Math.sin(g*R)-Math.sin(f)*Math.sin(dc))/(Math.cos(f)*Math.cos(dc)))/R/15*36e5:0)}return x};
 const[,,,af,ai]=LAND,noon=at(0,0),rise=at(-.833,-1)||noon-216e5,set=at(-.833,1)||noon+216e5,nt=(864e5-(set-rise))/7;// حيث لا يغيب الشفق: سبع الليل
@@ -571,7 +571,7 @@ const PN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',magh:'المغر
 const hm=t=>new Date(Math.round(t/MIN)*MIN).toLocaleTimeString(NU(),{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
 
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},tq:'',tp:0,sb:{i:0,c:0,a:33,n:0},fi:16,fp:13.5,ad:0,dg:'ar',c:'',tz:''};
+const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},tq:'',tp:0,sb:{i:0,c:0,a:33,n:0},fi:17,fp:13.5,ad:0,dg:'ar',c:'',tz:''};
 try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v);delete S.mm;delete S.lv;delete S.fa}catch{}
 const save=()=>{try{localStorage.setItem('adhkari',JSON.stringify(S))}catch{}};
 const DTZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -723,7 +723,7 @@ function tcard(){const n=Date.now(),o=parts(n),c=cur(o,n),N=night(n),t=times(new
 $('tmc').innerHTML=`<span class="hd"><span><b>${c.k}</b>${/ليل/.test(c.w)?' من الليل':''}</span><span>يبقى ${dur(c.b-n)}</span></span><span class="bar"><i style="flex:1;--p:${((n-c.a)/(c.b-c.a)*100).toFixed(1)}%"></i></span><span class="tri"><span>نصف الليل<b>${hm(N.h)}</b></span><span>الثلث الأخير<b>${hm(N.t2)}</b></span><span>الضحى<b>${hm(D.d0)}</b></span></span>`}
 let sv=0;const setA=(k,a)=>{MV=k;S[k]=Math.min(18,Math.max(12,a));if(k==='fi')S.fp=Math.min(S.fp,S.fi);else S.fi=Math.max(S.fi,S.fp);tc={};lp.t=0;dial();cards();clearTimeout(sv);sv=setTimeout(save,300)};
 $('ai').oninput=e=>{buzz(8);setA('fi',30-e.target.value)};$('ap').oninput=e=>{buzz(8);setA('fp',30-e.target.value)};
-$('angs').onclick=e=>{const b=e.target.closest('button');if(b){const a=+b.dataset.a;setA(a>=15?'fi':'fp',a)}};
+$('angs').onclick=e=>{const b=e.target.closest('button');if(b){const a=+b.dataset.a;setA(a>=15.5?'fi':'fp',a)}};
 $('nxt').onclick=$('tmc').onclick=tm;$('tback').onclick=home;$('where').onclick=()=>places();
 setInterval(()=>{if(document.hidden)return;if(VW==='tm')dial();else if(VW==='home')tcard()},3e4);
 // اختيار المدينة
