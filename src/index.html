@@ -123,11 +123,12 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 .bx{background:var(--card);border-radius:24px;margin:14px 16px 0;padding:18px 16px}
 .bx h3{margin:0;font-size:20px;line-height:1.35}.bx>p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 #hz{display:block;width:100%;border-radius:16px;margin:12px 0 4px}
-#ang{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;touch-action:pan-y;cursor:pointer}
-#ang::-webkit-slider-runnable-track{height:12px;border-radius:12px;background:linear-gradient(to left,#0d2c4c,#8b8f9c 45%,#f3b98a)}#ang::-moz-range-track{height:12px;border-radius:12px;background:linear-gradient(to left,#0d2c4c,#8b8f9c 45%,#f3b98a)}
-#ang::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:var(--hot);border:4px solid var(--card);box-shadow:0 1px 6px rgb(0 0 0/.35)}#ang::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--hot);border:4px solid var(--card)}
+.rg{position:relative;height:44px}.rg::before{content:"";position:absolute;inset:16px 0;border-radius:12px;background:linear-gradient(to left,#0d2c4c,#8b8f9c 45%,#f3b98a)}
+.rg input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:44px;background:none;margin:0;pointer-events:none;--c:var(--main)}#ap{--c:var(--hot)}
+.rg input::-webkit-slider-runnable-track{height:44px;background:none}.rg input::-moz-range-track{height:44px;background:none}
+.rg input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;cursor:pointer;width:36px;height:36px;margin-top:4px;border-radius:50%;background:var(--c);border:4px solid var(--card);box-shadow:0 1px 6px rgb(0 0 0/.35)}.rg input::-moz-range-thumb{pointer-events:auto;cursor:pointer;width:28px;height:28px;border-radius:50%;background:var(--c);border:4px solid var(--card)}
 .tk{display:flex;justify-content:space-between;padding:0 9px;font-size:13px;color:var(--soft)}.tk .on{color:var(--hot);font-weight:800}
-.tri3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.tri3>div{background:var(--tint);border-radius:16px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.5}.tri3 b{display:block;font-size:24px;line-height:1.35}.tri3 .k{background:var(--main);color:var(--on)}.tri3 span{display:block;font-weight:700;font-size:14px}
+.tri3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.tri3>div{background:var(--tint);border-radius:16px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.5}.tri3 b{display:block;font-size:24px;line-height:1.35}.tri3 .k{background:var(--main);color:var(--on)}.tri3 .h{background:light-dark(#d9541e,#ff9a62);color:light-dark(#fff,#2a0f02)}.tri3 span{display:block;font-weight:700;font-size:14px}
 .bx details{margin-top:12px;border-top:1px solid var(--line)}.bx summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--main);font-weight:700;font-size:14px;list-style:none}.bx summary::-webkit-details-marker{display:none}.bx summary::after{content:"+";font-size:20px}.bx details[open] summary::after{content:"−"}
 .bx details p{margin:0 0 10px;font-size:14px;line-height:1.8;color:var(--soft)}.bx details p b{color:var(--ink)}
 #angs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:10px}#angs button{background:var(--bg);border-radius:12px;font-size:13px;color:var(--soft);padding:6px 0}#angs b{display:block;color:var(--ink);font-size:16px}#angs .on{outline:2px solid var(--hot)}
@@ -139,15 +140,15 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 </style>
 <div class="nite"><header class="top"><button class="ic" id="tback" aria-label="رجوع"><svg class="s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2>المواقيت</h2><button class="ic thm"></button></header>
 <button id="where"></button><svg id="dial" viewBox="-26 -6 412 376" role="img" aria-label="ساعة اليوم والليلة"></svg><div id="five"></div></div>
-<section class="bx"><h3>الفجر</h3><p>حرّك الزاوية، فتتغير معها أقسام الليل.</p>
-<svg id="hz" viewBox="0 0 340 112" aria-hidden="true"></svg><input id="ang" type="range" min="12" max="18" step=".5" aria-label="زاوية تبيّن الفجر"><div class="tk" id="tk"></div>
+<section class="bx"><h3>الفجر</h3><p>حرّك الدائرتين: الزرقاء للإمساك، والبرتقالية للصلاة.</p>
+<svg id="hz" viewBox="0 0 340 112" aria-hidden="true"></svg><div class="rg"><input id="ai" type="range" min="12" max="18" step=".5" aria-label="زاوية الإمساك"><input id="ap" type="range" min="12" max="18" step=".5" aria-label="زاوية الصلاة"></div><div class="tk" id="tk"></div>
 <div class="tri3" id="f3"></div><p id="fn" style="margin:10px 0 0;font-size:14px;color:var(--hot)" hidden></p>
 <details><summary>كل الزوايا</summary><div id="angs"></div></details>
-<details><summary>لماذا وقتان؟</summary><p><b>الزاوية</b> مقدار نزول الشمس تحت الأفق. وتقاويم البلاد تختلف فيها، وأكثر ما جُمع من الأرصاد يجعل تبيّن الفجر بين ١٤ و١٥٫٥ درجة. وهو تقدير لا يقين، ويختلف بصفاء الجو والمكان.</p><p><b>القاعدة هنا:</b> أمسك على الأسبق من الوقتين، وصلِّ على المتأخر منهما. احتياطًا للصوم والصلاة معًا. وهذا معنى ما قاله الشيخ الخليفي في شرح زاد المسافر: يحتاط على أذانهم فيمسك، ويتأخر في صلاة الفجر قليلًا.</p><p><b>من يصلي في البيت</b> عند سماع الأذان فلينظر إلى وقت الصلاة لا إلى وقت الأذان.</p></details></section>
+<details><summary>لماذا وقتان؟</summary><p><b>الزاوية</b> مقدار نزول الشمس تحت الأفق. وأرصاد منشورة بالعين في صحارٍ من مصر وليبيا والسعودية جعلت تبيّن الفجر عند نحو ١٤ إلى ١٥ درجة، ورآه راصدون في الأردن قبل ذلك، عند ١٦٫٧٥. فهو تقدير لا يقين، ويختلف بصفاء الجو والمكان.</p><p><b>لذلك وقتان:</b> إمساك مبكر وصلاة متأخرة، وما بينهما احتياط.</p><p><b>والأحوط في الصوم</b> أن تمسك على أذان بلدك. وهو معنى كلام الشيخ الخليفي في شرح زاد المسافر: يحتاط على أذانهم فيمسك، ويتأخر في صلاة الفجر قليلًا.</p></details></section>
 <section class="bx"><h3>الليل</h3><p id="nsub"></p><div class="two" id="n2"></div><div class="nb" id="nb"></div>
-<details><summary>كيف حُسب؟</summary><p>من غروب الشمس إلى الفجر الذي اخترته. قال الإمام أحمد: «قيام الليل من المغرب إلى طلوع الفجر» (رواية المروذي، بدائع الفوائد ٣/ ١٠٣٢).</p><p>وقال ابن تيمية: «ينبغي أن يكون الليل الذي يعتبر نصفه: أوله غروب الشمس، وآخره طلوعها» (شرح العمدة ٢/ ١١٨). <span id="alt"></span></p><p id="dwd"></p></details></section>
+<details><summary>كيف حُسب؟</summary><p>من غروب الشمس إلى وقت الإمساك. قال الإمام أحمد: «قيام الليل من المغرب إلى طلوع الفجر» (رواية المروذي، بدائع الفوائد ٣/ ١٠٣٢).</p><p>وقال ابن تيمية: «ينبغي أن يكون الليل الذي يعتبر نصفه: أوله غروب الشمس، وآخره طلوعها» (شرح العمدة ٢/ ١١٨). <span id="alt"></span></p><p id="dwd"></p></details></section>
 <section class="bx"><h3>الضحى</h3><div class="two" id="d2"></div><p>وأفضله إذا اشتد الحر.</p><span class="fx">ثابت، لا يتغير بزاوية الفجر</span>
-<details><summary>كيف حُسب؟</summary><p>قال الإمام أحمد: «إذا طلعت الشمس فارتفعت قيد رمح أو رمحين فالصلاة مقبولة حتى يقوم قائم الظهيرة وذلك قبل الزوال، فإذا قارب الزوال فأمسك عن الصلاة» (مسائل صالح ٢/ ١٧٣).</p><p>وقدّرنا الرمح بعشرين دقيقة بعد الشروق، والاحتياط قبل الظهر بربع ساعة. وهذا تقدير، لا نص فيه بالدقائق.</p></details></section>
+<details><summary>كيف حُسب؟</summary><p>قال الإمام أحمد: «إذا طلعت الشمس فارتفعت قيد رمح أو رمحين فالصلاة مقبولة حتى يقوم قائم الظهيرة وذلك قبل الزوال، فإذا قارب الزوال فأمسك عن الصلاة» (مسائل صالح ٢/ ١٧٣).</p><p>ولا نص عند المتقدمين في الرمح بالدقائق. وقدّره معاصرون بنحو ربع ساعة بعد الشروق، وأُخذ هنا بالأحوط: أن ترتفع الشمس ٣ درجات، وهو في تونس نحو ٢٠ دقيقة.</p><p>وآخره قبل الزوال بعشر دقائق على الأقل، احتياطًا لوقت النهي.</p></details></section>
 </main>
 
 <main id="sb" hidden>
@@ -196,7 +197,7 @@ dialog h2{margin:0 0 6px;font-size:20px}.opt{display:flex;justify-content:space-
 </dialog>
 
 <script>{
-const $=i=>document.getElementById(i),ar=n=>n.toLocaleString('ar-EG',{useGrouping:false}),MIN=6e4;
+const $=i=>document.getElementById(i),NU=()=>S.dg==='en'?'ar-EG-u-nu-latn':'ar-EG-u-nu-arab',ar=n=>n.toLocaleString(NU(),{useGrouping:false}),MIN=6e4;
 const IC={drop:'<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 01-13 0C5.500 10 12 3 12 3z"/>',cres:'<path d="M17 4a8.500 8.500 0 100 16 9.500 9.500 0 010-16z"/><path d="M19 9v4M17 11h4"/>',hand:'<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>',arch:'<path d="M5 21V11a7 7 0 0114 0v10z"/><path d="M9 21v-8a3 3 0 016 0v8"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',dusk:'<path d="M3 18h18M7 18a5 5 0 0110 0M12 5v4M9.5 7l2.5 2.5L14.5 7M4.5 12.5l1.5 1M19.5 12.5l-1.5 1"/>',moon:'<path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.500 10.500z"/>',rise:'<path d="M3 18h18M7 18a5 5 0 0110 0M12 9.500V5M9.500 7.500L12 5l2.500 2.500M4.500 12.500l1.500 1M19.500 12.500l-1.500 1"/>',star:'<path d="M12 3l2.200 3.800 4.200-1.200-1.200 4.200L21 12l-3.800 2.200 1.200 4.200-4.200-1.200L12 21l-2.200-3.800-4.200 1.200 1.200-4.200L3 12l3.800-2.200-1.200-4.200 4.200 1.200z"/>',door:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-6h4v6"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M4 15h16"/>',road:'<path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>',heart:'<path d="M12 20S4 15 4 9.500A4.300 4.300 0 0112 7.500a4.300 4.300 0 018 2C20 15 12 20 12 20z"/>',cloud:'<path d="M7 15a4 4 0 01.500-8A5.500 5.500 0 0118 8.500a3.300 3.300 0 01-.500 6.500z"/><path d="M8 18l-1 2.500M12.500 18l-1 2.500M17 18l-1 2.500"/>'};
 const ico=i=>`<svg class="s" viewBox="0 0 24 24">${IC[i]}</svg>`;
 const DAILY=['sl','am','pm','nw','wk'],SPOTS=['du','wd','mz','wt','by','kr','mr','sy','sf','mt'];
@@ -205,22 +206,24 @@ const DAILY=['sl','am','pm','nw','wk'],SPOTS=['du','wd','mz','wt','by','kr','mr'
 let LAT=36.82,LON=10.17,TZ,LAND=LANDS[0],TOWN='تونس',AUTO=0;const R=Math.PI/180;
 const sunAt=ms=>{const D=ms/864e5+2440587.5-2451545,g=(357.529+.98560028*D)*R,q=280.459+.98564736*D,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*D)*R;
 let eq=q/15-Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15;eq-=24*Math.round(eq/24);return[eq,Math.asin(Math.sin(e)*Math.sin(L))]};
-let tc={};
+// دقائق يزيدها تقويم البلد على الحساب: الفجر، الظهر، العصر، المغرب، العشاء. تونس من أوقات المعهد الوطني للرصد الجوي، ديسمبر ٢٠٢٦
+const ADD={TN:[-.5,7,-.3,2.7,.5]};let tc={};
 function times(d){const id=[d.getFullYear(),d.getMonth(),d.getDate()]+'';if(tc[id])return tc[id];const u=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12),f=LAT*R;
 const at=(a,s)=>{let x=u-LON*24e4;for(let i=0;i<5;i++){const[eq,dc]=sunAt(x),g=typeof a==='function'?a(dc):a;x=u-(LON/15+eq)*36e5+(s?s*Math.acos((Math.sin(g*R)-Math.sin(f)*Math.sin(dc))/(Math.cos(f)*Math.cos(dc)))/R/15*36e5:0)}return x};
 const[,,,af,ai]=LAND,noon=at(0,0),rise=at(-.833,-1)||noon-216e5,set=at(-.833,1)||noon+216e5,nt=(864e5-(set-rise))/7;// حيث لا يغيب الشفق: سبع الليل
-const ang=a=>at(-a,-1),off=ang(af)||rise-nt,fajr=off+(2+S.ad)*MIN,seen=ang(S.fa)||off,pray=Math.max(fajr,seen);
-return tc[id]={noon,rise,set,fajr,seen,pray,stop:Math.min(fajr,seen),iq:Math.max(pray,ang(13.5)||0),ang,
-dhuhr:noon+2*MIN,asr:(at(dc=>Math.atan(1/(1+Math.tan(Math.abs(f-dc))))/R,1)||noon+108e5)+MIN,magh:set+4*MIN,isha:ai>30?set+(4+ai)*MIN:(at(-ai,1)||set+nt)+MIN,d0:rise+20*MIN,d1:noon-13*MIN}}
+const ang=a=>at(-a,-1),X=ADD[LAND[0]]||[0,1,0,1,0],off=ang(af)||rise-nt,fajr=off+(X[0]+S.ad)*MIN,stop=ang(S.fi)||off,pray=Math.max(stop,ang(S.fp)||off);
+const dhuhr=noon+X[1]*MIN;return tc[id]={noon,rise,set,fajr,pray,stop,ang,dhuhr,asr:(at(dc=>Math.atan(1/(1+Math.tan(Math.abs(f-dc))))/R,1)||noon+108e5)+X[2]*MIN,magh:set+X[3]*MIN,isha:ai>30?set+(X[3]+ai)*MIN:(at(-ai,1)||set+nt)+X[4]*MIN,
+// الضحى: من ارتفاع الشمس ٣ درجات، إلى الأسبق من: الظهر إلا ربع ساعة، والزوال إلا عشر دقائق
+d0:at(3,-1)||rise+20*MIN,d1:Math.min(dhuhr-15*MIN,noon-10*MIN)}}
 const DAY=864e5;
 // الليلة الحاضرة، أو القادمة إن كنا في النهار. من الغروب إلى الفجر المختار
-function night(n=Date.now()){const t=times(new Date(n)),cur=n<t.seen,a=cur?times(new Date(n-DAY)).set:t.set,e=cur?t:times(new Date(n+DAY)),z=e.seen,l=z-a;return{cur,a,z,t1:a+l/3,h:a+l/2,t2:a+l*2/3,s5:a+l*5/6,alt:(a+e.rise)/2,alt2:a+(e.rise-a)*2/3,rise:e.rise}}
+function night(n=Date.now()){const t=times(new Date(n)),cur=n<t.stop,a=cur?times(new Date(n-DAY)).set:t.set,e=cur?t:times(new Date(n+DAY)),z=e.stop,l=z-a;return{cur,a,z,t1:a+l/3,h:a+l/2,t2:a+l*2/3,s5:a+l*5/6,alt:(a+e.rise)/2,alt2:a+(e.rise-a)*2/3,rise:e.rise}}
 const PN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',magh:'المغرب',isha:'العشاء'},PK=Object.keys(PN);
-const hm=t=>new Date(Math.round(t/MIN)*MIN).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
+const hm=t=>new Date(Math.round(t/MIN)*MIN).toLocaleTimeString(NU(),{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
 
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},tq:'',tp:0,sb:{i:0,c:0,a:33,n:0},fa:14.5,ad:0,c:'',tz:''};
-try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v);delete S.mm;delete S.lv}catch{}
+const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},tq:'',tp:0,sb:{i:0,c:0,a:33,n:0},fi:16,fp:13.5,ad:0,dg:'ar',c:'',tz:''};
+try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v);delete S.mm;delete S.lv;delete S.fa}catch{}
 const save=()=>{try{localStorage.setItem('adhkari',JSON.stringify(S))}catch{}};
 const DTZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone;
 // المكان: موقع الهاتف بإذنه، أو مدينة مختارة، أو عاصمة البلد من توقيت الهاتف دون إذن
@@ -263,7 +266,7 @@ const p=lastPrayer();if(S.sk!==p.id){S.sk=p.id;S.p.sl={}}save()}
 // ما الذي يناسب هذه الساعة؟
 function suggest(){const n=Date.now(),t=times(new Date()),p=lastPrayer(),m=(n-p.at)/MIN,[a,b]=p.k==='magh'?[5,45]:[10,60];
 if(m>=a&&m<=b&&!all('sl'))return{k:'sl',w:`بعد صلاة ${PN[p.k]}`,auto:p.id};
-if(n<t.pray){const N=night(n);if(n>=t.stop)return{k:'wk',w:'قبل تبيّن الفجر'};if(n>=N.t2)return{k:'wk',w:'الثلث الأخير من الليل'};return all('nw')?{k:'wk',w:'من الليل'}:{k:'nw',w:'قبل النوم'}}
+if(n<t.pray){const N=night(n);if(n>=t.stop)return{k:'wk',w:'احتياط الفجر'};if(n>=N.t2)return{k:'wk',w:'الثلث الأخير من الليل'};return all('nw')?{k:'wk',w:'من الليل'}:{k:'nw',w:'قبل النوم'}}
 if(n<t.dhuhr&&!all('am'))return{k:'am',w:n<t.rise?'بعد الفجر':'من أول النهار'};
 if(n>=t.asr&&n<t.isha+45*MIN&&!all('pm'))return{k:'pm',w:n<t.magh?'بعد العصر':'أول الليل'};
 if(n>=t.isha)return{k:'nw',w:'قبل النوم'};
@@ -338,11 +341,11 @@ $('seb').onclick=sebha;$('sback').onclick=home;
 // شاشة المواقيت
 const pin='<svg class="s" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 00-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>';
 const dur=ms=>{const m=Math.max(1,Math.ceil(ms/MIN)),h=Math.floor(m/60),r=m%60,H=h===1?'ساعة':h===2?'ساعتان':ar(h)+(h>10?' ساعة':' ساعات'),M=r===1?'دقيقة':r===2?'دقيقتان':ar(r)+(r>10?' دقيقة':' دقائق');return h?H+(r?' و'+M:''):M};
-const deg=a=>ar(a).replace('.','٫');
+const deg=a=>ar(a).replace(/[.٫]/,S.dg==='en'?'.':'٫');
 // أقسام اليوم والليلة بالترتيب، من غروب الشمس إلى غروبها
 function parts(n=Date.now()){const N=night(n),d=new Date(N.cur?n:n+DAY),t=times(d),o=[];const add=(a,b,k,w,c)=>{if(b-a>3e4)o.push({a,b,k,w,c})};
-const day=t=>{add(t.pray,t.rise,'وقت الفجر','إلى الشروق','#f3b98a');add(t.rise,t.d0,'ارتفاع الشمس','وقت نهي عن الصلاة','#e2632d');add(t.d0,t.d1,'الضحى','إلى قبيل الزوال','#ffd057');add(t.d1,t.dhuhr,'قبيل الزوال','وقت نهي عن الصلاة','#e2632d');add(t.dhuhr,t.asr,'وقت الظهر','إلى العصر','#bfe3df');add(t.asr,t.set,'وقت العصر','إلى الغروب','#e8b273')};
-if(!N.cur)day(times(new Date(n)));add(N.a,N.t1,'الثلث الأول','من الليل','#3b7ba6');add(N.t1,N.t2,'الثلث الأوسط','من الليل','#27557f');const e=Math.min(N.z,t.stop);add(N.t2,e,'الثلث الأخير','من الليل','#9be0f2');add(e,t.pray,'قبل تبيّن الفجر','أمسك، ولا تصلِّ الفجر بعد','#b59ac0');if(N.cur)day(t);return o}
+const day=t=>{add(t.pray,t.rise,'وقت الفجر','إلى الشروق','#f3b98a');add(t.rise,t.d0,'ارتفاع الشمس','وقت نهي عن الصلاة','#e2632d');add(t.d0,t.d1,'الضحى','إلى قبيل الزوال','#ffd057');add(t.d1,t.noon+MIN,'قبيل الزوال','وقت نهي عن الصلاة','#e2632d');add(t.noon+MIN,t.asr,'وقت الظهر','إلى العصر','#bfe3df');add(t.asr,t.set,'وقت العصر','إلى الغروب','#e8b273')};
+if(!N.cur)day(times(new Date(n)));add(N.a,N.t1,'الثلث الأول','من الليل','#3b7ba6');add(N.t1,N.t2,'الثلث الأوسط','من الليل','#27557f');add(N.t2,N.z,'الثلث الأخير','من الليل','#9be0f2');add(t.stop,t.pray,'احتياط الفجر','أمسك، ولا تصلِّ الفجر بعد','#b59ac0');if(N.cur)day(t);return o}
 const cur=(o,n)=>o.find(x=>n>=x.a&&n<x.b)||o[0];
 let pk=null,pkT=0;
 function dial(){const n=Date.now(),o=parts(n),t=times(new Date(n)),c=cur(o,n),C=180,Q=128,A=ms=>((ms-t.noon)/DAY*360-90)*R,P=(a,r)=>[C+r*Math.cos(a),C+r*Math.sin(a)].map(v=>v.toFixed(1)),
@@ -354,23 +357,24 @@ $('dial').innerHTML=`<defs><radialGradient id="gl"><stop stop-color="#fff" stop-
 $('dial').onclick=e=>{const i=e.target.dataset?.i;clearTimeout(pkT);pk=i==null||o[i]===s?null:o[i].k;if(pk)pkT=setTimeout(()=>{pk=null;if(VW==='tm')dial()},7e3);dial()};
 const nk=PK.find(k=>t[k]>n)||'fajr';$('five').innerHTML=PK.map(k=>`<span class="${k===nk?'nx':''}">${PN[k]}<b>${hm(t[k])}</b></span>`).join('')}
 const put=(i,h)=>{const e=$(i);if(e.innerHTML===h)return;const old=[...e.querySelectorAll('[data-v]')].map(x=>x.textContent);e.innerHTML=h;if(old.length)e.querySelectorAll('[data-v]').forEach((x,j)=>{if(old[j]&&old[j]!==x.textContent)x.classList.add('chg')})};
-function cards(){const n=Date.now(),t0=times(new Date(n)),nx=n>t0.rise,t=nx?times(new Date(n+DAY)):t0,N=night(n),p=(18-S.fa)/6,V=x=>`<b data-v>${hm(x)}</b>`;
-$('where').innerHTML=pin+TOWN;$('ang').value=30-S.fa;$('ang').setAttribute('aria-valuetext',deg(S.fa)+' درجة');$('tk').innerHTML=[18,17,16,15,14,13,12].map(a=>`<span class="${a===S.fa?'on':''}">${ar(a)}</span>`).join('');
-$('hz').innerHTML=`<defs><linearGradient id="h1" x2="0" y2="1"><stop stop-color="#061427"/><stop offset="1" stop-color="rgb(${20+p*70} ${52+p*70} ${84+p*50})"/></linearGradient><radialGradient id="h2"><stop stop-color="#fff" stop-opacity="${.2+p*.75}"/><stop offset=".45" stop-color="#ffe9cc" stop-opacity="${.1+p*.4}"/><stop offset="1" stop-color="#ffd9b0" stop-opacity="0"/></radialGradient></defs><rect width="340" height="112" fill="url(#h1)"/>`+[[30,20],[74,46],[118,16],[160,38],[212,14],[258,42],[300,22],[322,54],[50,68],[190,60]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1:1.700}" fill="#fff" opacity="${1-p*.75}"/>`).join('')+`<ellipse cx="170" cy="92" rx="${70+p*150}" ry="${10+p*36}" fill="url(#h2)"/><path d="M0 90C60 84 110 93 170 89S290 85 340 91V112H0z" fill="#040d18"/><text x="326" y="26" text-anchor="end" direction="ltr" font-family="Almarai,Tahoma" font-weight="800" font-size="22" fill="#fff">${deg(S.fa)}°</text>`;
-const own=t.fajr-t.seen>3*MIN,no=!t.ang(S.fa);$('fn').hidden=!no;$('fn').textContent=`لا تنزل الشمس في ${TOWN} هذه الليلة إلى ${deg(S.fa)}°، فالوقت المعروض تقدير. جرّب زاوية أصغر.`;
-put('f3',`<div><span>أمسك</span>${V(t.stop)}${own?'على زاويتك':'أذان بلدك'}</div><div class="k"><span>صلِّ من</span>${V(t.pray)}${t.pray===t.seen?'تبيّن الفجر':'أذان بلدك'}</div><div><span>الأحوط</span>${V(t.iq)}للإقامة</div>`);
-put('angs',[18,15,14.5,14,13.5,13,12.5,12].map(a=>`<button data-a="${a}" class="${a===S.fa?'on':''}">${deg(a)}°<b>${t.ang(a)?hm(t.ang(a)):'لا تبلغها'}</b></button>`).join(''));
+let MV='fp';function cards(){const n=Date.now(),t0=times(new Date(n)),nx=n>t0.rise,t=nx?times(new Date(n+DAY)):t0,N=night(n),M=S[MV],p=(18-M)/6,V=x=>`<b data-v>${hm(x)}</b>`;
+$('where').innerHTML=pin+TOWN;for(const[i,k]of[['ai','fi'],['ap','fp']]){$(i).value=30-S[k];$(i).setAttribute('aria-valuetext',deg(S[k])+' درجة')}$('tk').innerHTML=[18,17,16,15,14,13,12].map(a=>`<span class="${a===M?'on':''}">${ar(a)}</span>`).join('');
+$('hz').innerHTML=`<defs><linearGradient id="h1" x2="0" y2="1"><stop stop-color="#061427"/><stop offset="1" stop-color="rgb(${20+p*70} ${52+p*70} ${84+p*50})"/></linearGradient><radialGradient id="h2"><stop stop-color="#fff" stop-opacity="${.2+p*.75}"/><stop offset=".45" stop-color="#ffe9cc" stop-opacity="${.1+p*.4}"/><stop offset="1" stop-color="#ffd9b0" stop-opacity="0"/></radialGradient></defs><rect width="340" height="112" fill="url(#h1)"/>`+[[30,20],[74,46],[118,16],[160,38],[212,14],[258,42],[300,22],[322,54],[50,68],[190,60]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1:1.700}" fill="#fff" opacity="${1-p*.75}"/>`).join('')+`<ellipse cx="170" cy="92" rx="${70+p*150}" ry="${10+p*36}" fill="url(#h2)"/><path d="M0 90C60 84 110 93 170 89S290 85 340 91V112H0z" fill="#040d18"/><text x="326" y="26" text-anchor="end" direction="ltr" font-family="Almarai,Tahoma" font-weight="800" font-size="22" fill="#fff">${deg(M)}°</text>`;
+const no=!t.ang(S.fi)||!t.ang(S.fp);$('fn').hidden=!no;$('fn').textContent=`لا تنزل الشمس في ${TOWN} هذه الليلة إلى الزاوية المختارة، فالوقت المعروض تقدير. جرّب زاوية أصغر.`;
+put('f3',`<div><span>أذان بلدك</span>${V(t.fajr)}${deg(LAND[3])}°</div><div class="k"><span>أمسك</span>${V(t.stop)}${deg(S.fi)}°</div><div class="h"><span>صلِّ من</span>${V(t.pray)}${deg(S.fp)}°</div>`);
+put('angs',[18,17,16,15,14,13.5,13,12].map(a=>`<button data-a="${a}" class="${a===S.fi||a===S.fp?'on':''}">${deg(a)}°<b>${t.ang(a)?hm(t.ang(a)):'لا تبلغها'}</b></button>`).join(''));
 $('nsub').textContent=(N.cur?'هذه الليلة':'الليلة القادمة')+`، من ${hm(N.a)} إلى ${hm(N.z)}`;
 put('n2',`<div>نصف الليل${V(N.h)}</div><div>الثلث الأخير يبدأ${V(N.t2)}</div>`);
-put('nb',`<div class="ln"><i></i><i></i><i></i></div><em style="right:50%"></em><span class="u f" style="right:0">المغرب</span><span class="u" style="right:50%">النصف</span><span class="u f" style="left:0">الفجر ${deg(S.fa)}°</span><span class="d" style="right:33.3%" data-v>${hm(N.t1)}</span><span class="d" style="right:66.6%" data-v>${hm(N.t2)}</span><span class="d f" style="right:0">${hm(N.a)}</span><span class="d f" style="left:0" data-v>${hm(N.z)}</span>`);
+put('nb',`<div class="ln"><i></i><i></i><i></i></div><em style="right:50%"></em><span class="u f" style="right:0">المغرب</span><span class="u" style="right:50%">النصف</span><span class="u f" style="left:0">الإمساك</span><span class="d" style="right:33.3%" data-v>${hm(N.t1)}</span><span class="d" style="right:66.6%" data-v>${hm(N.t2)}</span><span class="d f" style="right:0">${hm(N.a)}</span><span class="d f" style="left:0" data-v>${hm(N.z)}</span>`);
 $('alt').textContent=`فعلى هذا نصف الليل ${hm(N.alt)}.`;$('dwd').textContent=`قيام داود عليه السلام: نام النصف وقام الثلث ونام السدس، وهو هذه الليلة من ${hm(N.h)} إلى ${hm(N.s5)}.`;
 const D=n>t0.d1?t:t0;put('d2',`<div>أوله${V(D.d0)}</div><div>آخره${V(D.d1)}</div>`)}
 const tm=()=>{fresh();pk=null;show('tm');scrollTo(0,0);dial();cards()};
 // بطاقة الرئيسة
 function tcard(){const n=Date.now(),o=parts(n),c=cur(o,n),N=night(n),t=times(new Date(n)),D=n>t.d1?times(new Date(n+DAY)):t;
 $('tmc').innerHTML=`<span class="hd"><span><b>${c.k}</b>${/ليل/.test(c.w)?' من الليل':''}</span><span>يبقى ${dur(c.b-n)}</span></span><span class="bar"><i style="flex:1;--p:${((n-c.a)/(c.b-c.a)*100).toFixed(1)}%"></i></span><span class="tri"><span>نصف الليل<b>${hm(N.h)}</b></span><span>الثلث الأخير<b>${hm(N.t2)}</b></span><span>الضحى<b>${hm(D.d0)}</b></span></span>`}
-let sv=0;$('ang').oninput=e=>{S.fa=30-e.target.value;tc={};lp.t=0;buzz(8);dial();cards();clearTimeout(sv);sv=setTimeout(save,300)};
-$('angs').onclick=e=>{const b=e.target.closest('button');if(b){S.fa=Math.min(18,+b.dataset.a);tc={};save();dial();cards()}};
+let sv=0;const setA=(k,a)=>{MV=k;S[k]=Math.min(18,Math.max(12,a));if(k==='fi')S.fp=Math.min(S.fp,S.fi);else S.fi=Math.max(S.fi,S.fp);tc={};lp.t=0;dial();cards();clearTimeout(sv);sv=setTimeout(save,300)};
+$('ai').oninput=e=>{buzz(8);setA('fi',30-e.target.value)};$('ap').oninput=e=>{buzz(8);setA('fp',30-e.target.value)};
+$('angs').onclick=e=>{const b=e.target.closest('button');if(b){const a=+b.dataset.a;setA(a>=15?'fi':'fp',a)}};
 $('nxt').onclick=$('tmc').onclick=tm;$('tback').onclick=home;$('where').onclick=()=>places();
 setInterval(()=>{if(document.hidden)return;if(VW==='tm')dial();else if(VW==='home')tcard()},3e4);
 // اختيار المدينة
@@ -383,6 +387,11 @@ $('pq').oninput=plist;$('pls').onclick=e=>{const b=e.target.closest('button');if
 $('ad1').onclick=()=>{S.ad=Math.min(30,S.ad+1);redo()};$('ad0').onclick=()=>{S.ad=Math.max(-30,S.ad-1);redo()};
 $('pclose').onclick=()=>$('pl').close();$('pl').onclick=e=>{if(e.target===$('pl'))$('pl').close()};
 $('pg').onclick=()=>{const m=x=>$('pn').textContent=x;if(!navigator.geolocation)return m('المتصفح لا يتيح الموقع. اختر مدينتك من القائمة.');m('يُحدَّد…');navigator.geolocation.getCurrentPosition(p=>{S.g=[+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)];S.c='';S.tz=DTZ();redo();m('تم: '+TOWN)},()=>m('لم يُسمح بالموقع أو تعذر تحديده. اختر مدينتك من القائمة.'),{timeout:15e3,maximumAge:36e5})};
+
+// الأرقام في النصوص الثابتة. الآيات لا تُمس، ولا زر الاختيار نفسه
+const AD='٠١٢٣٤٥٦٧٨٩',digits=root=>{const en=S.dg==='en',w=document.createTreeWalker(root,4),f=n=>{if(n.parentElement?.closest('.txt.q,script,style,[data-k=dg]'))return;const v=n.data,x=en?v.replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/(\d)٫(\d)/g,'$1.$2'):v.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>AD[d]);if(x!==v)n.data=x};if(root.nodeType===3)return f(root);while(w.nextNode())f(w.currentNode)};
+new MutationObserver(m=>{if(S.dg==='en')for(const r of m)if(r.type==='characterData')digits(r.target);else r.addedNodes.forEach(n=>(n.nodeType===3||n.nodeType===1)&&digits(n))}).observe(document.body,{childList:true,subtree:true,characterData:true});
+if(S.dg==='en')digits(document.body);
 
 // البحث
 const nz=s=>s.replace(/<[^>]*>/g,' ').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیي]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A\u0660-\u0669 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -397,7 +406,7 @@ const theme=()=>{if(S.th==='auto')delete document.documentElement.dataset.m;else
 for(const b of document.querySelectorAll('.thm')){b.setAttribute('aria-label',d?'الوضع النهاري':'الوضع الليلي');b.innerHTML=`<svg class="s" viewBox="0 0 24 24">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>':'<path d="M20 14.500A8.500 8.500 0 119.500 4a6.800 6.800 0 0010.500 10.500z"/>'}</svg>`}};
 mq.addEventListener('change',theme);
 for(const b of document.querySelectorAll('.thm'))b.onclick=()=>{const t=now()==='dark'?'light':'dark';S.th=t===sys()?'auto':t;save();theme()};
-const OPT=[['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['hj','التاريخ الهجري','تقويم أم القرى، ويُعدَّل بحسب الرؤية',[[-1,'−١'],[0,'٠'],[1,'+١']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
+const OPT=[['dg','الأرقام','',[['ar','١٢٣'],['en','123']]],['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['hj','التاريخ الهجري','تقويم أم القرى، ويُعدَّل بحسب الرؤية',[[-1,'−١'],[0,'٠'],[1,'+١']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
 // يُرفع رقم الإصدار وتاريخه مع كل نشر
 const VER=['1.7','2026-12-27'];
 function opts(){$('ver').textContent='الإصدار '+VER[0].replace(/\d/g,d=>ar(+d))+'، '+new Date(VER[1]+'T12:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
@@ -407,7 +416,7 @@ const ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if($('dlg').open)opts();else if(VW==='home')home()});
 $('insb').onclick=async()=>{const e=ask;ask=null;await e?.prompt();opts()};
 $('g0').onclick=()=>places();
-$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=OPT.find(o=>o[0]===b.dataset.k)[3][b.dataset.i][0];if(b.dataset.k==='tf')S.tq='';save();theme();opts()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=OPT.find(o=>o[0]===b.dataset.k)[3][b.dataset.i][0];if(b.dataset.k==='tf')S.tq='';save();theme();opts();if(b.dataset.k==='dg')digits(document.body)};
 $('set').onclick=()=>{opts();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('dlg').onclose=home;$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 
 for(const i of['tiles','rows'])$(i).onclick=e=>{const b=e.target.closest('[data-k]');if(b)open(b.dataset.k)};$('tip').onclick=()=>{if(!/ثب/.test($('tip').textContent))return void places();if(ask&&/ثب/.test($('tip').textContent))return void $('insb').click();$('set').click();$('dlg').scrollTop=9999};
