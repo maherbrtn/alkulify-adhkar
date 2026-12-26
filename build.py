@@ -19,6 +19,7 @@ head = f'''<meta id="tc" name="theme-color" content="#12506e">
 html = once(html, re.search(r'<link rel="stylesheet"[^>]*>', html)[0], head)
 html = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', html)
 html = once(html, '<script src="data.js"></script>', '<script>' + data + '</script>')
+html = once(html, '<script src="places.js"></script>', '<script>' + (S/'places.js').read_text() + '</script>')
 html = once(html, '</body>', "<script>navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'});navigator.storage?.persist?.()</script></body>")
 
 shutil.rmtree(D, ignore_errors=True); D.mkdir()
