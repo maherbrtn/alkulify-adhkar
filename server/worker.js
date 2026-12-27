@@ -1,4 +1,4 @@
-// خادم التذكير بالصلاة على النبي ﷺ لتطبيق أذكاري (Cloudflare Worker + D1)
+// خادم التذكير بالصلاة على النبي ﷺ لتطبيق أذكاري (Cloudflare Worker، وقاعدته SQLite في داخله: Durable Object واحد)
 // يحفظ لكل هاتف: عنوان اشتراكه عند شركة الإشعارات، والعدد، والساعتين، والتوقيت. لا اسم ولا موقع ولا بريد.
 // الإشعار يُرسل بلا محتوى، ونصه في التطبيق نفسه (sw.js).
 const APP = 'https://maherbrtn.github.io', SITE = APP + '/alkulify-adhkar/';
@@ -76,7 +76,7 @@ function prefs(q) {
 async function api(req, db) {
   const p = new URL(req.url).pathname, now = Date.now();
   if (req.method === 'GET' && p === '/key') return Response.json({ key: (await vapid(db)).pub });
-  if (req.method !== 'POST') return new Response('أذكاري: خادم التذكير', { status: p === '/' ? 200 : 404 });
+  if (req.method !== 'POST') return new Response('', { status: 404 });
   if (req.headers.get('Origin') !== APP) return new Response('origin', { status: 403 });
   const raw = await req.text(); if (raw.length > 2000) return new Response('size', { status: 413 });
   let q; try { q = JSON.parse(raw) } catch { } if (!q || typeof q !== 'object') return new Response('json', { status: 400 });
@@ -118,14 +118,36 @@ export async function run(db, now) {
   return l.length;
 }
 
+const SCHEMA = `CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sub(id TEXT PRIMARY KEY, ep TEXT NOT NULL, ph REAL NOT NULL, n INTEGER NOT NULL, a INTEGER NOT NULL, b INTEGER NOT NULL, fri INTEGER NOT NULL, tz TEXT NOT NULL, next INTEGER NOT NULL, bad INTEGER NOT NULL DEFAULT 0, tried INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS sub_next ON sub(next);
+CREATE INDEX IF NOT EXISTS sub_bad ON sub(bad) WHERE bad>0;`;
+
+export class Store {
+  constructor(ctx) {
+    const sql = ctx.storage.sql; sql.exec(SCHEMA); this.last = 0;
+    this.db = { prepare(q) { let a = []; const go = () => sql.exec(q, ...a).toArray(); return {
+      bind(...x) { a = x; return this }, async first() { return go()[0] ?? null }, async all() { return { results: go() } },
+      async run() { go(); return { meta: { changes: sql.exec('SELECT changes() c').one().c } } } } } };
+  }
+  async fetch(req) {
+    const p = new URL(req.url).pathname;
+    if (p === '/run') { const n = await run(this.db, Date.now()); this.last = Date.now(); return Response.json({ n }) }
+    if (req.method === 'GET' && p === '/') return Response.json({ app: 'adhkari', phones: (await this.db.prepare('SELECT COUNT(*) c FROM sub').first()).c, failing: (await this.db.prepare('SELECT COUNT(*) c FROM sub WHERE bad>0').first()).c, last: this.last && new Date(this.last).toISOString() });
+    try { return await api(req, this.db) } catch (e) { if (e instanceof Response) return e; console.log(String(e?.stack || e)); return new Response('error', { status: 500 }) }
+  }
+}
+const store = env => env.STORE.get(env.STORE.idFromName('main'));
+
 export default {
   async fetch(req, env) {
     let r;
     if (req.method === 'OPTIONS') r = new Response(null, { status: 204 });
-    else try { r = await api(req, env.DB) } catch (e) { if (e instanceof Response) r = e; else { console.log(String(e?.stack || e)); r = new Response('error', { status: 500 }) } }
+    else if (new URL(req.url).pathname === '/run') r = new Response('', { status: 404 });
+    else r = await store(env).fetch(req);
     r = new Response(r.body, r);
     r.headers.set('Access-Control-Allow-Origin', APP); r.headers.set('Access-Control-Allow-Headers', 'Content-Type'); r.headers.set('Access-Control-Max-Age', '86400'); r.headers.set('Vary', 'Origin');
     return r;
   },
-  async scheduled(e, env) { await run(env.DB, Date.now()) }
+  async scheduled(e, env) { const r = await store(env).fetch('https://store/run'); await r.body?.cancel() }
 };

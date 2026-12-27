@@ -5,6 +5,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "triggers": { "crons": ["* * * * *"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "adhkari-reminders", "database_id": "208992ee-b210-41da-a50a-404c096f4183" }],
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
   "observability": { "enabled": true }
 }
