@@ -125,15 +125,15 @@ CREATE INDEX IF NOT EXISTS sub_bad ON sub(bad) WHERE bad>0;`;
 
 export class Store {
   constructor(ctx) {
-    const sql = ctx.storage.sql; sql.exec(SCHEMA); this.last = 0;
+    const sql = ctx.storage.sql; sql.exec(SCHEMA);
     this.db = { prepare(q) { let a = []; const go = () => sql.exec(q, ...a).toArray(); return {
       bind(...x) { a = x; return this }, async first() { return go()[0] ?? null }, async all() { return { results: go() } },
       async run() { go(); return { meta: { changes: sql.exec('SELECT changes() c').one().c } } } } } };
   }
   async fetch(req) {
     const p = new URL(req.url).pathname;
-    if (p === '/run') { const n = await run(this.db, Date.now()); this.last = Date.now(); return Response.json({ n }) }
-    if (req.method === 'GET' && p === '/') return Response.json({ app: 'adhkari', phones: (await this.db.prepare('SELECT COUNT(*) c FROM sub').first()).c, failing: (await this.db.prepare('SELECT COUNT(*) c FROM sub WHERE bad>0').first()).c, last: this.last && new Date(this.last).toISOString() });
+    if (p === '/run') { const n = await run(this.db, Date.now()); await this.db.prepare("INSERT INTO kv(k,v) VALUES('last',?1) ON CONFLICT(k) DO UPDATE SET v=?1").bind(new Date().toISOString()).run(); return Response.json({ n }) }
+    if (req.method === 'GET' && p === '/') return Response.json({ app: 'adhkari', phones: (await this.db.prepare('SELECT COUNT(*) c FROM sub').first()).c, failing: (await this.db.prepare('SELECT COUNT(*) c FROM sub WHERE bad>0').first()).c, last: (await this.db.prepare("SELECT v FROM kv WHERE k='last'").first())?.v ?? null });
     try { return await api(req, this.db) } catch (e) { if (e instanceof Response) return e; console.log(String(e?.stack || e)); return new Response('error', { status: 500 }) }
   }
 }
