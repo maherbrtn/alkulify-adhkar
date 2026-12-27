@@ -102,7 +102,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 #cnt .ck{width:38px;height:38px;margin:auto;stroke-width:2.6;display:block}#cnt>svg:first-child{position:absolute;inset:-7px;width:118px;height:118px;transform:rotate(-90deg) scaleY(-1);fill:none;stroke-width:5;stroke-linecap:round}
 #qr{padding:0 14px 10px}#qr>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--tint);border-radius:16px;padding:4px}#qr button{border-radius:12px;padding:3px;line-height:1.35;color:var(--main)}#qr .on{background:var(--main);color:var(--on)}#qr p{margin:7px 4px 0;text-align:center;font-size:13px;color:var(--soft)}
 #qr .gs{display:flex;overflow-x:auto;scrollbar-width:none;gap:6px}#qr .gs button{flex:none;padding:7px 13px;font-size:15px;font-weight:700}.gh{width:fit-content;margin:0 auto 8px;padding:3px 16px;border-radius:99px;background:var(--main);color:var(--on);font-weight:700;font-size:15px}.gh+.how{margin-top:0}
-@media (max-height:680px){.going #qr{display:none}}
+@media (max-height:680px){.going #qr small{display:none}.going #qr{padding-bottom:6px}.going #qr button{padding:4px}}
 .end{margin:auto;text-align:center;padding:24px;display:grid;gap:8px;justify-items:center}.end h3{font-size:30px;margin:0}.end p{color:var(--soft);margin:0 0 14px}
 #body .took{margin:4px 0 18px;background:var(--card);border-radius:22px;padding:16px 26px;color:var(--ink);font-size:15px}.took b{display:block;font-size:28px;line-height:1.5;color:var(--hot)}
 .end button{background:var(--main);color:var(--on);border-radius:16px;padding:12px 30px;font-weight:800}.end .alt{background:none;color:var(--main)}
@@ -270,6 +270,7 @@ const PCN=['مسرع','متوسط','عادي'],PCD=['ما في الصحيحين'
 const mins=m=>m<2?'دقيقة':m===2?'دقيقتان':ar(m)+(m>10?' دقيقة':' دقائق');
 const pcm=(k,v)=>{const a=S.px;S.px={...a,[k]:v};const s=L(k).reduce((a,x)=>a+SEC(x),0);S.px=a;return Math.round(s/60)};
 const paces=k=>PACED.includes(k)?PCN.map((t,i)=>`<button data-q="${i}" class="${Math.min(lev(k),2)===i?'on':''}" aria-pressed="${Math.min(lev(k),2)===i}"><b>${t}</b><small>${mins(pcm(k,i))}</small></button>`).join(''):'';
+const PCH=['ما في الصحيحين','ومختار من السنن','مع الآثار'],hpace=()=>{const v=PACED.map(k=>Math.min(lev(k),2));return PCN.map((t,i)=>{const o=v.every(x=>x===i);return`<button data-q="${i}" class="${o?'on':''}" aria-pressed="${o}"><b>${t}</b><small>${PCH[i]}</small></button>`}).join('')};
 const setPace=(k,v)=>{S.pc[k]=v;delete S.px[k];save()};
 
 function lastPrayer(){const n=Date.now(),t=times(new Date());let p=null;for(const k of PK){const a=k==='fajr'?t.pray:t[k];if(n>=a)p={k,at:a,id:key(new Date())+k}}
@@ -303,7 +304,7 @@ let h='';try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{da
 $('day').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long'})+(h?'، '+h:'');
 let nk=PK.find(k=>t[k]>n),nt=nk?t[nk]:times(new Date(n+864e5)).fajr;nk=nk||'fajr';$('nxt').textContent=PN[nk]+' '+hm(nt);
 $('why').textContent=s.w;$('ttl1').textContent=BABS[s.k].t;const li=BABS[s.k].list,c=li?0:doneN(s.k),a=L(s.k).length;
-$('go').innerHTML=`<span>${li?'افتح':c&&c<a?'أكمل':c===a?'إعادة':'ابدأ'}</span><small>${li?ar(a)+' دعاءً':ar(c)+' من '+ar(a)}</small>`;$('go').onclick=()=>open(s.k);$('qk').innerHTML=paces(s.k);$('qk').hidden=!$('qk').innerHTML;$('qk').onclick=e=>{const b=e.target.closest('button');if(b){setPace(s.k,+b.dataset.q);home()}};
+$('go').innerHTML=`<span>${li?'افتح':c&&c<a?'أكمل':c===a?'إعادة':'ابدأ'}</span><small>${li?ar(a)+' دعاءً':ar(c)+' من '+ar(a)+(PACED.includes(s.k)&&c<a?'، '+mins(pcm(s.k,S.px[s.k]??S.pc[s.k]??2)):'')}</small>`;$('go').onclick=()=>open(s.k);$('qk').innerHTML=hpace();$('qk').onclick=e=>{const b=e.target.closest('button');if(b){PACED.forEach(k=>setPace(k,+b.dataset.q));home()}};
 const o=DAILY.filter(k=>k!==s.k).sort((a,b)=>(S.o[b]||0)-(S.o[a]||0));
 $('tiles').innerHTML=o.map((k,i)=>{const c=doneN(k),a=L(k).length;return`<button class="tile${i===0&&o.length%2?' w':''}" data-k="${k}"><span class="r">${ring(c/a)}${ico(BABS[k].i)}</span><span><b style="color:var(--ink)">${BABS[k].t}</b>${c===a?'تمت':ar(c)+' من '+ar(a)}</span></button>`}).join('');
 $('rows').innerHTML=SPOTS.map(k=>`<button class="row" data-k="${k}">${ico(BABS[k].i)}<b>${BABS[k].t}</b><span>${ar(L(k).length)}</span></button>`).join('');
@@ -325,7 +326,7 @@ function draw(top){const l=L(K),b=$('body'),o1=one(),li=BABS[K].list&&!o1,end=!l
 $('mode').innerHTML=`<svg class="s" viewBox="0 0 24 24">${o1?'<path d="M4 6h16M4 12h16M4 18h16"/>':'<rect x="5" y="4" width="14" height="16" rx="3"/>'}</svg>`;
 $('seg').hidden=!!li;if(!li)$('seg').innerHTML=l.map((x,i)=>`<i class="${o1&&i===I?'now':full(K,x)?'on':''}"></i>`).join('');$('foot').hidden=!o1||end;
 $('ttl').innerHTML=BABS[K].t+(end?'':`<small>${o1?`${ar(I+1)} من ${ar(l.length)}`:li?ar(l.length)+(l.length>10?' ذكرًا':' أذكار'):`تم ${ar(doneN(K))} من ${ar(l.length)}`}</small>`);$('hint').hidden=!o1||end||S.tp>4;
-const qh=!F&&!end&&!li?paces(K):'';$('qr').innerHTML=qh&&`<div>${qh}</div>${doneN(K)||o1&&I?'':`<p>${PCD[lev(K)]}</p>`}`;if(l.some(x=>x.g)&&!end){const G=GR();$('qr').innerHTML=`<div class="gs">${l.map((x,i)=>x.g?`<button data-g="${i}" class="${o1&&G[I]===x.g?'on':''}">${x.g}</button>`:'').join('')}</div>`}$('qr').hidden=!$('qr').innerHTML;{const g=$('qr').querySelector('.gs .on');if(g)g.parentNode.scrollLeft=g.offsetLeft-g.parentNode.offsetLeft-(g.parentNode.clientWidth-g.offsetWidth)/2}$('read').classList.toggle('going',!!doneN(K));
+const qh=li?'':paces(K);$('qr').innerHTML=qh&&`<div>${qh}</div>${end||doneN(K)||o1&&I?'':`<p>${PCN[Math.min(lev(K),2)]}: ${PCD[lev(K)]}</p>`}`;if(l.some(x=>x.g)&&!end){const G=GR();$('qr').innerHTML=`<div class="gs">${l.map((x,i)=>x.g?`<button data-g="${i}" class="${o1&&G[I]===x.g?'on':''}">${x.g}</button>`:'').join('')}</div>`}$('qr').hidden=!$('qr').innerHTML;{const g=$('qr').querySelector('.gs .on');if(g)g.parentNode.scrollLeft=g.offsetLeft-g.parentNode.offsetLeft-(g.parentNode.clientWidth-g.offsetWidth)/2}$('read').classList.toggle('going',!!doneN(K));
 if(end){const s=suggest(),nx=!s.auto&&s.k!==K&&!BABS[s.k].list&&!all(s.k)?s.k:'';
 const lv=lev(K),more=!all(K)||F?'':lv<2?'أكمل بقية الباب':lv===2&&BABS[K].l.some(x=>x.x===3)?'زد آثار التابعين':'';b.innerHTML=`<div class="end"><h3>${all(K)?lv<2?'تم ما اخترته':'تمت':'انتهى الباب'}</h3><p>${all(K)?'تقبل الله منك.':'بقي '+ar(l.length-doneN(K))+' لم يتم.'}</p>${all(K)?took():''}${nx?`<button id="nx">${BABS[nx].t}</button>`:''}<button id="hm" class="${nx?'alt':''}">الرئيسة</button>${more?`<button id="mo" class="alt">${more}</button>`:''}<button id="ag" class="alt">${all(K)?'إعادة':'أكمل ما بقي'}</button></div>`;if(more)$('mo').onclick=()=>{S.px[K]=lv<2?2:3;save();tick=Date.now();I=Math.max(0,L(K).findIndex(x=>!full(K,x)));draw(1)};
 $('hm').onclick=home;if(nx)$('nx').onclick=()=>open(nx);$('ag').onclick=()=>{if(all(K)){S.p[K]={};S.tm[K]=0}tick=Date.now();I=Math.max(0,l.findIndex(x=>!full(K,x)));save();draw(1)};return}
@@ -420,7 +421,7 @@ mq.addEventListener('change',theme);
 for(const b of document.querySelectorAll('.thm'))b.onclick=()=>{const t=now()==='dark'?'light':'dark';S.th=t===sys()?'auto':t;save();theme()};
 const OPT=[['dg','الأرقام','',[['ar','١٢٣'],['en','123']]],['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['hj','التاريخ الهجري','تقويم أم القرى، ويُعدَّل بحسب الرؤية',[[-1,'−١'],[0,'٠'],[1,'+١']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tb','آثار التابعين','في أذكار الصباح والمساء',[[0,'لا'],[1,'نعم']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
 // يُرفع رقم الإصدار وتاريخه مع كل نشر
-const VER=['1.93','2026-12-27'];
+const VER=['1.94','2026-12-27'];
 function opts(){$('ver').textContent='الإصدار '+VER[0].replace(/\d/g,d=>ar(+d))+'، '+new Date(VER[1]+'T12:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
 const t=times(new Date());$('pt').innerHTML=PK.map(k=>`<span>${PN[k]}<b>${hm(t[k])}</b></span>`).join('');
 $('gt').textContent='محسوبة على مستوى سطح البحر، وقد تختلف عن الرسمية بدقائق.';$('gs').textContent=TOWN+'، ويبقى في هاتفك ولا يُرسل';
