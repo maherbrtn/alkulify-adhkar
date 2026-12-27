@@ -1,5 +1,5 @@
 // يفتح آخر نسخة إن وُجد اتصال، وإلا فالمحفوظة في الهاتف
-const V='0c1d61af38',C='adhkari-'+V,FILES=["./", "manifest.webmanifest", "icon2-192.png", "fonts/almarai-arabic-400-normal.woff2", "fonts/almarai-arabic-700-normal.woff2", "fonts/almarai-arabic-800-normal.woff2", "fonts/almarai-latin-400-normal.woff2", "fonts/almarai-latin-700-normal.woff2", "fonts/almarai-latin-800-normal.woff2", "fonts/amiri-arabic-400-normal.woff2", "fonts/amiri-arabic-700-normal.woff2", "fonts/amiri-latin-400-normal.woff2", "fonts/amiri-latin-700-normal.woff2", "fonts/amiri-quran-arabic-400-normal.woff2", "fonts/amiri-quran-latin-400-normal.woff2"];
+const V='e321b9e2fe',C='adhkari-'+V,FILES=["./", "manifest.webmanifest", "icon2-192.png", "fonts/almarai-arabic-400-normal.woff2", "fonts/almarai-arabic-700-normal.woff2", "fonts/almarai-arabic-800-normal.woff2", "fonts/almarai-latin-400-normal.woff2", "fonts/almarai-latin-700-normal.woff2", "fonts/almarai-latin-800-normal.woff2", "fonts/amiri-arabic-400-normal.woff2", "fonts/amiri-arabic-700-normal.woff2", "fonts/amiri-latin-400-normal.woff2", "fonts/amiri-latin-700-normal.woff2", "fonts/amiri-quran-arabic-400-normal.woff2", "fonts/amiri-quran-latin-400-normal.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('adhkari-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
@@ -10,3 +10,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith((async()=>{const old=await caches.match('./');if(!old)return net;
     return Promise.race([net.catch(()=>old),new Promise(d=>setTimeout(()=>d(old),2500))])})());
 });
+// التذكير بالصلاة على النبي ﷺ: الإشعار يصل فارغًا، ونصه هنا
+self.addEventListener('push',e=>e.waitUntil(self.registration.showNotification('اللهم صلِّ على محمد',{body:'تذكير بالصلاة على النبي ﷺ',icon:'icon2-192.png',tag:'salat',renotify:true,dir:'rtl',lang:'ar'})));
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const u=new URL('./#salat',self.registration.scope).href,c=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).find(c=>c.url.startsWith(self.registration.scope));
+if(c)try{await c.focus();await c.navigate(u);return}catch{}await self.clients.openWindow(u)})())});

@@ -199,6 +199,21 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 <a id="rs" target="_blank" rel="noopener">أرسل بالبريد</a><div id="rb"><button id="rc">انسخ الرسالة</button><button id="rx">إغلاق</button></div><p id="re"></p>
 </dialog>
 
+<dialog id="rm" aria-label="التذكير بالصلاة على النبي">
+<style>
+#rm .stp button{font-size:22px}#rm .stp b{min-width:64px;font-size:17px}#rm p{margin:12px 0 0;font-size:14px;line-height:1.75;color:var(--soft)}#rmm:not(:empty){background:var(--tint);color:var(--main);border-radius:14px;padding:10px 14px;font-weight:700}
+#rmg{width:100%;background:var(--main);color:var(--on);border-radius:16px;font-weight:800;margin-top:14px;min-height:50px}#rm .b2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#rm .b2 button{background:var(--tint);color:var(--main);border-radius:16px;font-weight:700;min-height:48px}
+</style>
+<h2>التذكير بالصلاة على النبي ﷺ</h2>
+<div class="opt"><span>العدد في اليوم</span><div class="stp" data-f="n"><button data-d="1" aria-label="زد">+</button><b></b><button data-d="-1" aria-label="أنقص">−</button></div></div>
+<div class="opt"><span>من الساعة</span><div class="stp" data-f="a"><button data-d="1" aria-label="أخّر ساعة">+</button><b></b><button data-d="-1" aria-label="قدّم ساعة">−</button></div></div>
+<div class="opt"><span>إلى الساعة</span><div class="stp" data-f="b"><button data-d="1" aria-label="أخّر ساعة">+</button><b></b><button data-d="-1" aria-label="قدّم ساعة">−</button></div></div>
+<div class="opt" style="border:0"><span>يوم الجمعة<small>يُضاعف العدد</small></span><div class="aim" id="rmf"><button data-v="0">لا</button><button data-v="1">نعم</button></div></div>
+<p id="rmm" role="status"></p><button id="rmg"></button><div class="b2"><button id="rmt">جرّبه الآن</button><button id="rmx">إغلاق</button></div>
+<p>العدد لتنظيم التذكير، وليس عددًا واردًا. ويحتاج التذكير إلى الإنترنت، وقد يتأخر قليلًا.</p>
+<p>يُحفظ في خادم التذكير رقم اشتراك هاتفك وهذه الأوقات وتوقيت بلدك فقط، بلا اسم ولا موقع، ويُحذف عند الإيقاف.</p>
+</dialog>
+
 <dialog id="dlg" aria-label="الإعدادات">
 <style>
 dialog{max-height:88dvh;overflow-y:auto;border:0;border-radius:26px 26px 0 0;margin:auto auto 0;width:100%;max-width:620px;background:var(--card);color:var(--ink);padding:20px 20px max(24px,env(safe-area-inset-bottom))}dialog::backdrop{background:rgb(4 18 24/.55)}
@@ -209,6 +224,7 @@ dialog h2{margin:0 0 6px;font-size:20px}.opt{display:flex;justify-content:space-
 #close{width:100%;background:var(--main);color:var(--on);border-radius:16px;font-weight:800;margin-top:14px;min-height:50px}
 </style>
 <h2 class="hv">الإعدادات<small id="ver"></small></h2><div id="opts"></div><div id="pt"></div><p class="nt" id="gt"></p><div class="opt"><span>موقعك<small id="gs"></small></span><button class="do" id="g0">غيّر المدينة</button></div>
+<div class="opt" id="rmo" hidden><span>التذكير بالصلاة على النبي ﷺ<small id="rms"></small></span><button class="do" id="rmb">اضبطه</button></div>
 <div class="opt" id="ins" hidden><span>على الشاشة الرئيسية<small id="insn"></small></span><button class="do" id="insb">ثبّته</button></div>
 <div class="opt"><span>راسلنا أو أبلغ عن خطأ<small>تصحيح أو اقتراح</small></span><button class="do rp" data-r="set">اكتب لنا</button></div>
 <h2 style="margin-top:18px">مصادر المادة</h2><p class="nt">أصل المادة من جمع عبد القادر الجنيد وموقع الدرر السنية، مع زيادات من الأصول ومن مقالات الشيخ أبي جعفر الخليفي ودروسه، بلا تشديد في أسانيد الأذكار على طريقة الأئمة. والمراجعة مستمرة. وهو عمل شخصي، وليس من إصدار الشيخ الخليفي وإن نُقل عنه.</p><button id="close">تم</button>
@@ -240,7 +256,7 @@ const PN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',magh:'المغر
 const hm=t=>new Date(Math.round(t/MIN)*MIN).toLocaleTimeString(NU(),{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
 
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},pc:{},px:{},tb:0,sn:1,tp:0,sb:{i:0,c:0,a:33,n:0},fi:17,fp:13.5,ad:0,dg:'ar',c:'',tz:''};
+const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},pc:{},px:{},tb:0,sn:1,tr:0,rm:{on:0,n:5,a:9,b:21,f:0,ep:'',tz:'',nx:0,t:0},tp:0,sb:{i:0,c:0,a:33,n:0},fi:17,fp:13.5,ad:0,dg:'ar',c:'',tz:''};
 try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v);delete S.mm;delete S.lv;delete S.fa;delete S.tq}catch{}
 const save=()=>{try{localStorage.setItem('adhkari',JSON.stringify(S))}catch{}};
 const DTZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -254,7 +270,7 @@ let F='',lp={t:0},VW='home',SKY='#12506e';place();
 const cx=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),hex=(e,p)=>{cx.fillStyle=getComputedStyle(e)[p];cx.fillRect(0,0,1,1);return'#'+[...cx.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')};
 function bars(){const m=$('tc');if(!m&&!window.Phone)return;const b=hex(document.body,'backgroundColor'),top=VW==='home'?SKY:VW==='tm'?'#071a35':b;if(m)m.content=top;if(window.Phone)Phone.bars(top,VW==='home'?hex($('nav'),'backgroundColor'):b)}
 window.appTheme=n=>{document.documentElement.dataset.theme=n?'dark':'light';theme()};
-window.appBack=()=>{if($('rp').open){$('rp').close();return 1}if($('pl').open){$('pl').close();return 1}if($('dlg').open){$('dlg').close();return 1}if(VW!=='home'){home();return 1}if($('q').value){$('q').value='';find();return 1}return 0};
+window.appBack=()=>{if($('rm').open){$('rm').close();return 1}if($('rp').open){$('rp').close();return 1}if($('pl').open){$('pl').close();return 1}if($('dlg').open){$('dlg').close();return 1}if(VW!=='home'){home();return 1}if($('q').value){$('q').value='';find();return 1}return 0};
 // السرعة: S.pc اختيار دائم لكل باب، وS.px زيادة ليومها. ٠ ما في الصحيحين، و١ معه بقية الثابت، و٢ معه آثار الصحابة والمحتمل، و٣ معه آثار التابعين (S.tb)
 const PACED=['sl','am','pm','nw'],lev=k=>{const v=PACED.includes(k)?S.px[k]??S.pc[k]??2:3;return v===2&&S.tb?3:v};
 // المسرع يسبّح بعد الصلاة عشرًا، إلا إن بدأ بصيغته
@@ -442,12 +458,40 @@ const VER=['1.97','2026-12-27'];
 function opts(){$('ver').textContent='الإصدار '+VER[0].replace(/\d/g,d=>ar(+d))+'، '+new Date(VER[1]+'T12:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
 const t=times(new Date());$('pt').innerHTML=PK.map(k=>`<span>${PN[k]}<b>${hm(t[k])}</b></span>`).join('');
 $('gt').textContent='محسوبة على مستوى سطح البحر، وقد تختلف عن الرسمية بدقائق.';$('gs').textContent=TOWN+'، ويبقى في هاتفك ولا يُرسل';
-const ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('ins').hidden=!window.WEB||ap;$('insb').hidden=!ask;$('insn').textContent=ask?'يعمل بعدها دون إنترنت':/iPhone|iPad/.test(navigator.userAgent)?'من زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»':'من قائمة المتصفح، ثم «إضافة إلى الشاشة الرئيسية»'}
+const ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('ins').hidden=!window.WEB||ap;$('insb').hidden=!ask;$('rmo').hidden=!rmOK();$('rms').textContent=S.rm.on?`${rmN(S.rm.n)} في اليوم`:'إشعار يصلك في هاتفك';$('insn').textContent=ask?'يعمل بعدها دون إنترنت':/iPhone|iPad/.test(navigator.userAgent)?'من زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»':'من قائمة المتصفح، ثم «إضافة إلى الشاشة الرئيسية»'}
+// التذكير بالصلاة على النبي ﷺ. REM عنوان الخادم (server/worker.js)، وREMALL: للجميع أو للمجربين وحدهم (خمس ضغطات على رقم الإصدار)
+const REM='',REMALL=0;
+const rmOK=()=>window.WEB&&REM&&(REMALL||S.tr||S.rm.on),rmN=n=>n===1?'مرة':n===2?'مرتان':ar(n)+(n>10?' مرة':' مرات');
+const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const alone=()=>matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
+const rmPost=async(p,o)=>{const r=await fetch(REM+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});if(!r.ok)throw Error('s'+r.status);return r.json()};
+const rmSub=async()=>(await navigator.serviceWorker.ready).pushManager.getSubscription();
+let rmBusy=0,rmT=0;
+async function rmSend(ep){const m=S.rm,tz=DTZ(),r=await rmPost('/on',{ep,n:m.n,a:m.a*60,b:m.b*60,fri:m.f,tz});Object.assign(m,{on:1,ep,tz,nx:r.next,t:Date.now()});save()}
+async function rmJoin(){let s=await rmSub();if(!s){const k=(await(await fetch(REM+'/key')).json()).key,u=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));s=await(await navigator.serviceWorker.ready).pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u})}await rmSend(s.endpoint)}
+function rmDraw(msg){const m=S.rm;for(const d of document.querySelectorAll('#rm .stp'))d.children[1].textContent=d.dataset.f==='n'?ar(m.n):new Date(2026,0,1,m[d.dataset.f]%24).toLocaleTimeString(NU(),{hour:'numeric',hour12:true});
+for(const b of $('rmf').children)b.classList.toggle('on',+b.dataset.v===m.f);$('rmg').textContent=rmBusy?'لحظة...':m.on?'أوقف التذكير':'فعّل التذكير';$('rmt').disabled=!m.on;$('rmt').style.opacity=m.on?'':.45;
+$('rmm').textContent=msg??(m.on&&m.nx>Date.now()?`مفعّل. التذكير القادم ${new Date(m.nx).toDateString()===new Date().toDateString()?'اليوم':'غدًا'} ${new Date(m.nx).toLocaleTimeString(NU(),{hour:'numeric',minute:'2-digit',hour12:true})}`:m.on?'مفعّل.':'')}
+const rmWhy=e=>Notification.permission==='denied'?'الإشعارات ممنوعة لهذا التطبيق. اسمح بها من إعدادات الهاتف ثم عُد.':!navigator.onLine||/fetch|network|load failed/i.test(e.message)?'لا اتصال بالإنترنت. حاول بعد قليل.':/push service/i.test(e.message)?'المتصفح يمنع خدمة الإشعارات. في Brave: من إعدادات الخصوصية فعّل خدمات Google للإشعارات.':/^s503/.test(e.message)?'امتلأ خادم التذكير. أبلغنا بذلك.':'تعذّر التفعيل. حاول بعد قليل، أو أبلغنا.';
+$('rmb').onclick=()=>{rmDraw();$('rm').showModal()};$('rmx').onclick=()=>$('rm').close();$('rm').onclick=e=>{if(e.target===$('rm'))$('rm').close()};$('rm').onclose=()=>{if($('dlg').open)opts()};
+$('rmg').onclick=async()=>{if(rmBusy)return;const m=S.rm;
+if(!m.on){if(APPLE&&!alone())return rmDraw('في الآيفون: ثبّت التطبيق أولًا من زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»، وافتحه من أيقونته.');if(!('PushManager'in window)||!('Notification'in window)||!navigator.serviceWorker)return rmDraw(APPLE?'يحتاج التذكير إلى إصدار ١٦٫٤ من نظام الآيفون فما بعده.':'هذا المتصفح لا يدعم الإشعارات.');
+let p;try{p=await Notification.requestPermission()}catch{}if(p!=='granted')return rmDraw(Notification.permission==='denied'?rmWhy({message:''}):'لم يُؤذن بالإشعارات بعد.')}
+rmBusy=1;rmDraw();let e0;try{if(m.on){const s=await rmSub();try{await rmPost('/off',{ep:s?.endpoint||m.ep})}finally{await s?.unsubscribe()}Object.assign(m,{on:0,ep:'',nx:0});save()}else await rmJoin()}catch(e){e0=rmWhy(e);if(m.on&&!await rmSub().catch(()=>0)){m.on=0;save();e0=''}}rmBusy=0;rmDraw(e0)};
+const rmLater=()=>{if(!S.rm.on)return;clearTimeout(rmT);rmT=setTimeout(async()=>{let e0;try{await rmJoin()}catch(e){e0=rmWhy(e)}if($('rm').open)rmDraw(e0)},700)};
+for(const d of document.querySelectorAll('#rm .stp'))d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=S.rm,f=d.dataset.f,v=m[f]+ +b.dataset.d;if(f==='n'?v<1||v>12:f==='a'?v<0||v>m.b-2:v>24||v<m.a+2)return;m[f]=v;m.nx=0;save();rmDraw();rmLater()};
+$('rmf').onclick=e=>{const b=e.target.closest('button');if(b){S.rm.f=+b.dataset.v;S.rm.nx=0;save();rmDraw();rmLater()}};
+$('rmt').onclick=async()=>{if(!S.rm.on)return;let t;try{const r=await rmPost('/try',{ep:S.rm.ep});t=r.status>=200&&r.status<300?'أُرسل. يصلك خلال ثوانٍ إن شاء الله.':!r.status?'لم يصل الخادم إلى خدمة الإشعارات. حاول بعد قليل.':'لم تقبله خدمة الإشعارات ('+ar(r.status)+'). أوقفه ثم فعّله من جديد.'}catch(e){t=e.message==='s429'?'انتظر نصف دقيقة ثم جرّب.':rmWhy(e)}rmDraw(t)};
+// عند الفتح: يُجدد الاشتراك إن غيّره المتصفح أو تغيّر التوقيت أو مضى أسبوع
+async function rmSync(){const m=S.rm;if(!REM||!m.on||!window.WEB||!navigator.onLine)return;try{if(Notification.permission!=='granted'){m.on=0;save();return}const s=await rmSub();if(!s||s.endpoint!==m.ep||m.tz!==DTZ()||Date.now()-m.t>7*DAY)await rmJoin()}catch{}}
+let vt=0;$('ver').onclick=()=>{if(++vt>=5){vt=0;S.tr=S.tr?0:1;save();opts()}};
+// فتح الإشعار: إلى السبحة على صيغة الصلاة على النبي ﷺ
+const salat=()=>{if(location.hash!=='#salat')return 0;history.replaceState(history.state,'',location.pathname+location.search);for(const d of['rm','dlg','rp','pl'])if($(d).open)$(d).close();if(S.sb.i!==7){S.sb.i=7;S.sb.c=0}sebha();return 1};addEventListener('hashchange',salat);
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if($('dlg').open)opts();else if(VW==='home')home()});
 $('insb').onclick=async()=>{const e=ask;ask=null;await e?.prompt();opts()};
 $('g0').onclick=()=>places();
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=OPT.find(o=>o[0]===b.dataset.k)[3][b.dataset.i][0];save();theme();opts();if(b.dataset.k==='dg')digits(document.body)};
-$('set').onclick=()=>{opts();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('dlg').onclose=home;$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('set').onclick=()=>{opts();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(VW==='home')home()};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 
 // الإبلاغ عن خطأ: رسالة بريد يراها صاحبها قبل إرسالها، فيها موضع الخطأ والإصدار، ولا يُرسل شيء من التطبيق
 const MAIL=['ben.tunisia','gmail.com'].join('@');let RP={};
@@ -472,5 +516,5 @@ $('mode').onclick=()=>{if(lock)return;const m=one()?'many':'one';if(BABS[K].list
 // عند الفتح أو العودة: بعد الصلاة تُفتح المعقبات مباشرة، مرة لكل صلاة
 function arrive(){const s=(fresh(),suggest());if(s.auto&&S.ao!==s.auto){S.ao=s.auto;save();home();open('sl')}else home()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!$('read').hidden&&tick)pace();tick=0;save();left=Date.now();return}tick=Date.now();if(window.WEB&&navigator.onLine&&left&&Date.now()-left>60*MIN&&VW==='home'&&!$('dlg').open){location.reload();return}if(Date.now()-left>3*MIN||!$('home').hidden)if($('sb').hidden&&$('tm').hidden&&!$('pl').open&&!$('dlg').open&&!$('q').value)arrive()});
-if(![.85,1,1.2,1.4].includes(S.z))S.z=1;theme();arrive();
+if(![.85,1,1.2,1.4].includes(S.z))S.z=1;theme();if(!salat())arrive();rmSync();
 }</script></body></html>

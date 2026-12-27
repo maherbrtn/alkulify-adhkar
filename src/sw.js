@@ -10,3 +10,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith((async()=>{const old=await caches.match('./');if(!old)return net;
     return Promise.race([net.catch(()=>old),new Promise(d=>setTimeout(()=>d(old),2500))])})());
 });
+// التذكير بالصلاة على النبي ﷺ: الإشعار يصل فارغًا، ونصه هنا
+self.addEventListener('push',e=>e.waitUntil(self.registration.showNotification('اللهم صلِّ على محمد',{body:'تذكير بالصلاة على النبي ﷺ',icon:'icon2-192.png',tag:'salat',renotify:true,dir:'rtl',lang:'ar'})));
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const u=new URL('./#salat',self.registration.scope).href,c=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).find(c=>c.url.startsWith(self.registration.scope));
+if(c)try{await c.focus();await c.navigate(u);return}catch{}await self.clients.openWindow(u)})())});

@@ -1,0 +1,10 @@
+{
+  // خادم التذكير بالصلاة على النبي ﷺ. يُنشر تلقائيًا من Cloudflare مع كل رفع إلى main
+  "name": "alkulify-adhkar",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "adhkari-reminders", "database_id": "208992ee-b210-41da-a50a-404c096f4183" }],
+  "observability": { "enabled": true }
+}
