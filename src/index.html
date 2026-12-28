@@ -25,7 +25,7 @@ main{max-width:620px;margin:auto}svg.s{width:24px;height:24px;fill:none;stroke:c
 .sky>div{position:relative;padding:14px 16px 18px;display:flex;flex-direction:column}
 .find{display:flex;gap:8px;align-items:center}
 .find label{flex:1;display:flex;align-items:center;gap:10px;background:rgb(255 255 255/.2);border-radius:16px;padding:0 14px;height:48px}
-.find input{flex:1;background:none;border:0;outline:0;color:#fff;font:16px Almarai,Tahoma,sans-serif;height:48px}.find input::placeholder{color:#fff;opacity:.92}
+.find input{flex:1;background:none;border:0;outline:0;color:#fff;font:16px Almarai,Tahoma,sans-serif;height:48px}.find input::placeholder{color:#fff;opacity:.92}#q,#q::placeholder{line-height:44px}#q::placeholder{overflow:visible}
 .find label:focus-within{outline:2px solid #fff}
 .find .ic{background:rgb(255 255 255/.2);width:48px;height:48px;border-radius:16px}
 .date{margin:16px 4px 0;display:flex;justify-content:space-between;gap:12px;font-size:14px}
@@ -144,7 +144,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 .bx details{margin-top:12px;border-top:1px solid var(--line)}.bx summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--main);font-weight:700;font-size:14px;list-style:none}.bx summary::-webkit-details-marker{display:none}.bx summary::after{content:"+";font-size:20px}.bx details[open] summary::after{content:"−"}
 .bx details p{margin:0 0 10px;font-size:14px;line-height:1.8;color:var(--soft)}.bx details p b{color:var(--ink)}
 #angs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:10px}#angs button{background:var(--bg);border-radius:12px;font-size:13px;color:var(--soft);padding:6px 0}#angs b{display:block;color:var(--ink);font-size:16px}#angs .on{outline:2px solid var(--hot)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.two div{font-size:14px;color:var(--soft)}.two b{display:block;font-size:32px;line-height:1.25;color:var(--ink);font-weight:800}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}#nh3{grid-template-columns:repeat(3,1fr)}.two div{font-size:14px;color:var(--soft)}.two b{display:block;font-size:32px;line-height:1.25;color:var(--ink);font-weight:800}
 .nb{position:relative;height:74px;margin-top:12px;font-size:13px}.nb .ln{position:absolute;inset:30px 0 auto;height:14px;display:flex;gap:3px}.nb .ln i{flex:1;border-radius:7px;background:light-dark(#2a5f86,#2f6d99)}.nb .ln i+i{background:light-dark(#173f63,#214a73)}.nb .ln i+i+i{background:var(--hot)}
 .nb span{position:absolute;white-space:nowrap;color:var(--soft);transform:translateX(50%)}.nb .u{top:4px}.nb .d{top:50px}.nb .f{transform:none}.nb em{position:absolute;top:26px;width:2px;height:22px;background:var(--ink);transform:translateX(50%)}
 .chg{animation:chg .7s}@keyframes chg{from{color:var(--hot);transform:scale(1.06)}}
@@ -161,6 +161,8 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 <details><summary>كيف حُسب؟</summary><p>من غروب الشمس إلى الفجر، وأُخذ هنا بالوقت المبكر. قال الإمام أحمد: «قيام الليل من المغرب إلى طلوع الفجر» (رواية المروذي، بدائع الفوائد ٣/ ١٠٣٢).</p><p>وقال ابن تيمية: «ينبغي أن يكون الليل الذي يعتبر نصفه: أوله غروب الشمس، وآخره طلوعها» (شرح العمدة ٢/ ١١٨). <span id="alt"></span></p><p id="dwd"></p></details></section>
 <section class="bx"><h3>الضحى</h3><div class="two" id="d2"></div><p>وأفضله إذا اشتد الحر.</p><span class="fx">ثابت، لا يتغير بزاوية الفجر</span>
 <details><summary>كيف حُسب؟</summary><p>قال الإمام أحمد: «إذا طلعت الشمس فارتفعت قيد رمح أو رمحين فالصلاة مقبولة حتى يقوم قائم الظهيرة وذلك قبل الزوال، فإذا قارب الزوال فأمسك عن الصلاة» (مسائل صالح ٢/ ١٧٣).</p><p>ولا نص عند المتقدمين في الرمح بالدقائق. وقدّره معاصرون بنحو ربع ساعة بعد الشروق، وأُخذ هنا بالأحوط: أن ترتفع الشمس ٣ درجات، وهو في تونس نحو ٢٠ دقيقة.</p><p>وآخره قبل الزوال بعشر دقائق على الأقل، احتياطًا لوقت النهي.</p></details></section>
+<section class="bx"><h3>أوقات النهي عن التنفل</h3><div class="two three" id="nh3"></div><p>وهي الساعات الثلاث التي اشتد فيها النهي. ومن لم يصلِّ الفريضة صلاها ولو فيها.</p>
+<details><summary>كيف حُسب؟</summary><p>عن عقبة بن عامر رضي الله عنه: «ثلاث ساعات كان رسول الله ﷺ ينهانا أن نصلي فيهن، أو أن نقبر فيهن موتانا: حين تطلع الشمس بازغة حتى ترتفع، وحين يقوم قائم الظهيرة حتى تميل الشمس، وحين تضيّف الشمس للغروب حتى تغرب». صحيح مسلم (٨٣١). وتضيّف: تميل.</p><p>وفي حديث كعب بن مرة رضي الله عنه: «ثم الصلاة مقبولة حتى تكون الشمس قيد رمح أو رمحين، ثم لا صلاة حتى تغرب الشمس». مسند أحمد (١٨٨٩٧)، وفي إسناده رجل لم يُسمَّ.</p><p>فجُعل قبيل الغروب كما بعد الشروق: ٣ درجات. وهو تقدير، ولا نص عند المتقدمين فيه بالدقائق. ومن رأى الشمس اصفرّت قبله فليمسك.</p><p>وما بعد صلاة الصبح إلى الشروق، وما بعد صلاة العصر إلى قبيل الغروب، وقت نهي أيضًا، وهو أخف. قال الإمام أحمد: «فإذا صليت العصر فلا تصل حتى تغرب الشمس» (مسائل صالح ٢/ ١٧٣).</p></details></section>
 <button class="rep" data-r="tm" style="margin-top:14px">أبلغ عن خطأ</button>
 </main>
 
@@ -283,7 +285,9 @@ const[,,,af,ai]=LAND,noon=at(0,0),rise=at(-.833,-1)||noon-216e5,set=at(-.833,1)|
 const ang=a=>at(-a,-1),X=ADD[LAND[0]]||[0,1,0,1,0],off=ang(af)||rise-nt,fajr=off+(X[0]+S.ad)*MIN,stop=ang(S.fi)||off,pray=Math.max(stop,ang(S.fp)||off);
 const dhuhr=noon+X[1]*MIN;return tc[id]={noon,rise,set,fajr,pray,stop,ang,dhuhr,asr:(at(dc=>Math.atan(1/(1+Math.tan(Math.abs(f-dc))))/R,1)||noon+108e5)+X[2]*MIN,magh:set+X[3]*MIN,isha:ai>30?set+(X[3]+ai)*MIN:(at(-ai,1)||set+nt)+X[4]*MIN,
 // الضحى: من ارتفاع الشمس ٣ درجات، إلى الأسبق من: الظهر إلا ربع ساعة، والزوال إلا عشر دقائق
-d0:at(3,-1)||rise+20*MIN,d1:Math.min(dhuhr-15*MIN,noon-10*MIN)}}
+d0:at(3,-1)||rise+20*MIN,
+// قبيل الغروب: من بقاء ٣ درجات على الأفق، وهو القدر نفسه بعد الشروق (قيد رمح)
+e0:Math.max(at(3,1)||set-20*MIN,at(dc=>Math.atan(1/(1+Math.tan(Math.abs(f-dc))))/R,1)||0),d1:Math.min(dhuhr-15*MIN,noon-10*MIN)}}
 const DAY=864e5;
 // الليلة الحاضرة، أو القادمة إن كنا في النهار. من الغروب إلى الفجر المختار
 function night(n=Date.now()){const t=times(new Date(n)),cur=n<t.stop,a=cur?times(new Date(n-DAY)).set:t.set,e=cur?t:times(new Date(n+DAY)),z=e.stop,l=z-a;return{cur,a,z,t1:a+l/3,h:a+l/2,t2:a+l*2/3,s5:a+l*5/6,alt:(a+e.rise)/2,alt2:a+(e.rise-a)*2/3,rise:e.rise}}
@@ -452,7 +456,7 @@ const aft=ms=>'بعد '+dur(ms).replace('ساعتان','ساعتين').replace('
 const deg=a=>ar(a).replace(/[.٫]/,S.dg==='en'?'.':'٫');
 // أقسام اليوم والليلة بالترتيب، من غروب الشمس إلى غروبها
 function parts(n=Date.now()){const N=night(n),t=times(new Date(N.z)),h=times(new Date(n)),o=[],early=!N.cur&&n<h.pray;const add=(a,b,k,w,c)=>{if(b-a>3e4)o.push({a,b,k,w,c})};
-const day=t=>{add(t.pray,t.rise,'وقت الفجر','إلى الشروق','#f3b98a');add(t.rise,t.d0,'ارتفاع الشمس','وقت نهي عن الصلاة','#e2632d');add(t.d0,t.d1,'الضحى','إلى قبيل الزوال','#ffd057');add(t.d1,t.noon+MIN,'قبيل الزوال','وقت نهي عن الصلاة','#e2632d');add(t.noon+MIN,t.asr,'وقت الظهر','إلى العصر','#bfe3df');add(t.asr,t.set,'وقت العصر','إلى الغروب','#e8b273')};
+const day=t=>{add(t.pray,t.rise,'وقت الفجر','إلى الشروق','#f3b98a');add(t.rise,t.d0,'ارتفاع الشمس','وقت نهي عن التنفل','#e2632d');add(t.d0,t.d1,'الضحى','إلى قبيل الزوال','#ffd057');add(t.d1,t.noon+MIN,'قبيل الزوال','وقت نهي عن التنفل','#e2632d');add(t.noon+MIN,t.asr,'وقت الظهر','إلى العصر','#bfe3df');add(t.asr,t.e0,'وقت العصر','إلى قبيل الغروب','#e8b273');add(t.e0,t.set,'قبيل الغروب','وقت نهي عن التنفل','#e2632d')};
 const hd=t=>add(t.stop,t.pray,'احتياط الفجر','للصوم، ولا تصلِّ الفجر بعد','#b59ac0');if(early)hd(h);if(!N.cur)day(h);add(N.a,N.t1,'الثلث الأول','من الليل','#3b7ba6');add(N.t1,N.t2,'الثلث الأوسط','من الليل','#27557f');add(N.t2,N.z,'الثلث الأخير','من الليل','#9be0f2');if(!early)hd(t);if(N.cur)day(t);return o}
 const cur=(o,n)=>o.find(x=>n>=x.a&&n<x.b)||o[0];
 let pk=null,pkT=0;
@@ -475,13 +479,13 @@ $('nsub').textContent=(n>=N.a?'هذه الليلة':'الليلة القادمة
 put('n2',`<div>نصف الليل${V(N.h)}</div><div>الثلث الأخير يبدأ${V(N.t2)}</div>`);
 put('nb',`<div class="ln"><i></i><i></i><i></i></div><em style="right:50%"></em><span class="u f" style="right:0">المغرب</span><span class="u" style="right:50%">النصف</span><span class="u f" style="left:0">الفجر</span><span class="d" style="right:33.3%" data-v>${hm(N.t1)}</span><span class="d" style="right:66.6%" data-v>${hm(N.t2)}</span><span class="d f" style="right:0">${hm(N.a)}</span><span class="d f" style="left:0" data-v>${hm(N.z)}</span>`);
 $('alt').textContent=`فعلى هذا نصف الليل ${hm(N.alt)}.`;$('dwd').textContent=`قيام داود عليه السلام: نام النصف وقام الثلث ونام السدس، وهو هذه الليلة من ${hm(N.h)} إلى ${hm(N.s5)}.`;
-const D=n>t0.d1?t:t0;put('d2',`<div>أوله${V(D.d0)}</div><div>آخره${V(D.d1)}</div>`)}
+const D=n>t0.d1?t:t0;put('d2',`<div>أوله${V(D.d0)}</div><div>آخره${V(D.d1)}</div>`);const Z=n>t0.set?t:t0;put('nh3',`<div>من الشروق${V(Z.rise)}إلى ${hm(Z.d0)}</div><div>قبيل الزوال${V(Z.d1)}إلى ${hm(Z.noon+MIN)}</div><div>قبيل الغروب${V(Z.e0)}إلى ${hm(Z.magh)}</div>`)}
 const tm=()=>{fresh();pk=null;show('tm');scrollTo(0,0);dial();cards()};
 // بطاقة الرئيسة
 function tcard(){const n=Date.now(),o=parts(n),c=cur(o,n),N=night(n),t=times(new Date(n)),nx=n>t.isha,F=nx?times(new Date(n+DAY)):t,row=(a,b,s='',k='')=>`<span class="tr${k}"><span>${a}${s?`<small>${s}</small>`:''}</span><b>${b}</b></span>`,on=(a,b)=>n>=a&&n<b?' on':'',g=nx?'غدًا، ':'';
 $('tmc').innerHTML=`<span class="hd"><span><b>${c.k}</b>${/ليل/.test(c.w)?' من الليل':/نهي/.test(c.w)?'، '+c.w:''}</span><span>يبقى ${dur(c.b-n)}</span></span><span class="bar"><i style="flex:1;--p:${((n-c.a)/(c.b-c.a)*100).toFixed(1)}%"></i></span>`+
 row('الفجر',hm(F.fajr),`${g}أذان بلدك، ${dg(deg(LAND[3]))}`,on(t.pray,t.rise))+row(`احتياطًا للصوم، ${dg(deg(S.fi))}`,hm(F.stop),'',' s')+row(`احتياطًا للصلاة، ${dg(deg(S.fp))}`,hm(F.pray),'',' s')+
-row('الشروق',hm(t.rise))+row('الضحى',`<i>من</i> ${hm(t.d0)} <i>إلى</i> ${hm(t.d1)}`,'',on(t.d0,t.d1))+row('الظهر',hm(t.dhuhr),'',on(t.dhuhr,t.asr))+row('العصر',hm(t.asr),'',on(t.asr,t.set))+row('المغرب',hm(t.magh),'',on(t.magh,t.isha))+row('العشاء',hm(t.isha),'',n>=t.isha||n<t.stop?on(n<t.stop?0:t.isha,n<t.stop?N.h:N.h):'');
+row('الشروق',hm(t.rise))+row('الضحى',`<i>من</i> ${hm(t.d0)} <i>إلى</i> ${hm(t.d1)}`,'',on(t.d0,t.d1))+row('الظهر',hm(t.dhuhr),'',on(t.dhuhr,t.asr))+row('العصر',hm(t.asr),'',on(t.asr,t.e0))+row('وقت النهي قبيل الغروب',`<i>من</i> ${hm(t.e0)}`,'',' s'+on(t.e0,t.set))+(n>=t.e0&&n<t.set?'<span class="tr s"><span>من لم يصلِّ العصر فليصلِّها الآن</span></span>':'')+row('المغرب',hm(t.magh),'',on(t.magh,t.isha))+row('العشاء',hm(t.isha),'',n>=t.isha||n<t.stop?on(n<t.stop?0:t.isha,n<t.stop?N.h:N.h):'');
 $('ngc').hidden=n<N.a||n>=N.z;$('ngc').innerHTML=`<span class="hd"><b>${n>=N.a?'هذه الليلة':'الليلة القادمة'}</b><span>${hm(N.a)} إلى ${hm(N.z)}</span></span><span class="th"><i></i><i></i><i></i>${n>=N.a&&n<N.z?`<em style="right:${((n-N.a)/(N.z-N.a)*100).toFixed(1)}%"></em>`:''}</span><span class="tri"><span>آخر الثلث الأول<b>${hm(N.t1)}</b></span><span>نصف الليل<b>${hm(N.h)}</b></span><span>أول الثلث الأخير<b>${hm(N.t2)}</b></span></span><span class="hd" style="font-size:13px;padding-bottom:6px">من الغروب إلى الفجر احتياطًا للصوم، ${dg(deg(S.fi))}</span>`}
 // بطاقة «أمامك»: حسابها ونصوصها في agenda.js، وهي نفسها مصدر الإشعارات
 // والتاريخ الهجري من hijri.js: المعلن في بلد المستخدم، وإلا فأم القرى. ومن لم يُعرف بلده فأم القرى
