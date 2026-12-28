@@ -31,6 +31,7 @@ main{max-width:620px;margin:auto}svg.s{width:24px;height:24px;fill:none;stroke:c
 .date{margin:16px 4px 0;display:flex;justify-content:space-between;gap:12px;font-size:14px}
 #wx{min-height:44px;margin:-9px 0;padding:0 14px;display:flex;align-items:center;gap:7px;background:rgb(0 0 0/.24);border-radius:14px;font-weight:700;font-size:14px;flex:none}#wx svg{width:19px;height:19px}
 .date{align-items:center}
+#day small{display:block;font-size:12px;opacity:.78}
 #hero{position:relative;display:block;width:100%;max-width:440px;margin:6px auto 0;color:#fff}#arc{display:block;width:100%;overflow:visible}
 #hero>span{position:absolute;inset:34% 0 auto;display:grid;justify-items:center;line-height:1.3;font-size:15px}#hero b{font-size:46px;line-height:1.12;font-weight:800}#hero span span:first-child{font-weight:700;font-size:18px}
 #wxd{display:grid;gap:8px;padding:16px 16px 0}#wxd button{display:flex;align-items:center;gap:12px;background:var(--tint);color:var(--main);border-radius:18px;padding:0 16px;min-height:54px;font-weight:700;text-align:start}#wxd span{flex:1}
@@ -350,7 +351,7 @@ clearTimeout(to);wbusy=0;if(VW==='home')scene();if($('wd').open)wdraw()}
 const WI=['sun','cloudy','cloudy','cloud','cloud','cloud'];IC.cloudy='<path d="M7 18a4.500 4.500 0 01.500-9A6 6 0 0119 10.500a3.800 3.800 0 01-.500 7.500z"/>';
 const dg=v=>'\u2066'+v.replace(/\u061c/g,'')+'°\u2069',wdir=d=>'من '+['الشمال','الشمال الشرقي','الشرق','الجنوب الشرقي','الجنوب','الجنوب الغربي','الغرب','الشمال الغربي'][Math.round(d/45)%8];
 function wdraw(){const w=wok();$('wh').textContent=S.wx?'الطقس في '+TOWN:'الطقس';$('wg').hidden=!w;$('wt').textContent=S.wx?'أخفِ الطقس':'أظهر الطقس';$('wt').className=S.wx?'':'on';
-if(w)$('wg').innerHTML=[[WN(w.c),dg(ar(w.T)),w.A===null?'':`تحس بها ${dg(ar(w.A))}`],['الريح',ar(w.W)+' <small>كم/س</small>',w.D===null?'':wdir(w.D)],['الرطوبة',ar(w.H)+'٪',''],['احتمال المطر اليوم',w.r===null?'—':ar(w.r)+'٪',''],...(w.x===null?[]:[['العظمى',dg(ar(w.x)),''],['الصغرى',dg(ar(w.m)),'']])].map(([a,b,c])=>`<div>${a}<b>${b}</b>${c?`<small>${c}</small>`:''}</div>`).join('');
+if(w)$('wg').innerHTML=[[WN(w.c),dg(ar(w.T)),w.A===null?'':`المحسوسة ${dg(ar(w.A))}`],['الريح',ar(w.W)+' <small>كم/س</small>',w.D===null?'':wdir(w.D)],['الرطوبة',ar(w.H)+'٪',''],['احتمال المطر اليوم',w.r===null?'—':ar(w.r)+'٪',''],...(w.x===null?[]:[['الحرارة القصوى',dg(ar(w.x)),''],['الحرارة الدنيا',dg(ar(w.m)),'']])].map(([a,b,c])=>`<div>${a}<b>${b}</b>${c?`<small>${c}</small>`:''}</div>`).join('');
 $('wn').innerHTML=(!S.wx?'يُظهر الحرارة والريح، وتتبعه سماء الواجهة، ويقترح ما يقال عند المطر والرعد والريح.<br>':w?`توقع آلي قد يخالف ما تراه. آخر تحديث ${hm(w.t)}.<br>`:navigator.onLine===false?'لا اتصال بالإنترنت.<br>':wbusy?'يُحمّل...<br>':'تعذّر جلب الطقس الآن. يُعاد تلقائيًا.<br>')+(S.wx?'يُرسل':'وعند إظهاره يُرسل')+' موقع مدينتك مقرّبًا (نحو ١٠ كم) إلى خدمة الطقس <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>، بلا اسم ولا حساب.'}
 $('wt').onclick=()=>{S.wx=S.wx?0:1;if(!S.wx)S.wd=0;wtry=0;save();scene();if(S.wx){const p=wget();wdraw();return p}$('wd').close()};$('wc').onclick=()=>$('wd').close();$('wd').onclick=e=>{if(e.target===$('wd'))$('wd').close()};$('wx').onclick=()=>{wdraw();$('wd').showModal();wget()};
 
@@ -380,7 +381,7 @@ if(window.WEB)addEventListener('popstate',()=>{if(VW!=='home'){popped=1;home();p
 const ring=f=>`<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" stroke="var(--line)"/>${f?`<circle cx="23" cy="23" r="21" stroke="var(--hot)" pathLength="100" stroke-dasharray="${f*100} 100"/>`:''}</svg>`;
 function home(){F='';fresh();show('home');scene();wget();const n=Date.now(),s=suggest();
 let h='';try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(new Date(n+S.hj*864e5))}catch{}
-$('day').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long'})+(h?'، '+h:'');
+$('day').innerHTML=new Date().toLocaleDateString('ar-EG',{weekday:'long'})+(h?`، ${h}<small>${S.hj?'معدَّل يومًا عن أم القرى':'بتقويم أم القرى'}</small>`:'');
 const li=BABS[s.k].list,c=li?0:doneN(s.k),a=L(s.k).length;
 $('go').innerHTML=`<span><small>${s.w}</small><b>${BABS[s.k].t}</b><small>${li?ar(a)+' دعاءً':ar(c)+' من '+ar(a)+(PACED.includes(s.k)&&c<a?'، '+mins(pcm(s.k,S.px[s.k]??S.pc[s.k]??2)):'')}</small></span><i>${li?'افتح':c&&c<a?'أكمل':c===a?'إعادة':'ابدأ'}</i>`;$('go').onclick=()=>open(s.k);
 const o=DAILY.filter(k=>k!==s.k).sort((a,b)=>(S.o[b]||0)-(S.o[a]||0));
