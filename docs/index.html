@@ -556,6 +556,26 @@ if(want.pray)for(const p in PN)add(t[p]-want.pray*MIN,'pray',`${PN[p]} ${hm(t[p]
 return o.sort((a,b)=>a.at-b.at)}
 return{ahead,fastText,qplan,friday,plan,dn,inD,HM,WD}};
 if(typeof module!=='undefined')module.exports=AGENDA;
+</script><script>/* جديد الإصدارات: الأحدث أولًا. يُزاد سطر مع كل نشر، ورقمه وتاريخه هما VER في index.html.
+   [الرقم، التاريخ، [[الأيقونة من IC، العنوان، البيان], ...]]. والبيان لعامة الناس: ماذا يجد المستخدم، بلا تفصيل برمجي */
+const NEWS=[
+['2.6','2026-12-28',[['star','صفحة «جديد الإصدار»','تعرض ما زيد في كل إصدار، الأحدث أولًا'],['talk','اقترح أو أبلغ','زران في أعلى هذه الصفحة: لاقتراح تحسين، وللإبلاغ عن خطأ']]],
+['2.5','2026-12-28',[['dusk','العشاء بمغيب الشفق الأحمر','يظهر وقته فوق أذان بلدك، بزاوية تختارها'],['arch','مواقيت تونس','قوبلت بصفحة المعهد الوطني للرصد الجوي']]],
+['2.4','2026-12-28',[['sun','وقت النهي قبيل الغروب','في جدول الأوقات وشاشة المواقيت'],['shield','المعوذتان بعد كل صلاة','وبطاقة تخص ما بعد صلاة الجمعة'],['hand','إصلاح خانة البحث','في أعلى الرئيسة']]],
+['2.3','2026-12-28',[['moon','التاريخ الهجري المعلن في بلدك','وما لم يُعلن بعد فبتقويم أم القرى، ومصدره مكتوب تحته']]],
+['2.2','2026-12-28',[['cres','بطاقة «أمامك»','الصوم القادم، والأيام البيض، وكم بقي على رمضان، ودفتر القضاء']]],
+['2.1','2026-12-28',[['rise','واجهة جديدة','الصلاة القادمة وقوس الشمس، وجدول الأوقات، وأقسام الليل'],['cloud','الطقس','يظهر باختيارك، ومعه ما يقال عند المطر والرعد والريح'],['bed','زيادة في أذكار النوم','أثر عائشة رضي الله عنها في سؤال الرؤيا الصالحة']]],
+['1.99','2026-12-28',[['heart','باب الرقية','ما ورد فيها من الآيات والأحاديث والآثار']]],
+['1.97','2026-12-27',[['hand','زر «أتممتُها»','لمن سبّح بأصابعه، ومعه تراجع']]],
+['1.93','2026-12-27',[['rug','أذكار الصلاة','من الاستفتاح إلى السلام، مرتبة على مواضعها'],['home','أبواب جديدة','الجنازة، والحج والعمرة، والناس والأحوال، وزيادات في السفر والطعام والمطر']]],
+['1.92','2026-12-27',[['road','السرعة في الأذكار','مسرع أو متوسط أو عادي، في الأبواب الطويلة'],['talk','أبلغ عن خطأ','في كل شاشة']]],
+['1.9','2026-12-27',[['sun','آثار في الصباح والمساء','من أذكار الصحابة والتابعين، مع مصادرها']]],
+['1.8','2026-12-27',[['rise','أذكار الاستيقاظ','خواتيم آل عمران، وحديث عائشة رضي الله عنها']]],
+['1.7','2026-12-27',[['arch','شاشة المواقيت','الفجر احتياطًا للصوم واحتياطًا للصلاة، والضحى، وأقسام الليل'],['cube','اختيار المدينة والأرقام','١٢٣ أو 123']]],
+['1.6','2026-12-24',[['heart','المادة كلها أمامك','بلا خيارات تخفي شيئًا منها']]],
+['1.4','2026-12-23',[['star','مدة القراءة','تظهر في ختام الأبواب الطويلة']]]
+];
+if(typeof module!=='undefined')module.exports={NEWS};
 </script></head><body>
 
 <main id="home">
@@ -576,6 +596,7 @@ if(typeof module!=='undefined')module.exports=AGENDA;
 #hero{position:relative;display:block;width:100%;max-width:440px;margin:6px auto 0;color:#fff}#arc{display:block;width:100%;overflow:visible}
 #hero>span{position:absolute;inset:34% 0 auto;display:grid;justify-items:center;line-height:1.3;font-size:15px}#hero b{font-size:46px;line-height:1.12;font-weight:800}#hero span span:first-child{font-weight:700;font-size:18px}
 #wxd{display:grid;gap:8px;padding:16px 16px 0}#wxd button{display:flex;align-items:center;gap:12px;background:var(--tint);color:var(--main);border-radius:18px;padding:0 16px;min-height:54px;font-weight:700;text-align:start}#wxd span{flex:1}
+#nvb{display:flex;align-items:center;margin:16px 16px 0;border-radius:18px;color:#fff;background:linear-gradient(105deg,#0b5267,#12405e 60%,#071a35)}#nvo{flex:1;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px;text-align:start;line-height:1.45}#nvo svg{color:#ff9a62}#nvo b{display:block;font-size:16px}#nvo small{font-size:13px;color:#d5e6ec}#nvx{width:48px;min-height:56px;display:grid;place-items:center;color:#d5e6ec}#nvx svg{width:18px;height:18px}
 #tmc,#ngc,#amc{display:block;width:calc(100% - 32px);margin:16px 16px 0;background:var(--card);border-radius:22px;padding:14px 0 8px;text-align:start}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--soft);padding:0 16px}.hd b{color:var(--ink);font-size:17px}
 #tmc .bar{margin:8px 16px 8px}.tr{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:42px;padding:0 16px;font-size:16px}.tr small{font-size:13px;color:var(--soft);margin-inline-start:8px}.tr b{font-size:18px;white-space:nowrap}.tr b i{font:400 13px Almarai,Tahoma,sans-serif;color:var(--soft)}
@@ -609,7 +630,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 <div class="date"><span id="day"></span><button id="wx"></button></div>
 <button id="hero"><svg id="arc" viewBox="0 0 400 186" aria-hidden="true"></svg><span><span id="hn"></span><b id="ht"></b><span id="hl"></span></span></button><button id="go"></button></div></section>
 <section id="res" hidden></section>
-<div id="lists"><div id="wxd" hidden></div><button id="tmc"></button><button id="ngc" hidden></button><button id="amc"></button><h2 class="g">أذكار اليوم</h2><div class="tiles" id="tiles"></div><h2 class="g">في مواضعها</h2><div class="rows" id="rows"></div><button id="tip" hidden></button><button class="rep" data-r="home">أبلغ عن خطأ</button></div>
+<div id="lists"><div id="nvb" hidden><button id="nvo"></button><button id="nvx" aria-label="إخفاء"><svg class="s" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><div id="wxd" hidden></div><button id="tmc"></button><button id="ngc" hidden></button><button id="amc"></button><h2 class="g">أذكار اليوم</h2><div class="tiles" id="tiles"></div><h2 class="g">في مواضعها</h2><div class="rows" id="rows"></div><button id="tip" hidden></button><button class="rep" data-r="home">أبلغ عن خطأ</button></div>
 </main>
 
 <nav id="nav">
@@ -771,6 +792,20 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 <h2 id="wh"></h2><div id="wg"></div><p id="wn"></p><div id="wb"><button id="wt"></button><button id="wc">إغلاق</button></div>
 </dialog>
 
+<dialog id="nv" aria-label="جديد الإصدار">
+<style>
+#nv{padding-top:0}.nvh{position:relative;overflow:hidden;margin:0 -20px 14px;padding:26px 20px 58px;color:#fff;text-align:center;background:linear-gradient(#071a35,#123f61 62%,#2b6a83 88%)}.nvh>svg{position:absolute;inset:0;width:100%;height:100%}.nvh>div{position:relative}
+.nvh h2{margin:0;font-size:17px;font-weight:700;color:#ffcfae}.nvh b{display:block;font-size:60px;font-weight:800;line-height:1.2}.nvh span{font-size:14px;color:#d5e6ec}
+.nvs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nvs button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;min-height:50px;font-weight:800;font-size:15px;background:var(--tint);color:var(--main)}.nvs button:first-child{background:var(--main);color:var(--on)}.nvs svg{width:20px;height:20px}
+.nvl{list-style:none;margin:0;padding:0}.nvl li{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--soft)}.nvl li:last-child{border:0}.nvl b{display:block;font-size:16px;color:var(--ink)}.nvl i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--main)}
+#nvn{margin:12px 0 0}#nv h3{margin:14px 0 2px;font-size:15px;color:var(--soft)}#nv details{border-bottom:1px solid var(--line)}#nv summary{min-height:54px;display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-size:14px;color:var(--soft)}#nv summary::-webkit-details-marker{display:none}
+#nv summary b{min-width:44px;font-size:18px;font-weight:800;color:var(--main)}#nv summary span{flex:1;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nv summary small{font-size:13px;white-space:nowrap}#nvc{width:100%;min-height:50px;margin-top:16px}
+</style>
+<div class="nvh"><svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff"><circle cx="38" cy="44" r="1.600"/><circle cx="74" cy="92" r="1.200"/><circle cx="112" cy="30" r="1.200"/><circle cx="300" cy="34" r="1.200"/><circle cx="338" cy="80" r="1.600"/><circle cx="368" cy="40" r="1.200"/></g><path d="M0 164C70 146 140 150 210 162S340 176 400 152V200H0z" fill="#1d4a60"/><path d="M0 178C90 162 170 168 240 176S350 172 400 166V200H0z" fill="#10303f"/><path d="M0 190C90 180 180 180 250 187S360 190 400 184V200H0z" fill="var(--card)"/></svg><div><h2>جديد الإصدار</h2><b id="nvv"></b><span id="nvd"></span></div></div>
+<div class="nvs"><button data-r="sug" id="nvi"></button><button data-r="bug" id="nve"></button></div>
+<ul class="nvl" id="nvn"></ul><h3>الإصدارات السابقة</h3><div id="nvp"></div><button class="do" id="nvc">تم</button>
+</dialog>
+
 <dialog id="rp" aria-label="الإبلاغ عن خطأ">
 <style>
 #rt{width:100%;height:118px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);font:16px/1.7 Almarai,Tahoma,sans-serif;padding:12px 16px;margin:10px 0;resize:none}
@@ -808,6 +843,7 @@ dialog h2{margin:0 0 6px;font-size:20px}.opt{display:flex;justify-content:space-
 <h2 class="hv">الإعدادات<small id="ver"></small></h2><div id="opts"></div><div id="pt"></div><p class="nt" id="gt"></p><div class="opt"><span>موقعك<small id="gs"></small></span><button class="do" id="g0">غيّر المدينة</button></div>
 <div class="opt" id="rmo" hidden><span>التذكير بالصلاة على النبي ﷺ<small id="rms"></small></span><button class="do" id="rmb">اضبطه</button></div>
 <div class="opt" id="ins" hidden><span>على الشاشة الرئيسية<small id="insn"></small></span><button class="do" id="insb">ثبّته</button></div>
+<div class="opt"><span>جديد الإصدارات<small>ما زيد في كل إصدار</small></span><button class="do" id="nvs">اعرضه</button></div>
 <div class="opt"><span>راسلنا أو أبلغ عن خطأ<small>تصحيح أو اقتراح</small></span><button class="do rp" data-r="set">اكتب لنا</button></div>
 <h2 style="margin-top:18px">مصادر المادة</h2><p class="nt">أصل المادة من جمع عبد القادر الجنيد وموقع الدرر السنية، مع زيادات من الأصول ومن مقالات الشيخ أبي جعفر الخليفي ودروسه، بلا تشديد في أسانيد الأذكار على طريقة الأئمة. والمراجعة مستمرة. وهو عمل شخصي، وليس من إصدار الشيخ الخليفي وإن نُقل عنه.</p><button id="close">تم</button>
 </dialog>
@@ -840,8 +876,8 @@ const PN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',magh:'المغر
 const hm=t=>new Date(Math.round(t/MIN)*MIN).toLocaleTimeString(NU(),{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
 
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},pc:{},px:{},tb:0,sn:1,tr:0,rm:{on:0,n:5,a:9,b:21,f:0,ep:'',tz:'',nx:0,t:0},tp:0,sb:{i:0,c:0,a:33,n:0},fi:17,fp:13.5,fs:15,ad:0,dg:'ar',c:'',tz:'',wx:0,wd:0,qd:0,amm:1,amw:1};
-try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v);delete S.mm;delete S.lv;delete S.fa;delete S.tq}catch{}
+const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},pc:{},px:{},tb:0,sn:1,tr:0,rm:{on:0,n:5,a:9,b:21,f:0,ep:'',tz:'',nx:0,t:0},tp:0,sb:{i:0,c:0,a:33,n:0},fi:17,fp:13.5,fs:15,ad:0,dg:'ar',c:'',tz:'',wx:0,wd:0,qd:0,amm:1,amw:1,vr:''};
+try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v);else S.vr=NEWS[0][0];delete S.mm;delete S.lv;delete S.fa;delete S.tq}catch{}
 const save=()=>{try{localStorage.setItem('adhkari',JSON.stringify(S))}catch{}};
 const DTZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone;
 // المكان: موقع الهاتف بإذنه، أو مدينة مختارة، أو عاصمة البلد من توقيت الهاتف دون إذن
@@ -936,7 +972,7 @@ $('go').innerHTML=`<span><small>${s.w}</small><b>${BABS[s.k].t}</b><small>${li?a
 const o=DAILY.filter(k=>k!==s.k).sort((a,b)=>(S.o[b]||0)-(S.o[a]||0));
 $('tiles').innerHTML=o.map((k,i)=>{const c=doneN(k),a=L(k).length;return`<button class="tile${i===0&&o.length%2?' w':''}" data-k="${k}"><span class="r">${ring(c/a)}${ico(BABS[k].i)}</span><span><b style="color:var(--ink)">${BABS[k].t}</b>${c===a?'تمت':ar(c)+' من '+ar(a)}</span></button>`}).join('');
 $('rows').innerHTML=SPOTS.map(k=>`<button class="row" data-k="${k}">${ico(BABS[k].i)}<b>${BABS[k].t}</b><span>${ar(L(k).length)}</span></button>`).join('');
-tcard();acard();const ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone,tip=!AUTO&&S.tz!==DTZ()?'تغيّر توقيت هاتفك. حدّث مدينتك':AUTO===2?'اختر مدينتك لضبط المواقيت':AUTO&&LAND[0]!=='TN'?`المواقيت على ${TOWN}. اختر مدينتك`:window.WEB&&!ap?'ثبّته على شاشة هاتفك':'';$('tip').hidden=!tip;$('tip').textContent=tip}
+tcard();acard();nstrip();const ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone,tip=!AUTO&&S.tz!==DTZ()?'تغيّر توقيت هاتفك. حدّث مدينتك':AUTO===2?'اختر مدينتك لضبط المواقيت':AUTO&&LAND[0]!=='TN'?`المواقيت على ${TOWN}. اختر مدينتك`:window.WEB&&!ap?'ثبّته على شاشة هاتفك':'';$('tip').hidden=!tip;$('tip').textContent=tip}
 
 // مدة القراءة: تُجمع بين ضغطة وضغطة والتطبيق ظاهر، والتوقف الطويل لا يُحسب كاملًا. المجهول أوله لا يُعرض
 let tick=0;const pace=(m=1,x=L(K)[I])=>{const n=Date.now();if(tick&&S.tm[K]>=0)S.tm[K]+=Math.min(n-tick,Math.max(2*MIN,x?SEC(x)/x.n*2e3*m:0));tick=n};
@@ -1092,8 +1128,15 @@ mq.addEventListener('change',theme);
 for(const b of document.querySelectorAll('.thm'))b.onclick=()=>{const t=now()==='dark'?'light':'dark';S.th=t===sys()?'auto':t;save();theme()};
 const OPT=[['dg','الأرقام','',[['ar','١٢٣'],['en','123']]],['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['wx','الطقس في الرئيسة','يُرسل موقع مدينتك مقرّبًا إلى Open-Meteo.com',[[0,'لا'],[1,'نعم']]],['hj','التاريخ الهجري','المعلن في بلدك، وإلا فأم القرى. والتعديل لهذا الشهر وحده',[[-1,'−١'],[0,'٠'],[1,'+١']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tb','آثار التابعين','في أذكار الصباح والمساء',[[0,'لا'],[1,'نعم']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['sn','صوت الانتقال','عند تغير الموضع في أذكار الصلاة',[[0,'لا'],[1,'نعم']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
 // يُرفع رقم الإصدار وتاريخه مع كل نشر
-const VER=['2.5','2026-12-28'];
-function opts(){$('ver').textContent='الإصدار '+VER[0].replace(/\d/g,d=>ar(+d))+'، '+new Date(VER[1]+'T12:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
+const VER=['2.6','2026-12-28'];
+// جديد الإصدار: شريط في الرئيسة يظهر مرة بعد التحديث، ولا يظهر لمن ثبّت التطبيق أول مرة
+const vn=v=>v.replace(/\d/g,d=>ar(+d)).replace(/\./g,S.dg==='en'?'.':'٫'),vd=d=>new Date(d+'T12:00').toLocaleDateString(NU(),{day:'numeric',month:'long',year:'numeric'});
+const nvl=l=>l.map(([i,t,s])=>`<li><i>${ico(i)}</i><span><b>${t}</b>${s}</span></li>`).join(''),seen=()=>{S.vr=VER[0];save();$('nvb').hidden=true};
+function news(){const[a,...o]=NEWS;$('nvv').textContent=vn(a[0]);$('nvd').textContent=vd(a[1]);$('nvi').innerHTML=ico('star')+'اقترح تحسينًا';$('nve').innerHTML=ico('talk')+'أبلغ عن خطأ';$('nvn').innerHTML=nvl(a[2]);
+$('nvp').innerHTML=o.map(([v,d,l])=>`<details><summary><b>${vn(v)}</b><span>${l[0][1]}</span><small>${vd(d).replace(/ [^ ]+$/,'')}</small></summary><ul class="nvl">${nvl(l)}</ul></details>`).join('');digits($('nv'));seen();$('nv').showModal();$('nv').scrollTop=0}
+function nstrip(){const h=S.vr===VER[0];$('nvb').hidden=h;if(!h)$('nvo').innerHTML=ico('star')+`<span><b>جديد الإصدار ${vn(VER[0])}</b><small>انظر ما زيد في التطبيق</small></span>`}
+$('nvo').onclick=$('nvs').onclick=news;$('nvx').onclick=seen;$('nvc').onclick=()=>$('nv').close();$('nv').onclick=e=>{if(e.target===$('nv'))$('nv').close()};
+function opts(){$('ver').textContent='الإصدار '+vn(VER[0])+'، '+vd(VER[1]);$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
 const t=times(new Date());$('pt').innerHTML=PK.map(k=>`<span>${PN[k]}<b>${hm(t[k])}</b></span>`).join('');
 $('gt').textContent='محسوبة على مستوى سطح البحر، وقد تختلف عن الرسمية بدقائق.';$('gs').textContent=TOWN+(S.wx?'، ولا يُرسل إلا مقرّبًا إلى خدمة الطقس':'، ويبقى في هاتفك ولا يُرسل');
 const ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('ins').hidden=!window.WEB||ap;$('insb').hidden=!ask;$('rmo').hidden=!rmOK();$('rms').textContent=S.rm.on?`${rmN(S.rm.n)} في اليوم`:'إشعار يصلك في هاتفك';$('insn').textContent=ask?'يعمل بعدها دون إنترنت':/iPhone|iPad/.test(navigator.userAgent)?'من زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»':'من قائمة المتصفح، ثم «إضافة إلى الشاشة الرئيسية»'}
@@ -1133,12 +1176,12 @@ $('set').onclick=()=>{opts();$('dlg').showModal()};$('close').onclick=()=>$('dlg
 
 // الإبلاغ عن خطأ: رسالة بريد يراها صاحبها قبل إرسالها، فيها موضع الخطأ والإصدار، ولا يُرسل شيء من التطبيق
 const MAIL=['ben.tunisia','gmail.com'].join('@');let RP={};
-const rmsg=()=>`${$('rt').value.trim()||'(اكتب الخطأ هنا)'}\n\n---\n${RP.at}\nالإصدار ${VER[0]}`;
+const rmsg=()=>`${$('rt').value.trim()||'(اكتب هنا)'}\n\n---\n${RP.at}\nالإصدار ${VER[0]}`;
 const rlink=()=>{$('rs').href=`mailto:${MAIL}?subject=${encodeURIComponent('أذكاري: '+RP.s)}&body=${encodeURIComponent(rmsg())}`};
 function report(id){let s='ملاحظة',w='تصل إلى القائم على التطبيق.',a='الشاشة: '+({home:'الرئيسة',tm:'المواقيت',sb:'السبحة',set:'الإعدادات'}[id]||'');
 const x=BABS[K].l.find(x=>x.id===id);if(x){const t=(x.q?x.k||x.r:x.t).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,70);s='خطأ في '+BABS[K].t;w=`${BABS[K].t}: «${t}${t.length>69?'...':''}»`;a=`الباب: ${BABS[K].t}\nالذكر (${x.id}): ${t}`}
-else if(id==='tm'){s='خطأ في المواقيت';w='اكتب مدينتك، والوقت الصحيح ومصدره.'}else if(id==='sb')s='خطأ في السبحة';
-RP={s,at:a};$('rh').textContent=id==='set'?'راسلنا':'أبلغ عن خطأ';$('rw').textContent=w;$('rt').value='';$('rc').textContent='انسخ الرسالة';$('re').textContent='أو راسلنا على '+MAIL;rlink();$('rp').showModal()}
+else if(id==='tm'){s='خطأ في المواقيت';w='اكتب مدينتك، والوقت الصحيح ومصدره.'}else if(id==='sb')s='خطأ في السبحة';else if(id==='bug'){s='خطأ';w='اكتب موضع الخطأ، والصواب ومصدره إن وُجد.';a='من صفحة جديد الإصدار'}else if(id==='sug'){s='اقتراح تحسين';w='اكتب ما تقترحه، ولماذا ينفع الناس.';a='من صفحة جديد الإصدار'}
+RP={s,at:a};$('rh').textContent=id==='set'?'راسلنا':id==='sug'?'اقترح تحسينًا':'أبلغ عن خطأ';$('rw').textContent=w;$('rt').value='';$('rt').placeholder=id==='sug'?'اكتب اقتراحك':'اكتب الخطأ أو الملاحظة، ومصدرها إن وُجد';$('rc').textContent='انسخ الرسالة';$('re').textContent='أو راسلنا على '+MAIL;rlink();$('rp').showModal()}
 $('rt').oninput=rlink;$('rx').onclick=()=>$('rp').close();$('rp').onclick=e=>{if(e.target===$('rp'))$('rp').close()};
 $('rc').onclick=async()=>{const t=`إلى: ${MAIL}\n${RP.s}\n\n${rmsg()}`;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;$('rp').append(a);a.select();document.execCommand('copy');a.remove()}$('rc').textContent='نُسخت'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)report(b.dataset.r)});

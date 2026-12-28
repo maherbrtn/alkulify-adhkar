@@ -22,6 +22,7 @@ html = once(html, '<script src="data.js"></script>', '<script>' + data + '</scri
 html = once(html, '<script src="places.js"></script>', '<script>' + (S/'places.js').read_text() + '</script>')
 html = once(html, '<script src="hijri.js"></script>', '<script>' + (S/'hijri.js').read_text() + '</script>')
 html = once(html, '<script src="agenda.js"></script>', '<script>' + (S/'agenda.js').read_text() + '</script>')
+html = once(html, '<script src="news.js"></script>', '<script>' + (S/'news.js').read_text() + '</script>')
 html = once(html, '</body>', "<script>navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'});navigator.storage?.persist?.()</script></body>")
 
 shutil.rmtree(D, ignore_errors=True); D.mkdir()
