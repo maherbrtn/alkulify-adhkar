@@ -1,12 +1,10 @@
 /* المواعيد: المصدر الواحد لبطاقة «أمامك» في الرئيسة ولإشعارات الهاتف. لا يلمس الصفحة، ولا يحفظ شيئًا.
-   times(تاريخ) أوقات اليوم، وar وhm للأرقام والأوقات، وS إعدادات المستخدم: hj تعديل الهجري، وamm الاثنين والخميس، وamw البيض، وqd أيام القضاء.
+   times(تاريخ) أوقات اليوم، وar وhm للأرقام والأوقات، وhday(تاريخ، زيادة) اليوم والشهر الهجريان من hijri.js، وS إعدادات المستخدم: amm الاثنين والخميس، وamw البيض، وqd أيام القضاء.
    من أراد نوعًا جديدًا من التذكير زاده في plan، فيصل إلى البطاقة والإشعار معًا. */
-const AGENDA=({times,ar,hm,S})=>{
+const AGENDA=({times,ar,hm,S,hday})=>{
 const MIN=6e4,HM=['المحرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذي القعدة','ذي الحجة'],WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const HF=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'})}catch{}})();
 const dn=(n,g)=>n===1?'يوم':n===2?(g?'يومين':'يومان'):ar(n)+(n>10?' يومًا':' أيام'),inD=k=>k===0?'اليوم':k===1?'غدًا':k===2?'بعد غد':'بعد '+dn(k,1);
 const plus=(b,k)=>new Date(b.getFullYear(),b.getMonth(),b.getDate()+k,12);
-let hc={};const hday=(b,k)=>{const u=Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()+k+S.hj,12);if(hc[u])return hc[u];let r=[0,0];try{const p={};for(const x of HF.formatToParts(new Date(u)))p[x.type]=+x.value;if(p.year<1700&&p.month>0)r=[p.day,p.month]}catch{}return hc[u]=r};
 // كم بقي على رمضان بعد b. لا جواب (-١) في رمضان نفسه أو حيث لا يُعرف التاريخ الهجري
 const toRam=b=>{const m0=hday(b,0)[1];if(m0&&m0!==9)for(let k=1;k<360;k++)if(hday(b,k)[1]===9)return k;return-1};
 // لا يُذكَّر بنافلة في رمضان، ولا العيدين وأيام التشريق، ولا اليومين قبل رمضان
@@ -32,5 +30,5 @@ if(want.fast){const f=fastOn(b,k+1,rk);if(f){const x=fastText(b,f);add(t.magh+20
 if(want.fri&&D.getDay()===5){add(t.d0+60*MIN,'jum',FRI.jum.t,'',FRI.jum.go);add(Math.max(t.asr+20*MIN,t.set-60*MIN),'saa',FRI.saa.t,`إلى المغرب ${hm(t.magh)}`,FRI.saa.go)}
 if(want.pray)for(const p in PN)add(t[p]-want.pray*MIN,'pray',`${PN[p]} ${hm(t[p])}`,`بقي ${ar(want.pray)} دقيقة`,'home')}
 return o.sort((a,b)=>a.at-b.at)}
-return{ahead,fastText,qplan,friday,plan,dn,inD,hday,HM,WD}};
+return{ahead,fastText,qplan,friday,plan,dn,inD,HM,WD}};
 if(typeof module!=='undefined')module.exports=AGENDA;

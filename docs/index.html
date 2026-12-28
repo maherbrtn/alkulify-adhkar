@@ -490,15 +490,43 @@ const LANDS=[["TN","تونس","Africa/Tunis",18,18,[["تونس",36.82,10.17],["�
 ["CA","كندا","America/Toronto",15,15,[["مونتريال",45.51,-73.59],["تورنتو",43.7,-79.42],["أوتاوا",45.41,-75.7],["كالغاري",51.05,-114.09,"America/Edmonton"],["فانكوفر",49.25,-123.12,"America/Vancouver"]]],
 ["AU","أستراليا","Australia/Sydney",18,17,[["سيدني",-33.87,151.21],["ملبورن",-37.81,144.96,"Australia/Melbourne"]]]];
 const ZONES={"TN":"Africa/Tunis","DZ":"Africa/Algiers","MA":"Africa/Casablanca","LY":"Africa/Tripoli Libya","EG":"Africa/Cairo Egypt","ML":"Africa/Abidjan Africa/Bamako Africa/Timbuktu","MR":"Africa/Nouakchott","SD":"Africa/Khartoum","SO":"Africa/Mogadishu","DJ":"Africa/Nairobi Africa/Djibouti","YE":"Asia/Riyadh Asia/Aden","KW":"Asia/Kuwait","BH":"Asia/Qatar Asia/Bahrain","OM":"Asia/Dubai Asia/Muscat","JO":"Asia/Amman","PS":"Asia/Gaza Asia/Hebron Asia/Jerusalem","LB":"Asia/Beirut","SY":"Asia/Damascus","IQ":"Asia/Baghdad","TR":"Asia/Istanbul Europe/Istanbul Turkey","PK":"Asia/Karachi","IN":"Asia/Calcutta Asia/Kolkata","BD":"Asia/Dacca Asia/Dhaka","AF":"Asia/Kabul","ID":"Asia/Jakarta Asia/Jayapura Asia/Makassar Asia/Pontianak Asia/Ujung_Pandang","MY":"Asia/Kuala_Lumpur Asia/Kuching","NG":"Africa/Lagos","SN":"Africa/Dakar","FR":"Europe/Paris","BE":"CET MET","NL":"Europe/Brussels Europe/Amsterdam","NO":"Europe/Berlin Europe/Oslo","DE":"Europe/Busingen","IT":"Europe/Rome","ES":"Africa/Ceuta Atlantic/Canary Europe/Madrid","PT":"Atlantic/Azores Atlantic/Madeira Europe/Lisbon Portugal WET","CH":"Europe/Zurich","AT":"Europe/Vienna","GB":"Europe/Belfast Europe/London GB GB-Eire","IE":"Eire Europe/Dublin","SE":"Europe/Stockholm","DK":"Europe/Copenhagen","BA":"Europe/Sarajevo","AL":"Europe/Tirane","RU":"Asia/Anadyr Asia/Barnaul Asia/Chita Asia/Irkutsk Asia/Kamchatka Asia/Khandyga Asia/Krasnoyarsk Asia/Magadan Asia/Novokuznetsk Asia/Novosibirsk Asia/Omsk Asia/Sakhalin Asia/Srednekolymsk Asia/Tomsk Asia/Ust-Nera Asia/Vladivostok Asia/Yakutsk Asia/Yekaterinburg Europe/Astrakhan Europe/Kaliningrad Europe/Kirov Europe/Moscow Europe/Samara Europe/Saratov Europe/Simferopol Europe/Ulyanovsk Europe/Volgograd W-SU","US":"America/Adak America/Anchorage America/Atka America/Boise America/Chicago America/Denver America/Detroit America/Fort_Wayne America/Indiana/Indianapolis America/Indiana/Knox America/Indiana/Marengo America/Indiana/Petersburg America/Indiana/Tell_City America/Indiana/Vevay America/Indiana/Vincennes America/Indiana/Winamac America/Indianapolis America/Juneau America/Kentucky/Louisville America/Kentucky/Monticello America/Knox_IN America/Los_Angeles America/Louisville America/Menominee America/Metlakatla America/New_York America/Nome America/North_Dakota/Beulah America/North_Dakota/Center America/North_Dakota/New_Salem America/Phoenix America/Shiprock America/Sitka America/Yakutat HST MST Navajo Pacific/Honolulu US/Alaska US/Aleutian US/Arizona US/Central US/East-Indiana US/Eastern US/Hawaii US/Indiana-Starke US/Michigan US/Mountain US/Pacific","CA":"America/Atikokan America/Blanc-Sablon America/Cambridge_Bay America/Coral_Harbour America/Creston America/Dawson America/Dawson_Creek America/Edmonton America/Fort_Nelson America/Glace_Bay America/Goose_Bay America/Halifax America/Inuvik America/Iqaluit America/Moncton America/Montreal America/Nipigon America/Pangnirtung America/Rainy_River America/Rankin_Inlet America/Regina America/Resolute America/St_Johns America/Swift_Current America/Thunder_Bay America/Toronto America/Vancouver America/Whitehorse America/Winnipeg America/Yellowknife Canada/Atlantic Canada/Central Canada/Eastern Canada/Mountain Canada/Newfoundland Canada/Pacific Canada/Saskatchewan Canada/Yukon","AU":"Antarctica/Macquarie Australia/ACT Australia/Adelaide Australia/Brisbane Australia/Broken_Hill Australia/Canberra Australia/Currie Australia/Darwin Australia/Eucla Australia/Hobart Australia/LHI Australia/Lindeman Australia/Lord_Howe Australia/Melbourne Australia/NSW Australia/North Australia/Perth Australia/Queensland Australia/South Australia/Sydney Australia/Tasmania Australia/Victoria Australia/West Australia/Yancowinna"};
+</script><script>/* التاريخ الهجري: المعلن رسميًا في بلد المستخدم، وما لم يُعلن أو لم يُدرج بلده فبتقويم أم القرى.
+   HMON أول كل شهر كما أُعلن: {'السنة-الشهر':{'أول يوم منه':'رموز البلدان'}}. يُزاد فيه كل شهر من صفحات المشروع الإسلامي لرصد الأهلة:
+   https://astronomycenter.net/icop/ ، ويُقابل بإعلان الجهة الرسمية في بعض البلدان. ولا يُكتب فيه متوقع، بل المعلن وحده. */
+const HMON={
+'1448-7':{'2026-12-10':'TN SA EG AE BH QA KW YE IQ PS SD TR ID','2026-12-11':'MA DZ LY MR JO SY OM SN NG MY BD IN'}
+};
+/* cc() رمز البلد، وS إعدادات المستخدم: hj تعديله بيوم، وhjm الشهر الذي عدّله، وhjb أول ذلك الشهر قبل تعديله.
+   الأيام أعداد صحيحة من ١٩٧٠، والشهر رقم واحد: السنة×١٢ + الشهر − ١ */
+const HIJRI=({cc,S})=>{
+const F=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'})}catch{}})();
+const num=(b,k=0)=>Math.round(Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()+k)/864e5),A=20620,AM=1448*12;
+const umq=u=>{try{const p={};for(const x of F.formatToParts(new Date(u*864e5+432e5)))p[x.type]=+x.value;if(p.year>1300&&p.year<1700&&p.month>0)return{M:p.year*12+p.month-1,d:p.day}}catch{}return null};
+let us={};const ustart=M=>{if(M in us)return us[M];let u=Math.round(A+(M-AM)*29.530588)+10,r=null;for(let i=0;i<4;i++){const q=umq(u);if(!q)break;if(q.M===M){r=u-q.d+1;break}u+=(M-q.M)*29}return us[M]=r};
+const OFF={};for(const k in HMON){const[y,m]=k.split('-').map(Number);for(const d in HMON[k])for(const c of HMON[k][d].split(' '))(OFF[c]||={})[y*12+m-1]=Date.parse(d+'T00:00Z')/864e5}
+const off=M=>OFF[cc()]?.[M]??null,known=()=>Object.keys(OFF[cc()]||{}).map(Number);
+// أول الشهر M: المعلن، وإلا فأم القرى على ألا ينقص الذي قبله عن ٢٩ ولا يزيد على ٣٠. وadj: مع تعديل المستخدم
+let mem={},key='';const start=(M,adj=1)=>{const k=cc()+'|'+(S.hj?S.hj+'|'+S.hjm:'');if(k!==key){mem={};key=k}const i=adj+':'+M;if(i in mem)return mem[i];
+const ks=known();if(adj&&S.hj)ks.push(S.hjm);const a=ks.length?Math.min(...ks):Infinity,o=off(M),w=ustart(M);let r=o??w;
+if(r!==null&&o===null&&M>a&&M-a<240){const p=start(M-1,adj);if(p!==null)r=Math.min(p+30,Math.max(p+29,w))}
+if(adj&&S.hj&&M===S.hjm&&r!==null)r-=S.hj;return mem[i]=r};
+const at=(u,adj=1)=>{let M=AM+Math.floor((u-A)/29.530588);if(start(M,adj)===null)return null;while(start(M,adj)>u)M--;while(start(M+1,adj)<=u)M++;
+return{M,d:Math.min(30,u-start(M,adj)+1),m:M%12+1,y:Math.floor(M/12)}};
+// من أين أُخذ: m تعديل المستخدم، وo معلن، وw أم القرى حتى يُعلن، وc محسوب يخالفها لأن الشهر لا يزيد على ثلاثين، وu أم القرى
+const src=(u,h=at(u))=>{if(!h)return'';if(S.hj&&(h.M===S.hjm||h.M===S.hjm-1&&u>=S.hjb))return'm';if(off(h.M)!==null&&(h.d<30||off(h.M+1)!==null))return'o';
+const q=umq(u),ks=known(),near=ks.length&&h.M-Math.max(...ks)<2;return!q||q.M!==h.M||q.d!==h.d?'c':near?'w':'u'};
+// يُختار التعديل لشهره وحده، ويسقط إذا دخل الشهر الذي بعده أو تغيّر ما بُني عليه
+const pick=v=>{const h=at(num(new Date()),0);S.hj=h?v:0;S.hjm=h?.M??0;S.hjb=h?start(h.M,0):0};
+const tidy=()=>{const o=S.hj+'|'+S.hjm;fix();return o!==S.hj+'|'+S.hjm},fix=()=>{if(!S.hj)return;const u=num(new Date()),h=at(u,0);if(!h){S.hj=0;return}if(!S.hjm){off(h.M)!==null?S.hj=0:pick(S.hj);return}if(start(S.hjm,0)!==S.hjb||at(u).M>S.hjm)S.hj=0};
+return{num,at,src,pick,tidy,off,start,hday:(b,k)=>{const h=at(num(b,k));return h?[h.d,h.m]:[0,0]}}};
+if(typeof module!=='undefined')module.exports={HIJRI,HMON};
 </script><script>/* المواعيد: المصدر الواحد لبطاقة «أمامك» في الرئيسة ولإشعارات الهاتف. لا يلمس الصفحة، ولا يحفظ شيئًا.
-   times(تاريخ) أوقات اليوم، وar وhm للأرقام والأوقات، وS إعدادات المستخدم: hj تعديل الهجري، وamm الاثنين والخميس، وamw البيض، وqd أيام القضاء.
+   times(تاريخ) أوقات اليوم، وar وhm للأرقام والأوقات، وhday(تاريخ، زيادة) اليوم والشهر الهجريان من hijri.js، وS إعدادات المستخدم: amm الاثنين والخميس، وamw البيض، وqd أيام القضاء.
    من أراد نوعًا جديدًا من التذكير زاده في plan، فيصل إلى البطاقة والإشعار معًا. */
-const AGENDA=({times,ar,hm,S})=>{
+const AGENDA=({times,ar,hm,S,hday})=>{
 const MIN=6e4,HM=['المحرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذي القعدة','ذي الحجة'],WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const HF=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'})}catch{}})();
 const dn=(n,g)=>n===1?'يوم':n===2?(g?'يومين':'يومان'):ar(n)+(n>10?' يومًا':' أيام'),inD=k=>k===0?'اليوم':k===1?'غدًا':k===2?'بعد غد':'بعد '+dn(k,1);
 const plus=(b,k)=>new Date(b.getFullYear(),b.getMonth(),b.getDate()+k,12);
-let hc={};const hday=(b,k)=>{const u=Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()+k+S.hj,12);if(hc[u])return hc[u];let r=[0,0];try{const p={};for(const x of HF.formatToParts(new Date(u)))p[x.type]=+x.value;if(p.year<1700&&p.month>0)r=[p.day,p.month]}catch{}return hc[u]=r};
 // كم بقي على رمضان بعد b. لا جواب (-١) في رمضان نفسه أو حيث لا يُعرف التاريخ الهجري
 const toRam=b=>{const m0=hday(b,0)[1];if(m0&&m0!==9)for(let k=1;k<360;k++)if(hday(b,k)[1]===9)return k;return-1};
 // لا يُذكَّر بنافلة في رمضان، ولا العيدين وأيام التشريق، ولا اليومين قبل رمضان
@@ -524,7 +552,7 @@ if(want.fast){const f=fastOn(b,k+1,rk);if(f){const x=fastText(b,f);add(t.magh+20
 if(want.fri&&D.getDay()===5){add(t.d0+60*MIN,'jum',FRI.jum.t,'',FRI.jum.go);add(Math.max(t.asr+20*MIN,t.set-60*MIN),'saa',FRI.saa.t,`إلى المغرب ${hm(t.magh)}`,FRI.saa.go)}
 if(want.pray)for(const p in PN)add(t[p]-want.pray*MIN,'pray',`${PN[p]} ${hm(t[p])}`,`بقي ${ar(want.pray)} دقيقة`,'home')}
 return o.sort((a,b)=>a.at-b.at)}
-return{ahead,fastText,qplan,friday,plan,dn,inD,hday,HM,WD}};
+return{ahead,fastText,qplan,friday,plan,dn,inD,HM,WD}};
 if(typeof module!=='undefined')module.exports=AGENDA;
 </script></head><body>
 
@@ -723,7 +751,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 <details><summary>القضاء قبل التطوع</summary><p>قالت عائشة رضي الله عنها: «كان يكون علي الصوم من رمضان، فما أستطيع أن أقضي إلا في شعبان». صحيح البخاري (١٩٥٠).</p><p>وقال ابن تيمية: «ومن عليه قضاء رمضان، لا يجوز أن يصوم تطوعًا» (شرح العمدة ٣/ ٢٨٢).</p></details>
 <details><summary>شعبان وست شوال وعرفة وعاشوراء</summary><p>قالت عائشة رضي الله عنها في صوم النبي ﷺ: «وما رأيته في شهر أكثر صيامًا منه في شعبان». موطأ الإمام مالك (١/ ٣٠٩).</p><p>وصوم ست من شوال من حديث أبي أيوب رضي الله عنه (صحيح مسلم ١١٦٤)، وصوم عرفة وعاشوراء من حديث أبي قتادة رضي الله عنه (صحيح مسلم ١١٦٢).</p></details>
 <details><summary>يوم الجمعة</summary><p>عن جابر رضي الله عنه، عن النبي ﷺ في ساعة الجمعة: «فالتمسوها آخر ساعة بعد العصر». سنن أبي داود (١٠٤٨).</p><p>والإكثار من الصلاة على النبي ﷺ يوم الجمعة من حديث أوس بن أوس رضي الله عنه، سنن أبي داود (١٠٤٧).</p></details>
-<p>التاريخ الهجري محسوب بتقويم أم القرى، والعبرة بالرؤية. ويُعدَّل يومًا من الإعدادات.</p>
+<p>التاريخ الهجري كما أعلنته الجهة الرسمية في بلدك، ومصدر الإعلانات صفحات المشروع الإسلامي لرصد الأهلة. وما لم يُعلن بعد، أو لم يكن بلدك فيها، فبتقويم أم القرى. ولك أن تعدّله يومًا لشهره من الإعدادات.</p>
 <button id="amx" class="do" style="width:100%;min-height:50px;margin-top:14px">تم</button>
 </dialog>
 
@@ -891,8 +919,8 @@ if(window.WEB){const a=history.state?.a;if(v!=='home'&&!a)history.pushState({a:1
 if(window.WEB)addEventListener('popstate',()=>{if(VW!=='home'){popped=1;home();popped=0}});
 const ring=f=>`<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" stroke="var(--line)"/>${f?`<circle cx="23" cy="23" r="21" stroke="var(--hot)" pathLength="100" stroke-dasharray="${f*100} 100"/>`:''}</svg>`;
 function home(){F='';fresh();show('home');scene();wget();const n=Date.now(),s=suggest();
-let h='';try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(new Date(n+S.hj*864e5))}catch{}
-$('day').innerHTML=new Date().toLocaleDateString('ar-EG',{weekday:'long'})+(h?`، ${h}<small>${S.hj?'معدَّل يومًا عن أم القرى':'بتقويم أم القرى'}</small>`:'');
+if(HJ.tidy())save();const hu=HJ.num(new Date(n)),hd=HJ.at(hu),h=hd?`${ar(hd.d)} ${HM[hd.m-1]} ${ar(hd.y)} هـ`:'';
+$('day').innerHTML=new Date().toLocaleDateString('ar-EG',{weekday:'long'})+(h?`، ${h}<small>${HSRC[HJ.src(hu,hd)]()}</small>`:'');
 const li=BABS[s.k].list,c=li?0:doneN(s.k),a=L(s.k).length;
 $('go').innerHTML=`<span><small>${s.w}</small><b>${BABS[s.k].t}</b><small>${li?ar(a)+' دعاءً':ar(c)+' من '+ar(a)+(PACED.includes(s.k)&&c<a?'، '+mins(pcm(s.k,S.px[s.k]??S.pc[s.k]??2)):'')}</small></span><i>${li?'افتح':c&&c<a?'أكمل':c===a?'إعادة':'ابدأ'}</i>`;$('go').onclick=()=>open(s.k);
 const o=DAILY.filter(k=>k!==s.k).sort((a,b)=>(S.o[b]||0)-(S.o[a]||0));
@@ -995,12 +1023,14 @@ row('الفجر',hm(F.fajr),`${g}أذان بلدك، ${dg(deg(LAND[3]))}`,on(t.p
 row('الشروق',hm(t.rise))+row('الضحى',`<i>من</i> ${hm(t.d0)} <i>إلى</i> ${hm(t.d1)}`,'',on(t.d0,t.d1))+row('الظهر',hm(t.dhuhr),'',on(t.dhuhr,t.asr))+row('العصر',hm(t.asr),'',on(t.asr,t.set))+row('المغرب',hm(t.magh),'',on(t.magh,t.isha))+row('العشاء',hm(t.isha),'',n>=t.isha||n<t.stop?on(n<t.stop?0:t.isha,n<t.stop?N.h:N.h):'');
 $('ngc').hidden=n<N.a||n>=N.z;$('ngc').innerHTML=`<span class="hd"><b>${n>=N.a?'هذه الليلة':'الليلة القادمة'}</b><span>${hm(N.a)} إلى ${hm(N.z)}</span></span><span class="th"><i></i><i></i><i></i>${n>=N.a&&n<N.z?`<em style="right:${((n-N.a)/(N.z-N.a)*100).toFixed(1)}%"></em>`:''}</span><span class="tri"><span>آخر الثلث الأول<b>${hm(N.t1)}</b></span><span>نصف الليل<b>${hm(N.h)}</b></span><span>أول الثلث الأخير<b>${hm(N.t2)}</b></span></span><span class="hd" style="font-size:13px;padding-bottom:6px">من الغروب إلى الفجر احتياطًا للصوم، ${dg(deg(S.fi))}</span>`}
 // بطاقة «أمامك»: حسابها ونصوصها في agenda.js، وهي نفسها مصدر الإشعارات
-const{ahead,fastText,qplan,friday,dn,inD,hday,HM,WD}=AGENDA({times,ar,hm,S});
+// والتاريخ الهجري من hijri.js: المعلن في بلد المستخدم، وإلا فأم القرى. ومن لم يُعرف بلده فأم القرى
+const HJ=HIJRI({cc:()=>AUTO===2?'':LAND[0],S}),{ahead,fastText,qplan,friday,dn,inD,HM,WD}=AGENDA({times,ar,hm,S,hday:HJ.hday});
+const HSRC={o:()=>'معلن رسميًا في '+LAND[1],u:()=>'بتقويم أم القرى',w:()=>'بتقويم أم القرى مؤقتًا',c:()=>'محسوب مؤقتًا',m:()=>'بتعديلك لهذا الشهر'};
 function acard(){const A=ahead(),{f,rk,wk}=A,row=(a,s,b)=>`<span class="ar"><span>${a}<small>${s}</small></span><b>${b}</b></span>`,big=(a,s,b)=>`<span class="big"><span><b>${a}</b><span>${s}</span></span><i>${b}</i></span>`;let o='';
 if(A.hm===9)o=big('رمضان',A.hd<21?`العشر الأواخر ${inD(21-A.hd)}`:'من العشر الأواخر، فالتمس ليلة القدر','اليوم '+ar(A.hd));
 else if(f){const x=fastText(A.b,f),late=f.k===0||f.k===1&&A.n>=A.t.magh;o=big(x.t,x.s+(late?'<br>'+x.f:''),inD(f.k))}
 else if(rk>0)o=big('رمضان','تقديرًا، ويثبت بالرؤية',inD(rk));const rb=A.hm!==9&&!f&&rk>0;
-if(A.hm!==9){if(wk>=0&&!(f&&f.k===wk&&f.w)){const m=hday(A.b,wk),st=m[0]===13;o+=row('الأيام البيض',`${m[1]===12?'':ar(13)+' و'}${ar(14)} و${ar(15)} ${HM[m[1]-1]}، ${st||m[1]===12&&m[0]===14?'أولها':'والقادم'} ${WD[(A.b.getDay()+wk)%7]}`,inD(wk))}
+if(A.hm!==9){if(wk>=0&&!(f&&f.k===wk&&f.w)){const m=HJ.hday(A.b,wk),st=m[0]===13;o+=row('الأيام البيض',`${m[1]===12?'':ar(13)+' و'}${ar(14)} و${ar(15)} ${HM[m[1]-1]}، ${st||m[1]===12&&m[0]===14?'أولها':'والقادم'} ${WD[(A.b.getDay()+wk)%7]}`,inD(wk))}
 if(A.hm===8)o+=row('شعبان','كان النبي ﷺ يكثر فيه من الصوم','اليوم '+ar(A.hd));
 if(A.hm===10&&A.hd>1&&!S.qd)o+=row('ست من شوال','من صام رمضان ثم أتبعه ستًا منه','في هذا الشهر');
 if(S.qd)o+=row('القضاء',qplan(rk),'بقي '+dn(S.qd));
@@ -1045,7 +1075,7 @@ const theme=()=>{if(S.th==='auto')delete document.documentElement.dataset.m;else
 for(const b of document.querySelectorAll('.thm')){b.setAttribute('aria-label',d?'الوضع النهاري':'الوضع الليلي');b.innerHTML=`<svg class="s" viewBox="0 0 24 24">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>':'<path d="M20 14.500A8.500 8.500 0 119.500 4a6.800 6.800 0 0010.500 10.500z"/>'}</svg>`}};
 mq.addEventListener('change',theme);
 for(const b of document.querySelectorAll('.thm'))b.onclick=()=>{const t=now()==='dark'?'light':'dark';S.th=t===sys()?'auto':t;save();theme()};
-const OPT=[['dg','الأرقام','',[['ar','١٢٣'],['en','123']]],['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['wx','الطقس في الرئيسة','يُرسل موقع مدينتك مقرّبًا إلى Open-Meteo.com',[[0,'لا'],[1,'نعم']]],['hj','التاريخ الهجري','تقويم أم القرى، ويُعدَّل بحسب الرؤية',[[-1,'−١'],[0,'٠'],[1,'+١']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tb','آثار التابعين','في أذكار الصباح والمساء',[[0,'لا'],[1,'نعم']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['sn','صوت الانتقال','عند تغير الموضع في أذكار الصلاة',[[0,'لا'],[1,'نعم']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
+const OPT=[['dg','الأرقام','',[['ar','١٢٣'],['en','123']]],['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['wx','الطقس في الرئيسة','يُرسل موقع مدينتك مقرّبًا إلى Open-Meteo.com',[[0,'لا'],[1,'نعم']]],['hj','التاريخ الهجري','المعلن في بلدك، وإلا فأم القرى. والتعديل لهذا الشهر وحده',[[-1,'−١'],[0,'٠'],[1,'+١']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tb','آثار التابعين','في أذكار الصباح والمساء',[[0,'لا'],[1,'نعم']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['sn','صوت الانتقال','عند تغير الموضع في أذكار الصلاة',[[0,'لا'],[1,'نعم']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
 // يُرفع رقم الإصدار وتاريخه مع كل نشر
 const VER=['2.2.1','2026-12-28'];
 function opts(){$('ver').textContent='الإصدار '+VER[0].replace(/\d/g,d=>ar(+d))+'، '+new Date(VER[1]+'T12:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
@@ -1083,7 +1113,7 @@ const salat=()=>{if(location.hash!=='#salat')return 0;history.replaceState(histo
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if($('dlg').open)opts();else if(VW==='home')home()});
 $('insb').onclick=async()=>{const e=ask;ask=null;await e?.prompt();opts()};
 $('g0').onclick=()=>places();
-$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=OPT.find(o=>o[0]===b.dataset.k)[3][b.dataset.i][0];if(!S.wx)S.wd=0;save();theme();opts();if(b.dataset.k==='dg')digits(document.body)};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;{const k=b.dataset.k,v=OPT.find(o=>o[0]===k)[3][b.dataset.i][0];k==='hj'?HJ.pick(v):S[k]=v}if(!S.wx)S.wd=0;save();theme();opts();if(b.dataset.k==='dg')digits(document.body)};
 $('set').onclick=()=>{opts();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(VW==='home')home()};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 
 // الإبلاغ عن خطأ: رسالة بريد يراها صاحبها قبل إرسالها، فيها موضع الخطأ والإصدار، ولا يُرسل شيء من التطبيق
