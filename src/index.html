@@ -97,7 +97,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 .list .card{cursor:default;user-select:text;-webkit-user-select:text}
 .how{margin:0 0 12px;color:var(--main);font-weight:700;font-size:15px;line-height:1.7;text-align:center}
 .txt{margin:auto 0;font:400 calc(27px*var(--z,1))/2 Amiri,"Traditional Arabic",serif;text-align:center;text-wrap:pretty}
-.txt.q{font-family:"Amiri Quran",Amiri,serif;font-size:calc(25px*var(--z,1));line-height:2.25}.txt p{margin:0 0 6px}.txt.s{font-size:calc(42px*var(--z,1));line-height:1.8}
+.txt.q{font-family:"Amiri Quran",Amiri,serif;font-size:calc(25px*var(--z,1));line-height:2.25}.txt p{margin:0 0 6px}.txt.lg p+p{text-align:justify;text-align-last:center}.txt.s{font-size:calc(42px*var(--z,1));line-height:1.8}
 .list .txt.s{font-size:calc(32px*var(--z,1))}
 .ref{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--soft);font-size:13px;line-height:1.75}
 .ref b{color:var(--hot)}.ref span{display:block;color:var(--main)}.many .card,.list .card{flex:none}.many .done{opacity:.55}.flash{outline:3px solid var(--hot)}
@@ -340,7 +340,7 @@ const got=(k,x)=>(S.p[k]||{})[x.id]||0,full=(k,x)=>got(k,x)>=x.n,doneN=k=>L(k).f
 let K='sl',I=0,lock=0,left=0;
 
 // الثواني تقدير بقراءة متأنية: ١٢ حرفًا في الثانية، و٩ في القرآن
-const SEC=x=>x.id==='n12'?600:1.5+x.n*nz(x.t).length/(x.q?9:12);
+const SEC=x=>1.5+x.n*nz(x.t).length/(x.lg?5:x.q?9:12);
 // ما في الصحيحين، ثم بقية الثابت، ثم آثار الصحابة والمحتمل، ثم آثار التابعين
 const grade=x=>/آخر ما يقول/.test(x.h)?0:x.x?x.x===3?3:2:/صحيح (البخاري|مسلم)/.test(x.r)?0:1;
 const PCN=['مسرع','متوسط','عادي'],PCD=['ما في الصحيحين','ما في الصحيحين، ومختار من السنن ونحوها','ومعه آثار الصحابة وما يُحتمل من الحديث','ومعه آثار الصحابة والتابعين وما يُحتمل من الحديث'];
@@ -424,18 +424,18 @@ if(at!=null&&!one()){const c=$('body').children[at];c.scrollIntoView({block:'cen
 // بطاقة بطاقة أو قائمة. أبواب المواضع قائمة في الأصل إلا الأدعية الجامعة، ولكل باب اختياره
 const one=()=>(BABS[K].list?S.mk[K]||(K==='du'?'one':'many'):S.m)==='one';
 const GR=()=>{let g='';return L(K).map(x=>g=x.g||g)};
-const card=(x,i)=>`<article class="card${!one()&&!BABS[K].list&&full(K,x)?' done':''}" data-i="${i}">${one()?'':`<span class="no">${ar(i+1)} من ${ar(L(K).length)}</span>`}${GR()[i]?`<p class="gh">${GR()[i]}</p>`:''}${x.h?`<p class="how">${x.h}</p>`:''}<div class="txt${x.q?' q':x.t.length<34?' s':''}">${x.t}</div>${one()||BABS[K].list?'':`<button class="mini">${full(K,x)?'تم':ar(got(K,x))+' / '+ar(x.n)}</button>`}${x.n>9&&(one()||!BABS[K].list)?`<button class="fin"${full(K,x)?' hidden':''}><svg class="s" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>أتممتُها</button>`:''}<p class="ref">${x.x&&!x.u?`<b>${['','أثر موقوف','محتمل، قيد البحث','أثر مقطوع'][x.x]}.</b> `:''}${x.r}</p><button class="rep" data-r="${x.id}">أبلغ عن خطأ</button></article>`;
+const card=(x,i)=>`<article class="card${!one()&&!BABS[K].list&&full(K,x)?' done':''}" data-i="${i}">${one()?'':`<span class="no">${ar(i+1)} من ${ar(L(K).length)}</span>`}${GR()[i]?`<p class="gh">${GR()[i]}</p>`:''}${x.h?`<p class="how">${x.h}</p>`:''}<div class="txt${x.q?' q':x.t.length<34?' s':''}${x.lg?' lg':''}">${x.t}</div>${one()||BABS[K].list?'':`<button class="mini">${full(K,x)?'تم':ar(got(K,x))+' / '+ar(x.n)}</button>`}${x.n>9&&(one()||!BABS[K].list)?`<button class="fin"${full(K,x)?' hidden':''}><svg class="s" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>أتممتُها</button>`:''}<p class="ref">${x.x&&!x.u?`<b>${['','أثر موقوف','محتمل، قيد البحث','أثر مقطوع'][x.x]}.</b> `:''}${x.r}</p><button class="rep" data-r="${x.id}">أبلغ عن خطأ</button></article>`;
 function draw(top){const l=L(K),b=$('body'),o1=one(),li=BABS[K].list&&!o1,end=!li&&I>=l.length;b.className=li?'list':o1?'one':'many';b.style.setProperty('--z',S.z);
 $('mode').innerHTML=`<svg class="s" viewBox="0 0 24 24">${o1?'<path d="M4 6h16M4 12h16M4 18h16"/>':'<rect x="5" y="4" width="14" height="16" rx="3"/>'}</svg>`;
 $('seg').hidden=!!li;if(!li)$('seg').innerHTML=l.map((x,i)=>`<i class="${o1&&i===I?'now':full(K,x)?'on':''}"></i>`).join('');$('foot').hidden=!o1||end;
-$('ttl').innerHTML=BABS[K].t+(end?'':`<small>${o1?`${ar(I+1)} من ${ar(l.length)}`:li?ar(l.length)+(l.length>10?' ذكرًا':' أذكار'):`تم ${ar(doneN(K))} من ${ar(l.length)}`}</small>`);$('hint').hidden=!o1||end||S.tp>4;
+$('ttl').innerHTML=BABS[K].t+(end?'':`<small>${o1?`${ar(I+1)} من ${ar(l.length)}`:li?ar(l.length)+(l.length>10?' ذكرًا':' أذكار'):`تم ${ar(doneN(K))} من ${ar(l.length)}`}</small>`);$('hint').hidden=!o1||end||S.tp>4&&!l[I].lg;
 const qh=li?'':paces(K);$('qr').innerHTML=qh&&`<div>${qh}</div>${end||doneN(K)||o1&&I?'':`<p>${PCN[Math.min(lev(K),2)]}: ${PCD[lev(K)]}</p>`}`;const gs=l.some(x=>x.g)&&!end;if(gs)$('qr').innerHTML=`<div class="gs">${l.map((x,i)=>x.g?`<button data-g="${i}">${x.g}</button>`:'').join('')}</div>`;$('qr').hidden=!$('qr').innerHTML;const gp=GI;if(!gs||top&&!o1)GI=-1;$('read').classList.toggle('going',!!doneN(K));
 if(end){const s=suggest(),nx=!s.auto&&s.k!==K&&!BABS[s.k].list&&!all(s.k)?s.k:'';
 const lv=lev(K),more=!all(K)||F?'':lv<2?'أكمل بقية الباب':lv===2&&BABS[K].l.some(x=>x.x===3)?'زد آثار التابعين':'';b.innerHTML=`<div class="end"><h3>${all(K)?lv<2?'تم ما اخترته':'تمت':'انتهى الباب'}</h3><p>${all(K)?'تقبل الله منك.':'بقي '+ar(l.length-doneN(K))+' لم يتم.'}</p>${all(K)?took():''}${nx?`<button id="nx">${BABS[nx].t}</button>`:''}<button id="hm" class="${nx?'alt':''}">الرئيسة</button>${more?`<button id="mo" class="alt">${more}</button>`:''}<button id="ag" class="alt">${all(K)?'إعادة':'أكمل ما بقي'}</button></div>`;if(more)$('mo').onclick=()=>{S.px[K]=lv<2?2:3;save();tick=Date.now();I=Math.max(0,L(K).findIndex(x=>!full(K,x)));draw(1)};
 $('hm').onclick=home;if(nx)$('nx').onclick=()=>open(nx);$('ag').onclick=()=>{if(all(K)){S.p[K]={};S.tm[K]=0}tick=Date.now();I=Math.max(0,l.findIndex(x=>!full(K,x)));save();draw(1)};return}
 if(top||!o1){const y=b.scrollTop;b.innerHTML=o1?card(l[I],I):l.map(card).join('');b.scrollTop=top?0:y}
 if(gs){if(o1){const g=gAt(I);GI=gp>=0&&gp!==g?gp:-1;const w=GI>=0;mark(g,!w)}else{hold=0;GI=-1;mark(0,1)}}
-if(o1){const x=l[I],c=got(K,x),r=x.n-c;$('hint').textContent=x.n===1?'اضغط على الذكر بعد قراءته لينتقل إلى التالي':`اضغط على الذكر مع كل مرة، ثم ينتقل بعد ${ar(x.n)}`;if(x.n>9)$('hint').textContent='اضغط مع كل مرة، أو سبّح بأصابعك ثم اضغط «أتممتُها»';const fb=b.querySelector('.fin');if(fb)fb.hidden=!r;$('cnt').setAttribute('aria-label','عدّ، الباقي '+ar(r));
+if(o1){const x=l[I],c=got(K,x),r=x.n-c;$('hint').textContent=x.n===1?'اضغط على الذكر بعد قراءته لينتقل إلى التالي':`اضغط على الذكر مع كل مرة، ثم ينتقل بعد ${ar(x.n)}`;if(x.n>9)$('hint').textContent='اضغط مع كل مرة، أو سبّح بأصابعك ثم اضغط «أتممتُها»';if(x.lg)$('hint').textContent='إذا أتممت السورة فاضغط الدائرة';const fb=b.querySelector('.fin');if(fb)fb.hidden=!r;$('cnt').setAttribute('aria-label','عدّ، الباقي '+ar(r));
 $('cnt').innerHTML=`<svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="56" stroke="var(--line)"/><circle cx="59" cy="59" r="56" stroke="var(--hot)" pathLength="100" stroke-dasharray="${c/x.n*100} 100" ${c?'':'opacity="0"'}/></svg>${x.n===1?`<svg class="s ck" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><small>${c?'تم':'مرة واحدة'}</small>`:c?`${ar(c)}<small>من ${ar(x.n)}</small>`:`${ar(x.n)}<small>${x.n>10?'مرة':'مرات'}</small>`}`;$('prev').style.visibility=I?'':'hidden'}}
 const buzz=n=>{try{navigator.vibrate?.(n)}catch{}};
 // نقرة خشب خفيفة عند الانتقال من موضع إلى موضع. الصوت يُهيأ عند أول لمسة لأن الهواتف تمنعه قبلها، ولا يقطع صوتًا يعمل
@@ -628,7 +628,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)
 for(const i of['tiles','rows'])$(i).onclick=e=>{const b=e.target.closest('[data-k]');if(b)open(b.dataset.k)};$('tip').onclick=()=>{if(!/ثب/.test($('tip').textContent))return void places();if(ask&&/ثب/.test($('tip').textContent))return void $('insb').click();$('set').click();$('dlg').scrollTop=9999};
 $('nh').onclick=()=>{$('q').value='';find();scrollTo({top:0,behavior:'smooth'})};$('nd').onclick=()=>open('du');
 $('qr').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;if(b.dataset.g){const i=+b.dataset.g;if(one()){I=i;draw(1)}else{wake();mark(i);hold=1;clearTimeout(ht);ht=setTimeout(()=>{hold=0},400);$('body').children[i].scrollIntoView({behavior:'smooth'})}return}const x=L(K)[I];setPace(K,+b.dataset.q);const l=L(K),i=l.indexOf(x);I=i>=0&&(i>0||!doneN(K))?i:l.findIndex(x=>!full(K,x));if(I<0)I=l.length;draw(1)};
-$('body').onclick=e=>{if(e.target.closest('.rep'))return;const c=e.target.closest('.card');if(c)(e.target.closest('.fin')?finish:hit)(+c.dataset.i)};$('un').lastChild.onclick=unfin;$('cnt').onclick=()=>hit(I);$('back').onclick=home;
+$('body').onclick=e=>{if(e.target.closest('.rep'))return;const c=e.target.closest('.card');if(c&&L(K)[+c.dataset.i]?.lg&&!e.target.closest('.mini'))return;if(c)(e.target.closest('.fin')?finish:hit)(+c.dataset.i)};$('un').lastChild.onclick=unfin;$('cnt').onclick=()=>hit(I);$('back').onclick=home;
 $('prev').onclick=()=>{if(I&&!lock){I--;draw(1)}};$('fwd').onclick=()=>{if(!lock){I++;draw(1)}};
 $('undo').onclick=()=>{const x=L(K)[I];if(UN&&!(x&&got(K,x)&&x.id!==UN.id))return unfin();if(!lock&&x&&got(K,x)){S.p[K][x.id]--;save();draw()}};
 $('size').onclick=()=>{const z=[.85,1,1.2,1.4];S.z=z[(z.indexOf(S.z)+1)%4];save();draw()};
