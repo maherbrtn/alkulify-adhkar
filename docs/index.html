@@ -564,6 +564,7 @@ if(typeof module!=='undefined')module.exports=AGENDA;
 </script><script>/* جديد الإصدارات: الأحدث أولًا. يُزاد سطر مع كل نشر، ورقمه وتاريخه هما VER في index.html.
    [الرقم، التاريخ، [[الأيقونة من IC، العنوان، البيان], ...]]. والبيان لعامة الناس: ماذا يجد المستخدم، بلا تفصيل برمجي */
 const NEWS=[
+['2.8','2026-12-30',[['arch','تصحيح أوقات الصلاة والشروق','زد دقائق أو أنقصها لتوافق أذان مسجدك، من الإعدادات'],['sun','صيغة ٢٤ أو ١٢ ساعة','اختر ما اعتدته، من الإعدادات']]],
 ['2.7','2026-12-30',[['bed','سورتا السجدة والملك','كاملتين في أذكار النوم، كل سورة في صفحة، فلا تحتاج إلى الخروج من التطبيق']]],
 ['2.6','2026-12-28',[['star','صفحة «جديد الإصدار»','تعرض ما زيد في كل إصدار، الأحدث أولًا'],['talk','اقترح أو أبلغ','زران في أعلى هذه الصفحة: لاقتراح تحسين، وللإبلاغ عن خطأ']]],
 ['2.5','2026-12-28',[['dusk','العشاء بمغيب الشفق الأحمر','يظهر وقته فوق أذان بلدك، بزاوية تختارها'],['arch','مواقيت تونس','قوبلت بصفحة المعهد الوطني للرصد الجوي']]],
@@ -766,7 +767,7 @@ h2.g{font-size:17px;margin:24px 20px 10px}
 .stp{display:flex;align-items:center;gap:4px}.stp button{width:44px;background:var(--bg);border-radius:12px;font-size:20px;font-weight:700}.stp b{min-width:76px;text-align:center;font-size:14px}
 </style>
 <h2>مدينتك</h2><button id="pg">حدّد موقعي</button><p id="pn"></p><input id="pq" type="search" placeholder="أو ابحث عن مدينتك" autocomplete="off"><div id="pls"></div>
-<div class="opt" style="border:0"><span>أذان الفجر عندك<small id="adn"></small></span><div class="stp"><button id="ad1" aria-label="أخّر دقيقة">+</button><b id="adv"></b><button id="ad0" aria-label="قدّم دقيقة">−</button></div></div>
+<div class="opt" style="border:0"><span>أذان الفجر عندك<small id="adn"></small></span><button class="do" id="ajo">صحّح الأوقات</button></div>
 <button id="pclose" class="do" style="width:100%;min-height:50px">تم</button>
 </dialog>
 
@@ -843,10 +844,13 @@ dialog{max-height:88dvh;overflow-y:auto;border:0;border-radius:26px 26px 0 0;mar
 dialog h2{margin:0 0 6px;font-size:20px}.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.opt>span small{display:block;color:var(--soft);font-size:13px}
 .opt .aim{background:var(--bg)}.opt .aim button{padding:0 14px}.opt .aim .on{background:var(--main);color:var(--on)}
 #pt{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:13px;color:var(--soft);padding:14px 0 4px}#pt b{display:block;color:var(--ink);font-size:16px}
+.h12 #five b{font-size:14px;white-space:nowrap}.h12 #five{padding:0 4px}.h12 .tri3 b{font-size:18px;white-space:nowrap}.h12 .tri b{font-size:16px;white-space:nowrap}.h12 #pt b{font-size:14px;white-space:nowrap}
+#aj{border-bottom:1px solid var(--line)}#aj summary{display:flex;justify-content:space-between;align-items:center;min-height:62px;cursor:pointer;list-style:none}#aj summary::-webkit-details-marker{display:none}#aj summary small{display:block;color:var(--soft);font-size:13px}#aj summary::after{content:"+";font-size:22px;color:var(--main);padding:0 12px}#aj[open] summary::after{content:"−"}#aj .stp button{font-size:22px}#ajx{width:100%;min-height:48px;margin-top:12px}#aj .nt{padding:10px 0 14px;line-height:1.7}
 #dlg .nt{margin:0;font-size:13px;color:var(--soft)}.do{background:var(--main);color:var(--on);border-radius:14px;padding:0 18px;font-weight:700}
 #close{width:100%;background:var(--main);color:var(--on);border-radius:16px;font-weight:800;margin-top:14px;min-height:50px}
 </style>
 <h2 class="hv">الإعدادات<small id="ver"></small></h2><div id="opts"></div><div id="pt"></div><p class="nt" id="gt"></p><div class="opt"><span>موقعك<small id="gs"></small></span><button class="do" id="g0">غيّر المدينة</button></div>
+<details id="aj"><summary><span>تصحيح الأوقات<small id="ajs"></small></span></summary><div id="ajl"></div><button class="do" id="ajx" hidden>أعدها كما كانت</button><p class="nt">يغيّر وقت الأذان والشروق المعروض وحده. أما أوقات النهي والضحى وأقسام الليل والاحتياط للصوم فتبقى على حساب الشمس.</p></details>
 <div class="opt" id="rmo" hidden><span>التذكير بالصلاة على النبي ﷺ<small id="rms"></small></span><button class="do" id="rmb">اضبطه</button></div>
 <div class="opt" id="ins" hidden><span>على الشاشة الرئيسية<small id="insn"></small></span><button class="do" id="insb">ثبّته</button></div>
 <div class="opt"><span>جديد الإصدارات<small>ما زيد في كل إصدار</small></span><button class="do" id="nvs">اعرضه</button></div>
@@ -869,21 +873,23 @@ const ADD={TN:[-.5,7,-.3,2.7,.5],MA:[0,5,0,5,0],JO:[0,0,0,5,0],TR:[0,5,4,7,0],AE
 function times(d){const id=[d.getFullYear(),d.getMonth(),d.getDate()]+'';if(tc[id])return tc[id];const u=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12),f=LAT*R;
 const at=(a,s)=>{let x=u-LON*24e4;for(let i=0;i<5;i++){const[eq,dc]=sunAt(x),g=typeof a==='function'?a(dc):a;x=u-(LON/15+eq)*36e5+(s?s*Math.acos((Math.sin(g*R)-Math.sin(f)*Math.sin(dc))/(Math.cos(f)*Math.cos(dc)))/R/15*36e5:0)}return x};
 const[,,,af,ai]=LAND,noon=at(0,0),rise=at(-.833,-1)||noon-216e5,set=at(-.833,1)||noon+216e5,nt=(864e5-(set-rise))/7;// حيث لا يغيب الشفق: سبع الليل
-const ang=a=>at(-a,-1),X=ADD[LAND[0]]||[0,1,0,1,0],off=ang(af)||rise-nt,fajr=off+(X[0]+S.ad)*MIN,stop=ang(S.fi)||off,pray=Math.max(stop,ang(S.fp)||off);
-const dhuhr=noon+X[1]*MIN;return tc[id]={noon,shr:at(-S.fs,1),rise,set,fajr,pray,stop,ang,dhuhr,asr:(at(dc=>Math.atan(1/(1+Math.tan(Math.abs(f-dc))))/R,1)||noon+108e5)+X[2]*MIN,magh:set+X[3]*MIN,isha:ai>30?set+(X[3]+ai)*MIN:(at(-ai,1)||set+nt)+X[4]*MIN,
+const ang=a=>at(-a,-1),X=ADD[LAND[0]]||[0,1,0,1,0],off=ang(af)||rise-nt,J=k=>(S.aj[k]||0)*MIN,fajr=off+X[0]*MIN+J('fajr'),stop=ang(S.fi)||off,pray=Math.max(stop,ang(S.fp)||off);
+// التصحيح اليدوي (S.aj) لوقت الأذان والشروق المعروضين وحدهما. وما يُحسب بالشمس (النهي والضحى وأقسام الليل) على أصله: rise وasr0 وmag0
+const dh0=noon+X[1]*MIN,asr0=(at(dc=>Math.atan(1/(1+Math.tan(Math.abs(f-dc))))/R,1)||noon+108e5)+X[2]*MIN,mag0=set+X[3]*MIN;return tc[id]={asr0,mag0,riseA:rise+J('rise'),noon,shr:at(-S.fs,1),rise,set,fajr,pray,stop,ang,dhuhr:dh0+J('dhuhr'),asr:asr0+J('asr'),magh:mag0+J('magh'),isha:(ai>30?set+(X[3]+ai)*MIN:(at(-ai,1)||set+nt)+X[4]*MIN)+J('isha'),
 // الضحى: من ارتفاع الشمس ٣ درجات، إلى الأسبق من: الظهر إلا ربع ساعة، والزوال إلا عشر دقائق
 d0:at(3,-1)||rise+20*MIN,
 // قبيل الغروب: من بقاء ٣ درجات على الأفق، وهو القدر نفسه بعد الشروق (قيد رمح)
-e0:Math.max(at(3,1)||set-20*MIN,at(dc=>Math.atan(1/(1+Math.tan(Math.abs(f-dc))))/R,1)||0),d1:Math.min(dhuhr-15*MIN,noon-10*MIN)}}
+e0:Math.max(at(3,1)||set-20*MIN,at(dc=>Math.atan(1/(1+Math.tan(Math.abs(f-dc))))/R,1)||0),d1:Math.min(dh0-15*MIN,noon-10*MIN)}}
 const DAY=864e5;
 // الليلة الحاضرة، أو القادمة إن كنا في النهار. من الغروب إلى الفجر المختار
 function night(n=Date.now()){const t=times(new Date(n)),cur=n<t.stop,a=cur?times(new Date(n-DAY)).set:t.set,e=cur?t:times(new Date(n+DAY)),z=e.stop,l=z-a;return{cur,a,z,t1:a+l/3,h:a+l/2,t2:a+l*2/3,s5:a+l*5/6,alt:(a+e.rise)/2,alt2:a+(e.rise-a)*2/3,rise:e.rise}}
 const PN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',magh:'المغرب',isha:'العشاء'},PK=Object.keys(PN);
-const hm=t=>new Date(Math.round(t/MIN)*MIN).toLocaleTimeString(NU(),{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
+const HF=()=>S.h12?{hour:'numeric',minute:'2-digit',hour12:true}:{hour:'2-digit',minute:'2-digit',hourCycle:'h23'};
+const hm=t=>new Date(Math.round(t/MIN)*MIN).toLocaleTimeString(NU(),{...HF(),timeZone:TZ});
 
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},pc:{},px:{},tb:0,sn:1,tr:0,rm:{on:0,n:5,a:9,b:21,f:0,ep:'',tz:'',nx:0,t:0},tp:0,sb:{i:0,c:0,a:33,n:0},fi:17,fp:13.5,fs:15,ad:0,dg:'ar',c:'',tz:'',wx:0,wd:0,qd:0,amm:1,amw:1,vr:''};
-try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v);else S.vr=NEWS[0][0];delete S.mm;delete S.lv;delete S.fa;delete S.tq}catch{}
+const S={d:'',p:{},o:{},z:1,m:'one',th:'auto',hj:0,tf:'33',tl:10,hm:0,sk:'',ao:'',g:0,mk:{},tm:{},pc:{},px:{},tb:0,sn:1,tr:0,rm:{on:0,n:5,a:9,b:21,f:0,ep:'',tz:'',nx:0,t:0},tp:0,sb:{i:0,c:0,a:33,n:0},fi:17,fp:13.5,fs:15,aj:{},h12:0,dg:'ar',c:'',tz:'',wx:0,wd:0,qd:0,amm:1,amw:1,vr:''};
+try{const v=JSON.parse(localStorage.getItem('adhkari'));if(v)Object.assign(S,v);else S.vr=NEWS[0][0];delete S.mm;delete S.lv;delete S.fa;delete S.tq;if(S.ad&&!S.aj.fajr)S.aj.fajr=S.ad;delete S.ad}catch{}
 const save=()=>{try{localStorage.setItem('adhkari',JSON.stringify(S))}catch{}};
 const DTZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone;
 // المكان: موقع الهاتف بإذنه، أو مدينة مختارة، أو عاصمة البلد من توقيت الهاتف دون إذن
@@ -960,7 +966,7 @@ const cl=(x,y,s,o)=>`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)})
 dr=(x,y)=>wk===4?`<circle cx="${x-10}" cy="${y+24}" r="2.200" fill="#fff"/><circle cx="${x+8}" cy="${y+30}" r="2.200" fill="#fff"/>`:`<path d="M${x-12} ${y+18}l-4 11M${x+2} ${y+18}l-4 11M${x+16} ${y+18}l-4 11" stroke="#b9e0f0" stroke-width="2.200" stroke-linecap="round"/>`;
 $('arc').innerHTML=`<path d="M28 180A172 150 0 0 1 372 180" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.600" stroke-dasharray="2 7" stroke-linecap="round"/><g opacity="${dull?.55:1}">`+(day?`<circle cx="${x}" cy="${y}" r="30" fill="#fff" opacity=".18"/><circle cx="${x}" cy="${y}" r="18" fill="${eve?'#ffe0ac':'#fff6da'}"/>`:`<path transform="translate(${x-1} ${y})" d="M5-17a17 17 0 1 0 12 26a14.500 14.500 0 1 1-12-26z" fill="#fff3d6"/>`)+'</g>'+
 (wk?cl(x+(x>330?-10:12),y+11,.8,.92):'')+(wk===1?cl(...CL[x>200?0:1],.75):dull?CL.map(c=>cl(...c,.8)).join(''):'')+(wk>2?CL.map(c=>dr(c[0],c[1])).join(''):'')+(wk===5?'<path d="M348 58l-9 14h8l-5 13" fill="none" stroke="#ffd977" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>':'');
-let nk=PK.find(k=>t[k]>n),nt=nk?t[nk]:times(new Date(n+DAY)).fajr;nk=nk||'fajr';if(n>=t.fajr&&n<t.rise){nk='';nt=t.rise}$('hn').textContent=PN[nk]||'الشروق';$('ht').textContent=hm(nt);$('hl').textContent=aft(nt-n);
+let nk=PK.find(k=>t[k]>n),nt=nk?t[nk]:times(new Date(n+DAY)).fajr;nk=nk||'fajr';if(n>=t.fajr&&n<t.riseA){nk='';nt=t.riseA}$('hn').textContent=PN[nk]||'الشروق';$('ht').textContent=hm(nt);$('hl').textContent=aft(nt-n);
 $('wx').innerHTML=S.wx?w?ico(wk?WI[wk]:day?'sun':'moon')+`<span>${dg(ar(w.T))}، ${WN(w.c)}</span>`:ico('cloudy')+'<span>الطقس</span>':ico('cloudy')+'<span>أظهر الطقس</span>';
 const fr=friday(n,t),g=[...(fr?[[fr.go,fr.t,'star']]:[]),...(w?[...(wk===5?[['m4','إن سمعت الرعد']]:[]),...(wk===3||wk===5?[['m2','إن رأيت المطر']]:[]),...(w.W>=40||w.G>=60?[['m3','إن عصفت الريح']]:[])]:[])];$('wxd').hidden=!g.length;$('wxd').innerHTML=g.map(([i,s,c])=>`<button data-i="${i}">${ico(c||'cloud')}<span>${s}${c?'':': ما يقال'}</span><svg class="s" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>`).join('')}
 $('wxd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;if(i==='du')open('du');else if(i==='salat'){if(S.sb.i!==7){S.sb.i=7;S.sb.c=0}sebha()}else open('mt',i)};
@@ -1043,13 +1049,13 @@ const aft=ms=>'بعد '+dur(ms).replace('ساعتان','ساعتين').replace('
 const deg=a=>ar(a).replace(/[.٫]/,S.dg==='en'?'.':'٫');
 // أقسام اليوم والليلة بالترتيب، من غروب الشمس إلى غروبها
 function parts(n=Date.now()){const N=night(n),t=times(new Date(N.z)),h=times(new Date(n)),o=[],early=!N.cur&&n<h.pray;const add=(a,b,k,w,c)=>{if(b-a>3e4)o.push({a,b,k,w,c})};
-const day=t=>{add(t.pray,t.rise,'وقت الفجر','إلى الشروق','#f3b98a');add(t.rise,t.d0,'ارتفاع الشمس','وقت نهي عن التنفل','#e2632d');add(t.d0,t.d1,'الضحى','إلى قبيل الزوال','#ffd057');add(t.d1,t.noon+MIN,'قبيل الزوال','وقت نهي عن التنفل','#e2632d');add(t.noon+MIN,t.asr,'وقت الظهر','إلى العصر','#bfe3df');add(t.asr,t.e0,'وقت العصر','إلى قبيل الغروب','#e8b273');add(t.e0,t.set,'قبيل الغروب','وقت نهي عن التنفل','#e2632d')};
+const day=t=>{add(t.pray,t.rise,'وقت الفجر','إلى الشروق','#f3b98a');add(t.rise,t.d0,'ارتفاع الشمس','وقت نهي عن التنفل','#e2632d');add(t.d0,t.d1,'الضحى','إلى قبيل الزوال','#ffd057');add(t.d1,t.noon+MIN,'قبيل الزوال','وقت نهي عن التنفل','#e2632d');add(t.noon+MIN,t.asr0,'وقت الظهر','إلى العصر','#bfe3df');add(t.asr0,t.e0,'وقت العصر','إلى قبيل الغروب','#e8b273');add(t.e0,t.set,'قبيل الغروب','وقت نهي عن التنفل','#e2632d')};
 const hd=t=>add(t.stop,t.pray,'احتياط الفجر','للصوم، ولا تصلِّ الفجر بعد','#b59ac0');if(early)hd(h);if(!N.cur)day(h);add(N.a,N.t1,'الثلث الأول','من الليل','#3b7ba6');add(N.t1,N.t2,'الثلث الأوسط','من الليل','#27557f');add(N.t2,N.z,'الثلث الأخير','من الليل','#9be0f2');if(!early)hd(t);if(N.cur)day(t);return o}
 const cur=(o,n)=>o.find(x=>n>=x.a&&n<x.b)||o[0];
 let pk=null,pkT=0;
 function dial(){const n=Date.now(),o=parts(n),t=times(new Date(n)),c=cur(o,n),C=180,Q=128,A=ms=>((ms-t.noon)/DAY*360-90)*R,P=(a,r)=>[C+r*Math.cos(a),C+r*Math.sin(a)].map(v=>v.toFixed(1)),
 arc=(a,b,r)=>{const[x,y]=P(a,r),[u,v]=P(b,r);return`M${x} ${y}A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${u} ${v}`},s=pk&&o.find(x=>x.k===pk)||c,me=s===c,G=.008,[mx,my]=P(A(n),Q);
-const day=n>=t.rise&&n<t.set,tag=[['الفجر',t.fajr],['الشروق',t.rise],['الظهر',t.dhuhr],['العصر',t.asr],['المغرب',t.magh],['العشاء',t.isha]].map(([w,m])=>{const[x,y]=P(A(m),168);return`<text x="${x}" y="${+y+4}" font-size="13" opacity=".9">${w}</text>`}).join('');
+const day=n>=t.rise&&n<t.set,tag=[['الفجر',t.fajr],['الشروق',t.riseA],['الظهر',t.dhuhr],['العصر',t.asr],['المغرب',t.magh],['العشاء',t.isha]].map(([w,m])=>{const[x,y]=P(A(m),168);return`<text x="${x}" y="${+y+4}" font-size="13" opacity=".9">${w}</text>`}).join('');
 $('dial').innerHTML=`<defs><radialGradient id="gl"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`+o.map(x=>`<path d="${arc(A(x.a)+G,Math.max(A(x.a)+G+.004,A(x.b)-G),Q)}" fill="none" stroke="${x.c}" stroke-width="${x===s?27:19}"/>`).join('')+o.map((x,i)=>`<path class="hitz" data-i="${i}" d="${arc(A(x.a),A(x.b),Q)}" stroke-width="54"/>`).join('')+tag+
 `<circle cx="${mx}" cy="${my}" r="26" fill="url(#gl)" pointer-events="none"/><circle cx="${mx}" cy="${my}" r="10" fill="${day?'#fff6da':'#fff'}" stroke="#071a35" stroke-width="3" pointer-events="none"/>`+
 `<text x="180" y="128" font-size="14" opacity=".85">${me?'الآن':`${hm(s.a)} إلى ${hm(s.b)}`}</text><text x="180" y="164" font-size="${s.k.length>11?25:30}" font-weight="800">${s.k}</text><text x="180" y="190" font-size="15" opacity=".9">${s.w}</text><text x="180" y="226" font-size="17" font-weight="700" fill="#ffd9a0" style="fill:#ffd9a0">${me?'يبقى '+dur(s.b-n):s.a>n?aft(s.a-n):'مضى'}</text>`;
@@ -1069,14 +1075,14 @@ $('nsub').textContent=(n>=N.a?'هذه الليلة':'الليلة القادمة
 put('n2',`<div>نصف الليل${V(N.h)}</div><div>الثلث الأخير يبدأ${V(N.t2)}</div>`);
 put('nb',`<div class="ln"><i></i><i></i><i></i></div><em style="right:50%"></em><span class="u f" style="right:0">المغرب</span><span class="u" style="right:50%">النصف</span><span class="u f" style="left:0">الفجر</span><span class="d" style="right:33.3%" data-v>${hm(N.t1)}</span><span class="d" style="right:66.6%" data-v>${hm(N.t2)}</span><span class="d f" style="right:0">${hm(N.a)}</span><span class="d f" style="left:0" data-v>${hm(N.z)}</span>`);
 $('alt').textContent=`فعلى هذا نصف الليل ${hm(N.alt)}.`;$('dwd').textContent=`قيام داود عليه السلام: نام النصف وقام الثلث ونام السدس، وهو هذه الليلة من ${hm(N.h)} إلى ${hm(N.s5)}.`;
-const D=n>t0.d1?t:t0;put('d2',`<div>أوله${V(D.d0)}</div><div>آخره${V(D.d1)}</div>`);const Z=n>t0.set?t:t0;put('nh3',`<div>من الشروق${V(Z.rise)}إلى ${hm(Z.d0)}</div><div>قبيل الزوال${V(Z.d1)}إلى ${hm(Z.noon+MIN)}</div><div>قبيل الغروب${V(Z.e0)}إلى ${hm(Z.magh)}</div>`)}
+const D=n>t0.d1?t:t0;put('d2',`<div>أوله${V(D.d0)}</div><div>آخره${V(D.d1)}</div>`);const Z=n>t0.set?t:t0;put('nh3',`<div>من الشروق${V(Z.rise)}إلى ${hm(Z.d0)}</div><div>قبيل الزوال${V(Z.d1)}إلى ${hm(Z.noon+MIN)}</div><div>قبيل الغروب${V(Z.e0)}إلى ${hm(Z.mag0)}</div>`)}
 const tm=()=>{fresh();pk=null;show('tm');scrollTo(0,0);dial();cards()};
 // بطاقة الرئيسة
 const ISH=()=>LAND[4]>30?`بعد المغرب بـ${ar(LAND[4])} دقيقة`:dg(deg(LAND[4]));
 function tcard(){const n=Date.now(),o=parts(n),c=cur(o,n),N=night(n),t=times(new Date(n)),nx=n>t.isha,F=nx?times(new Date(n+DAY)):t,row=(a,b,s='',k='')=>`<span class="tr${k}"><span>${a}${s?`<small>${s}</small>`:''}</span><b>${b}</b></span>`,on=(a,b)=>n>=a&&n<b?' on':'',g=nx?'غدًا، ':'';
 $('tmc').innerHTML=`<span class="hd"><span><b>${c.k}</b>${/ليل/.test(c.w)?' من الليل':/نهي/.test(c.w)?'، '+c.w:''}</span><span>يبقى ${dur(c.b-n)}</span></span><span class="bar"><i style="flex:1;--p:${((n-c.a)/(c.b-c.a)*100).toFixed(1)}%"></i></span>`+
 row('الفجر',hm(F.fajr),`${g}أذان بلدك، ${dg(deg(LAND[3]))}`,on(t.pray,t.rise))+row(`احتياطًا للصوم، ${dg(deg(S.fi))}`,hm(F.stop),'',' s')+row(`احتياطًا للصلاة، ${dg(deg(S.fp))}`,hm(F.pray),'',' s')+
-row('الشروق',hm(t.rise))+row('الضحى',`<i>من</i> ${hm(t.d0)} <i>إلى</i> ${hm(t.d1)}`,'',on(t.d0,t.d1))+row('الظهر',hm(t.dhuhr),'',on(t.dhuhr,t.asr))+row('العصر',hm(t.asr),'',on(t.asr,t.e0))+row('وقت النهي قبيل الغروب',`<i>من</i> ${hm(t.e0)}`,'',' s'+on(t.e0,t.set))+(n>=t.e0&&n<t.set?'<span class="tr s"><span>من لم يصلِّ العصر فليصلِّها الآن</span></span>':'')+row('المغرب',hm(t.magh),'',on(t.magh,t.isha))+(t.shr&&Math.abs(t.shr-t.isha)>2*MIN?row(`مغيب الشفق الأحمر تقديرًا، ${dg(deg(S.fs))}`,hm(t.shr),'',' s'):'')+row('العشاء',hm(t.isha),`أذان بلدك، ${ISH()}`,n>=t.isha||n<t.stop?on(n<t.stop?0:t.isha,n<t.stop?N.h:N.h):'');
+row('الشروق',hm(t.riseA))+row('الضحى',`<i>من</i> ${hm(t.d0)} <i>إلى</i> ${hm(t.d1)}`,'',on(t.d0,t.d1))+row('الظهر',hm(t.dhuhr),'',on(t.dhuhr,t.asr))+row('العصر',hm(t.asr),'',on(t.asr,t.e0))+row('وقت النهي قبيل الغروب',`<i>من</i> ${hm(t.e0)}`,'',' s'+on(t.e0,t.set))+(n>=t.e0&&n<t.set?'<span class="tr s"><span>من لم يصلِّ العصر فليصلِّها الآن</span></span>':'')+row('المغرب',hm(t.magh),'',on(t.magh,t.isha))+(t.shr&&Math.abs(t.shr-t.isha)>2*MIN?row(`مغيب الشفق الأحمر تقديرًا، ${dg(deg(S.fs))}`,hm(t.shr),'',' s'):'')+row('العشاء',hm(t.isha),`أذان بلدك، ${ISH()}`,n>=t.isha||n<t.stop?on(n<t.stop?0:t.isha,n<t.stop?N.h:N.h):'');
 $('ngc').hidden=n<N.a||n>=N.z;$('ngc').innerHTML=`<span class="hd"><b>${n>=N.a?'هذه الليلة':'الليلة القادمة'}</b><span>${hm(N.a)} إلى ${hm(N.z)}</span></span><span class="th"><i></i><i></i><i></i>${n>=N.a&&n<N.z?`<em style="right:${((n-N.a)/(N.z-N.a)*100).toFixed(1)}%"></em>`:''}</span><span class="tri"><span>آخر الثلث الأول<b>${hm(N.t1)}</b></span><span>نصف الليل<b>${hm(N.h)}</b></span><span>أول الثلث الأخير<b>${hm(N.t2)}</b></span></span><span class="hd" style="font-size:13px;padding-bottom:6px">من الغروب إلى الفجر احتياطًا للصوم، ${dg(deg(S.fi))}</span>`}
 // بطاقة «أمامك»: حسابها ونصوصها في agenda.js، وهي نفسها مصدر الإشعارات
 // والتاريخ الهجري من hijri.js: المعلن في بلد المستخدم، وإلا فأم القرى. ومن لم يُعرف بلده فأم القرى
@@ -1107,10 +1113,13 @@ setInterval(()=>{if(document.hidden)return;if(VW==='tm')dial();else if(VW==='hom
 const redo=()=>{save();place();if(VW==='tm'){dial();cards()}else if(VW==='home'&&!$('dlg').open)home();if($('dlg').open)opts();plist()};
 function plist(){const q=nz($('pq').value),on=(l,c)=>!S.g&&!AUTO&&LAND===l&&TOWN===c[0],mine=LANDS.findIndex(l=>(ZONES[l[0]]||'').split(' ').includes(DTZ())),o=mine>0?[LANDS[mine],...LANDS.filter((_,i)=>i!==mine)]:LANDS;
 $('pls').innerHTML=o.map(l=>{const c=l[5].filter(c=>!q||nz(c[0]).includes(q)||nz(l[1]).includes(q));return c.length?`<h4>${l[1]}</h4><div>${c.map(c=>`<button class="${on(l,c)?'on':''}" data-c="${l[0]}|${c[0]}">${c[0]}</button>`).join('')}</div>`:''}).join('')||'<p>ليست في القائمة. اختر أقرب مدينة، أو حدّد موقعك.</p>';
-$('adv').textContent=S.ad?(S.ad>0?'+':'−')+ar(Math.abs(S.ad))+' د':'كما هو';$('adn').textContent=`زاوية ${LAND[1]} ${deg(LAND[3])}°، ويؤذَّن ${hm(times(new Date()).fajr)}`}
+$('adn').textContent=`زاوية ${LAND[1]} ${deg(LAND[3])}°، ويؤذَّن ${hm(times(new Date()).fajr)}`}
 const places=()=>{$('pq').value='';$('pn').textContent=S.wx?'يبقى موقعك في هاتفك، ولا يُرسل إلا مقرّبًا إلى خدمة الطقس.':'يبقى موقعك في هاتفك ولا يُرسل.';plist();$('pls').scrollTop=0;if(!$('pl').open)$('pl').showModal()};
 $('pq').oninput=plist;$('pls').onclick=e=>{const b=e.target.closest('button');if(b){S.c=b.dataset.c;S.g=0;S.tz=DTZ();redo()}};
-$('ad1').onclick=()=>{S.ad=Math.min(30,S.ad+1);redo()};$('ad0').onclick=()=>{S.ad=Math.max(-30,S.ad-1);redo()};
+$('ajo').onclick=()=>{$('pl').close();opts();$('aj').open=true;if(!$('dlg').open)$('dlg').showModal();$('aj').scrollIntoView({block:'start'})};
+const AJ=[...PK.slice(0,1),'rise',...PK.slice(1)],ajDraw=()=>{const t=times(new Date()),v=k=>S.aj[k]||0,any=AJ.some(v);$('ajs').textContent=any?'مصحَّحة بيدك':'لتوافق أذان مسجدك';
+$('ajl').innerHTML=AJ.map(k=>`<div class="opt"><span>${PN[k]||'الشروق'}<small>${hm(k==='rise'?t.riseA:t[k])}</small></span><div class="stp" data-k="${k}"><button data-d="1" aria-label="أخّر ${PN[k]||'الشروق'} دقيقة">+</button><b>${v(k)?(v(k)>0?'+':'−')+ar(Math.abs(v(k)))+' د':'كما هو'}</b><button data-d="-1" aria-label="قدّم ${PN[k]||'الشروق'} دقيقة">−</button></div></div>`).join('');$('ajx').hidden=!any};
+$('ajl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentNode.dataset.k,d=b.dataset.d,v=(S.aj[k]||0)+ +d;if(Math.abs(v)>30)return;S.aj[k]=v;redo();$('ajl').querySelector(`[data-k=${k}] [data-d="${d}"]`).focus()};$('ajx').onclick=()=>{S.aj={};redo()};
 $('pclose').onclick=()=>$('pl').close();$('pl').onclick=e=>{if(e.target===$('pl'))$('pl').close()};
 $('pg').onclick=()=>{const m=x=>$('pn').textContent=x;if(!navigator.geolocation)return m('المتصفح لا يتيح الموقع. اختر مدينتك من القائمة.');m('يُحدَّد…');navigator.geolocation.getCurrentPosition(p=>{S.g=[+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)];S.c='';S.tz=DTZ();redo();m('تم: '+TOWN)},()=>m('لم يُسمح بالموقع أو تعذر تحديده. اختر مدينتك من القائمة.'),{timeout:15e3,maximumAge:36e5})};
 
@@ -1128,13 +1137,13 @@ $('q').oninput=find;$('res').onclick=e=>{const b=e.target.closest('.hit');if(b){
 
 // الإعدادات
 const mq=matchMedia('(prefers-color-scheme: dark)'),sys=()=>document.documentElement.dataset.theme||(mq.matches?'dark':'light'),now=()=>S.th==='auto'?sys():S.th;
-const theme=()=>{if(S.th==='auto')delete document.documentElement.dataset.m;else document.documentElement.dataset.m=S.th;bars();const d=now()==='dark';
+const theme=()=>{document.documentElement.classList.toggle('h12',!!S.h12);if(S.th==='auto')delete document.documentElement.dataset.m;else document.documentElement.dataset.m=S.th;bars();const d=now()==='dark';
 for(const b of document.querySelectorAll('.thm')){b.setAttribute('aria-label',d?'الوضع النهاري':'الوضع الليلي');b.innerHTML=`<svg class="s" viewBox="0 0 24 24">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>':'<path d="M20 14.500A8.500 8.500 0 119.500 4a6.800 6.800 0 0010.500 10.500z"/>'}</svg>`}};
 mq.addEventListener('change',theme);
 for(const b of document.querySelectorAll('.thm'))b.onclick=()=>{const t=now()==='dark'?'light':'dark';S.th=t===sys()?'auto':t;save();theme()};
-const OPT=[['dg','الأرقام','',[['ar','١٢٣'],['en','123']]],['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['wx','الطقس في الرئيسة','يُرسل موقع مدينتك مقرّبًا إلى Open-Meteo.com',[[0,'لا'],[1,'نعم']]],['hj','التاريخ الهجري','المعلن في بلدك، وإلا فأم القرى. والتعديل لهذا الشهر وحده',[[-1,'−١'],[0,'٠'],[1,'+١']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tb','آثار التابعين','في أذكار الصباح والمساء',[[0,'لا'],[1,'نعم']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['sn','صوت الانتقال','عند تغير الموضع في أذكار الصلاة',[[0,'لا'],[1,'نعم']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
+const OPT=[['dg','الأرقام','',[['ar','١٢٣'],['en','123']]],['h12','صيغة الوقت','',[[0,'٢٤ ساعة'],[1,'١٢ ساعة']]],['th','المظهر','التلقائي يتبع وضع الهاتف',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']]],['z','حجم الخط','',[[.85,'صغير'],[1,'متوسط'],[1.2,'كبير'],[1.4,'أكبر']]],['wx','الطقس في الرئيسة','يُرسل موقع مدينتك مقرّبًا إلى Open-Meteo.com',[[0,'لا'],[1,'نعم']]],['hj','التاريخ الهجري','المعلن في بلدك، وإلا فأم القرى. والتعديل لهذا الشهر وحده',[[-1,'−١'],[0,'٠'],[1,'+١']]],['tf','التسبيح بعد الصلاة','',[['33','٣٣×٣'],['34','٣٣ ٣٣ ٣٤'],['25','٢٥×٤'],['10','١٠×٣']]],['tb','آثار التابعين','في أذكار الصباح والمساء',[[0,'لا'],[1,'نعم']]],['tl','التهليل صباحًا ومساءً','',[[1,'مرة'],[10,'عشر'],[100,'مئة']]],['sn','صوت الانتقال','عند تغير الموضع في أذكار الصلاة',[[0,'لا'],[1,'نعم']]],['hm','المئات قبل الطلوع والغروب','تسبيح وتحميد وتكبير',[[0,'لا'],[1,'نعم']]]];
 // يُرفع رقم الإصدار وتاريخه مع كل نشر
-const VER=['2.7','2026-12-30'];
+const VER=['2.8','2026-12-30'];
 // جديد الإصدار: شريط في الرئيسة يظهر مرة بعد التحديث، ولا يظهر لمن ثبّت التطبيق أول مرة
 const vn=v=>v.replace(/\d/g,d=>ar(+d)).replace(/\./g,S.dg==='en'?'.':'٫'),vd=d=>new Date(d+'T12:00').toLocaleDateString(NU(),{day:'numeric',month:'long',year:'numeric'});
 const nvl=l=>l.map(([i,t,s])=>`<li><i>${ico(i)}</i><span><b>${t}</b>${s}</span></li>`).join(''),seen=()=>{S.vr=VER[0];save();$('nvb').hidden=true};
@@ -1143,7 +1152,7 @@ $('nvp').innerHTML=o.map(([v,d,l])=>`<details><summary><b>${vn(v)}</b><span>${l[
 function nstrip(){const h=S.vr===VER[0];$('nvb').hidden=h;if(!h)$('nvo').innerHTML=ico('star')+`<span><b>جديد الإصدار ${vn(VER[0])}</b><small>انظر ما زيد في التطبيق</small></span>`}
 $('nvo').onclick=$('nvs').onclick=news;$('nvx').onclick=seen;$('nvc').onclick=()=>$('nv').close();$('nv').onclick=e=>{if(e.target===$('nv'))$('nv').close()};
 function opts(){$('ver').textContent='الإصدار '+vn(VER[0])+'، '+vd(VER[1]);$('opts').innerHTML=OPT.map(([k,t,s,v])=>`<div class="opt"><span>${t}${s?`<small>${s}</small>`:''}</span><div class="aim">${v.map(([x,n],i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===x?'on':''}">${n}</button>`).join('')}</div></div>`).join('');
-const t=times(new Date());$('pt').innerHTML=PK.map(k=>`<span>${PN[k]}<b>${hm(t[k])}</b></span>`).join('');
+const t=times(new Date());ajDraw();$('pt').innerHTML=PK.map(k=>`<span>${PN[k]}<b>${hm(t[k])}</b></span>`).join('');
 $('gt').textContent='محسوبة على مستوى سطح البحر، وقد تختلف عن الرسمية بدقائق.';$('gs').textContent=TOWN+(S.wx?'، ولا يُرسل إلا مقرّبًا إلى خدمة الطقس':'، ويبقى في هاتفك ولا يُرسل');
 const ap=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('ins').hidden=!window.WEB||ap;$('insb').hidden=!ask;$('rmo').hidden=!rmOK();$('rms').textContent=S.rm.on?`${rmN(S.rm.n)} في اليوم`:'إشعار يصلك في هاتفك';$('insn').textContent=ask?'يعمل بعدها دون إنترنت':/iPhone|iPad/.test(navigator.userAgent)?'من زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»':'من قائمة المتصفح، ثم «إضافة إلى الشاشة الرئيسية»'}
 // التذكير بالصلاة على النبي ﷺ. REM عنوان الخادم (server/worker.js)، وREMALL: للجميع أو للمجربين وحدهم (خمس ضغطات على رقم الإصدار)
@@ -1156,9 +1165,9 @@ const rmSub=async()=>(await navigator.serviceWorker.ready).pushManager.getSubscr
 let rmBusy=0,rmT=0;
 async function rmSend(ep){const m=S.rm,tz=DTZ(),r=await rmPost('/on',{ep,n:m.n,a:m.a*60,b:m.b*60,fri:m.f,tz});Object.assign(m,{on:1,ep,tz,nx:r.next,t:Date.now()});save()}
 async function rmJoin(){let s=await rmSub();if(!s){const k=(await(await fetch(REM+'/key')).json()).key,u=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));s=await(await navigator.serviceWorker.ready).pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u})}await rmSend(s.endpoint)}
-function rmDraw(msg){const m=S.rm;for(const d of document.querySelectorAll('#rm .stp'))d.children[1].textContent=d.dataset.f==='n'?ar(m.n):new Date(2026,0,1,m[d.dataset.f]%24).toLocaleTimeString(NU(),{hour:'numeric',hour12:true});
+function rmDraw(msg){const m=S.rm;for(const d of document.querySelectorAll('#rm .stp'))d.children[1].textContent=d.dataset.f==='n'?ar(m.n):new Date(2026,0,1,m[d.dataset.f]%24).toLocaleTimeString(NU(),S.h12?{hour:'numeric',hour12:true}:HF());
 for(const b of $('rmf').children)b.classList.toggle('on',+b.dataset.v===m.f);$('rmg').textContent=rmBusy?'لحظة...':m.on?'أوقف التذكير':'فعّل التذكير';$('rmt').disabled=!m.on;$('rmt').style.opacity=m.on?'':.45;
-$('rmm').textContent=msg??(m.on&&m.nx>Date.now()?`مفعّل. التذكير القادم ${new Date(m.nx).toDateString()===new Date().toDateString()?'اليوم':'غدًا'} ${new Date(m.nx).toLocaleTimeString(NU(),{hour:'numeric',minute:'2-digit',hour12:true})}`:m.on?'مفعّل.':'')}
+$('rmm').textContent=msg??(m.on&&m.nx>Date.now()?`مفعّل. التذكير القادم ${new Date(m.nx).toDateString()===new Date().toDateString()?'اليوم':'غدًا'} ${new Date(m.nx).toLocaleTimeString(NU(),HF())}`:m.on?'مفعّل.':'')}
 const rmWhy=e=>Notification.permission==='denied'?'الإشعارات ممنوعة لهذا التطبيق. اسمح بها من إعدادات الهاتف ثم عُد.':!navigator.onLine||/fetch|network|load failed/i.test(e.message)?'لا اتصال بالإنترنت. حاول بعد قليل.':/push service/i.test(e.message)?'المتصفح يمنع خدمة الإشعارات. في Brave: من إعدادات الخصوصية فعّل خدمات Google للإشعارات.':/^s503/.test(e.message)?'امتلأ خادم التذكير. أبلغنا بذلك.':'تعذّر التفعيل. حاول بعد قليل، أو أبلغنا.';
 $('rmb').onclick=()=>{rmDraw();$('rm').showModal()};$('rmx').onclick=()=>$('rm').close();$('rm').onclick=e=>{if(e.target===$('rm'))$('rm').close()};$('rm').onclose=()=>{if($('dlg').open)opts()};
 $('rmg').onclick=async()=>{if(rmBusy)return;const m=S.rm;
